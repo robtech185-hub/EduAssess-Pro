@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 1000" width="768" height="1000"><defs>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0BE9A"/><stop offset="1" stop-color="#D99A74"/></linearGradient>
+<linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B3A8F"/><stop offset="1" stop-color="#071A4A"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#1F63E0"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD15C"/><stop offset="1" stop-color="#E69A00"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A2B1B"/><stop offset="1" stop-color="#2A140B"/></linearGradient>
+<linearGradient id="hij" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FA2FF"/><stop offset="1" stop-color="#3556C8"/></linearGradient>
+<linearGradient id="dress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13B59B"/><stop offset="1" stop-color="#0A6F66"/></linearGradient>
+<radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0A2260" stop-opacity=".28"/><stop offset="1" stop-color="#0A2260" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="384" cy="935" rx="170" ry="26" fill="url(#sh)"/>
+<ellipse cx="318" cy="914" rx="58" ry="28" fill="#3A2218" stroke="#1E0F08" stroke-width="4"/><ellipse cx="452" cy="914" rx="58" ry="28" fill="#3A2218" stroke="#1E0F08" stroke-width="4"/>
+<!-- long dress -->
+<path d="M270 590 Q384 548 498 590 L560 900 Q384 940 208 900 Z" fill="url(#dress)" stroke="#06433F" stroke-width="5"/>
+<path d="M300 640 Q384 700 468 640" fill="none" stroke="#fff" stroke-width="5" opacity=".25"/>
+<rect x="276" y="710" width="216" height="16" rx="8" fill="url(#gold)" stroke="#C98600" stroke-width="3"/>
+<!-- hijab back -->
+<path d="M384 130 Q150 130 170 400 Q176 560 250 640 Q384 700 518 640 Q592 560 598 400 Q618 130 384 130Z" fill="url(#hij)" stroke="#233E9E" stroke-width="5"/>
+<path d="M200 520 Q384 640 568 520" fill="none" stroke="#fff" stroke-width="4" opacity=".25"/>
+<!-- face -->
+<ellipse cx="384" cy="370" rx="168" ry="158" fill="url(#skin)" stroke="#8A5A4E" stroke-width="4"/>
+<ellipse cx="318" cy="340" rx="34" ry="44" fill="#fff" stroke="#3A2A6A" stroke-width="4"/>
+<ellipse cx="318" cy="344" rx="27" ry="33" fill="#5A3320"/><ellipse cx="318" cy="346" rx="14" ry="19" fill="#1E0F08"/>
+<circle cx="309" cy="331" r="9" fill="#fff"/><circle cx="328" cy="354" r="4.5" fill="#fff"/><ellipse cx="450" cy="340" rx="34" ry="44" fill="#fff" stroke="#3A2A6A" stroke-width="4"/>
+<ellipse cx="450" cy="344" rx="27" ry="33" fill="#5A3320"/><ellipse cx="450" cy="346" rx="14" ry="19" fill="#1E0F08"/>
+<circle cx="441" cy="331" r="9" fill="#fff"/><circle cx="460" cy="354" r="4.5" fill="#fff"/>
+<path d="M276 300 q30 -24 66 -6" fill="none" stroke="#3A1E10" stroke-width="8" stroke-linecap="round"/><path d="M426 294 q36 -18 66 6" fill="none" stroke="#3A1E10" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="270" cy="410" rx="28" ry="17" fill="#F08A8A" opacity=".45"/><ellipse cx="498" cy="410" rx="28" ry="17" fill="#F08A8A" opacity=".45"/>
+<path d="M370 392 q14 10 28 0" fill="none" stroke="#9A5A4E" stroke-width="4" stroke-linecap="round"/>
+<path d="M340 432 q44 62 88 0 q-44 -12 -88 0z" fill="#7A2336" stroke="#5A1A28" stroke-width="3"/><path d="M358 452 q26 22 52 0 q-26 -8 -52 0z" fill="#F58AA0"/>
+<!-- hijab front frame -->
+<path d="M214 360 Q196 150 384 152 Q572 150 554 360 Q540 252 384 238 Q228 252 214 360Z" fill="url(#hij)" stroke="#233E9E" stroke-width="5"/>
+<ellipse cx="320" cy="190" rx="66" ry="14" fill="#fff" opacity=".3" transform="rotate(-8 320 190)"/>
+<!-- sleeves + heart -->
+<path d="M262 620 Q232 690 300 740" fill="none" stroke="#06433F" stroke-width="62" stroke-linecap="round"/><path d="M262 620 Q232 690 300 740" fill="none" stroke="url(#dress)" stroke-width="52" stroke-linecap="round"/>
+<path d="M506 620 Q536 690 468 740" fill="none" stroke="#06433F" stroke-width="62" stroke-linecap="round"/><path d="M506 620 Q536 690 468 740" fill="none" stroke="url(#dress)" stroke-width="52" stroke-linecap="round"/>
+<path d="M384 770 C300 710 316 630 356 636 C372 638 380 650 384 658 C388 650 396 638 412 636 C452 630 468 710 384 770Z" fill="url(#gold)" stroke="#9A6400" stroke-width="5"/>
+<path d="M344 656 q10 -12 24 -6" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+<circle cx="304" cy="742" r="28" fill="url(#skin)" stroke="#8A5A4E" stroke-width="4"/><circle cx="464" cy="742" r="28" fill="url(#skin)" stroke="#8A5A4E" stroke-width="4"/>
+</svg>
