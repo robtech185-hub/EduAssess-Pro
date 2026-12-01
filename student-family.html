@@ -1,0 +1,89 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A2260"><title>ربط ولي الأمر | Edu</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="i18n-dict.js"></script><script src="i18n.js"></script>
+<style>
+:root{--deep:#0A2260;--deep-2:#123C9C;--deep-3:#1F63E0;--gold:#FFB400;--gold-light:#FFD15C;--gold-soft:#FFF4D6;--parchment:#F3F6FC;--ink:#0B1633;--ink-soft:#55627F;--line:#E1E8F6;--danger:#D6453D;--ok:#0E9F7E;--shadow:0 8px 28px rgba(10,34,96,.07)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--parchment);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;line-height:1.7;background-image:radial-gradient(circle at 12% 8%,rgba(255,180,0,.08),transparent 40%),radial-gradient(circle at 88% 92%,rgba(10,34,96,.07),transparent 45%)}
+button{font-family:inherit}
+.topbar{width:100%;background:linear-gradient(180deg,var(--deep),var(--deep-2));color:#fff;padding:14px 18px;padding-top:calc(14px + env(safe-area-inset-top,0px));position:relative;box-shadow:0 3px 12px rgba(0,0,0,.15)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent)}
+.topbar-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}.brand-mark{width:38px;height:38px;border-radius:11px;background:#fff;overflow:hidden}.brand-mark img{width:100%;height:100%;display:block}
+.brand h1{font-family:'Readex Pro',serif;font-size:22px;margin:0;line-height:1.1}.brand small{display:block;font-size:11px;color:#B9C6EA}
+.pill-link{color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.12)}
+.stage{width:100%;max-width:520px;padding:22px 18px 50px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);margin-bottom:16px}
+.hero{text-align:center;background:linear-gradient(135deg,var(--deep),var(--deep-2) 60%,#1F63E0);color:#fff;border:0;position:relative;overflow:hidden;padding-bottom:20px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent)}
+.hero .ic{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.eyebrow{font-size:12px;color:var(--gold-light);font-weight:800;letter-spacing:2px;margin:4px 0 2px}
+.hero h2{font-family:'Readex Pro',serif;font-size:23px;margin:0 0 6px}.hero p{margin:0;color:#C9D6F6;font-size:14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start}.steps .n{flex:none;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#2B1D00;display:grid;place-items:center;font:700 15px 'Readex Pro'}
+.steps b{display:block;font-size:14.5px;color:var(--deep)}.steps span{font-size:13px;color:var(--ink-soft)}
+.codebox{display:none;text-align:center}.codebox.show{display:block}
+.digits{display:flex;justify-content:center;gap:8px;direction:ltr;flex-wrap:wrap;margin:14px 0 6px}
+.digits i{font-style:normal;min-width:44px;height:58px;padding:0 6px;border-radius:14px;background:var(--gold-soft);border:2px solid #FFE3A0;color:var(--deep);display:grid;place-items:center;font:800 28px 'Readex Pro'}
+.timer{display:inline-flex;align-items:center;gap:8px;background:#EEF3FF;color:var(--deep);border-radius:99px;padding:6px 14px;font-weight:700;font-size:13px;margin:6px 0 14px}
+.timer.low{background:#FBEAE7;color:var(--danger)}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15px;cursor:pointer;background:var(--deep);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.15s}.btn:hover{transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#2B1D00;box-shadow:0 8px 20px rgba(255,180,0,.3)}.btn.wa{background:linear-gradient(135deg,#25D366,#13A84F)}.btn.soft{background:#EEF3FF;color:var(--deep)}.btn.block{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);border:1px solid #FFE3A0;color:#6B4E00;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-top:14px;text-align:start}.note img{width:26px;height:26px;flex:none}
+.msg{font-size:13px;color:var(--ink-soft);margin:12px 0 0;min-height:20px;text-align:center}.msg.err{color:var(--danger)}
+.back{display:block;text-align:center;color:var(--deep);font-weight:700;text-decoration:none;font-size:14px;margin-top:6px}
+</style></head><body>
+<header class="topbar"><div class="topbar-in">
+ <a class="brand" href="index.html"><div class="brand-mark"><img src="assets/icon-192.png" alt=""></div><div><h1>Edu</h1><small>ربط ولي الأمر</small></div></a>
+ <a class="pill-link" href="exam.html">← بوابة الطالب</a></div></header>
+
+<main class="stage">
+ <section class="card hero"><img class="ic" src="assets/brand/icons/icon-parents.svg" alt=""><div class="eyebrow">للطالب</div><h2>ربط حساب ولي الأمر</h2><p>اجعل ولي أمرك يتابع مستواك ونتائجك في كل مادة.</p></section>
+
+ <section class="card">
+  <ol class="steps">
+   <li><span class="n">١</span><div><b>أنشئ رمز الربط</b><span>اضغط الزر أدناه ليظهر لك رمز مؤقت.</span></div></li>
+   <li><span class="n">٢</span><div><b>شاركه مع ولي أمرك</b><span>أرسله له عبر واتساب أو انسخه.</span></div></li>
+   <li><span class="n">٣</span><div><b>يدخله في حسابه</b><span>من بوابة ولي الأمر، فيظهر حسابك عنده فورًا.</span></div></li>
+  </ol>
+ </section>
+
+ <section class="card" style="text-align:center">
+  <button class="btn gold block" id="generate" type="button"><img src="assets/brand/icons/icon-link.svg" alt="" width="24" height="24">إنشاء رمز ربط</button>
+  <div id="codebox" class="codebox">
+   <div class="digits" id="digits" aria-live="polite"></div>
+   <div class="timer" id="timer">⏳ صالح لمدة 20:00</div>
+   <div class="acts"><button class="btn soft" id="copy" type="button">📋 نسخ الرمز</button><button class="btn wa" id="share" type="button">مشاركة واتساب</button></div>
+  </div>
+  <p id="msg" class="msg"></p>
+  <div class="note"><img src="assets/brand/icons/icon-shield-check.svg" alt=""><span>الرمز يُستخدم مرة واحدة فقط وينتهي بعد 20 دقيقة. لا تشاركه إلا مع ولي أمرك.</span></div>
+ </section>
+ <a class="back" href="exam.html">العودة إلى بوابة الطالب</a>
+</main>
+
+<script>
+const cfg={url:'https://mwyipgbvtiyefazcmofh.supabase.co',key:'sb_publishable_UfPdJwKpbKYyF92Z2YT50Q_A8P8Wsiz'};
+const sb=supabase.createClient(cfg.url,cfg.key);const $=id=>document.getElementById(id);let code='',tick=null;
+function setMsg(t,err){$('msg').textContent=t||'';$('msg').className='msg'+(err?' err':'')}
+(async()=>{const r=await sb.auth.getSession();
+ if(!r.data.session){setMsg('سجّل الدخول من بوابة الطالب أولاً ثم افتح هذه الصفحة.',true);$('generate').disabled=true;return}
+ if((r.data.session.user.user_metadata||{}).role!=='student'){setMsg('هذه الصفحة مخصصة لحساب الطالب.',true);$('generate').disabled=true}})();
+function startTimer(){clearInterval(tick);let end=Date.now()+20*60*1000;
+ const upd=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000)),m=String(Math.floor(s/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
+  $('timer').textContent='⏳ صالح لمدة '+m+':'+x;$('timer').classList.toggle('low',s<120);
+  if(s===0){clearInterval(tick);$('timer').textContent='انتهت صلاحية الرمز — أنشئ رمزًا جديدًا';$('copy').disabled=true;$('share').disabled=true}};
+ upd();tick=setInterval(upd,1000)}
+$('generate').onclick=async()=>{const b=$('generate');b.disabled=true;setMsg('جارٍ إنشاء الرمز...');
+ const r=await sb.rpc('edu_parent_create_link_code');b.disabled=false;
+ if(r.error||!r.data){setMsg('تعذر إنشاء الرمز. تأكد من تسجيل الدخول كطالب وتطبيق ملف SQL.',true);return}
+ code=String(r.data);$('digits').innerHTML=[...code].map(c=>'<i>'+c.replace(/[<>&]/g,'')+'</i>').join('');
+ $('codebox').classList.add('show');$('copy').disabled=false;$('share').disabled=false;
+ b.lastChild.textContent='إنشاء رمز جديد';setMsg('شارك هذا الرمز مع ولي أمرك فقط.');startTimer()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);setMsg('تم نسخ الرمز ✅')}catch(e){setMsg('انسخ الرمز يدويًا: '+code)}};
+$('share').onclick=()=>{const t='رمز ربط حسابي بحسابك في Edu: '+code+'\nادخل بوابة ولي الأمر وأضفه خلال 20 دقيقة.';window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+</script></body></html>

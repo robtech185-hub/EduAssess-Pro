@@ -1,0 +1,384 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A2260"><title>بوابة ولي الأمر | Edu</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/favicon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="parent-child.css?v=1"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="i18n-dict.js"></script><script src="i18n.js"></script>
+<style>
+:root{--deep:#0A2260;--deep-2:#123C9C;--deep-3:#1F63E0;--gold:#FFB400;--gold-light:#FFD15C;--gold-soft:#FFF4D6;--parchment:#F3F6FC;--ink:#0B1633;--ink-soft:#55627F;--line:#E1E8F6;--danger:#D6453D;--ok:#0E9F7E;--radius:16px;--shadow:0 8px 28px rgba(10,34,96,.07)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--parchment);color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;line-height:1.7;background-image:radial-gradient(circle at 12% 8%,rgba(255,180,0,.08),transparent 40%),radial-gradient(circle at 88% 92%,rgba(10,34,96,.07),transparent 45%)}
+button,input{font-family:inherit}
+/* الشريط العلوي — مطابق لبوابة الطالب */
+.topbar{width:100%;background:linear-gradient(180deg,var(--deep),var(--deep-2));color:#fff;padding:14px 18px;padding-top:calc(14px + env(safe-area-inset-top,0px));position:relative;box-shadow:0 3px 12px rgba(0,0,0,.15)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent)}
+.topbar-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:#fff;overflow:hidden}.brand-mark img{width:100%;height:100%;display:block}
+.brand h1{font-family:'Readex Pro',serif;font-size:22px;margin:0;line-height:1.1}.brand small{display:block;font-size:11px;color:#B9C6EA;letter-spacing:.5px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.pill-link{color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.12);border:0;cursor:pointer}
+.user-chip{display:none;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 6px 5px 14px;border-radius:40px}
+.user-chip .avatar{width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--deep);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.user-chip .uname{font-size:13px;font-weight:700;max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{background:none;border:none;color:#fff;cursor:pointer;padding:6px;border-radius:8px;display:flex}.icon-btn:hover{background:rgba(255,255,255,.12)}.icon-btn svg{width:18px;height:18px}
+.stage{width:100%;max-width:980px;padding:22px 18px 50px;flex:1}.narrow{max-width:520px;margin:0 auto}.hidden{display:none!important}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:16px}
+.eyebrow{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:2px;margin-bottom:6px}
+h2{font-family:'Readex Pro',serif;font-size:21px;margin:0 0 6px;color:var(--deep);display:flex;align-items:center;gap:10px}h2 img{width:34px;height:34px;object-fit:contain}
+h3{font-size:16px;margin:0 0 4px;color:var(--deep)}h4{margin:18px 0 8px;font-size:14px;color:var(--deep);display:flex;align-items:center;gap:8px}
+.muted{color:var(--ink-soft);font-size:13px}
+/* مدخل الحساب */
+.auth-hero{text-align:center;margin-bottom:6px;position:relative}
+.auth-hero .chars{display:flex;justify-content:center;align-items:flex-end;gap:0;height:150px;margin-bottom:-26px;position:relative;z-index:1}
+.auth-hero .chars img{height:150px;width:auto;filter:drop-shadow(0 12px 14px rgba(10,34,96,.22))}
+.auth-hero .chars img+img{margin-right:-34px}
+.seg{display:flex;gap:6px;background:#EEF2FB;border-radius:14px;padding:5px;margin-bottom:6px}
+.seg button{flex:1;border:0;border-radius:10px;padding:11px;font-weight:700;font-size:14px;cursor:pointer;background:transparent;color:var(--ink-soft);transition:.2s}
+.seg button.on{background:var(--deep);color:#fff;box-shadow:0 5px 14px rgba(10,34,96,.22)}
+label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);font-size:15px;background:#FEFDFA;transition:.15s}input:focus{outline:0;border-color:var(--deep-3);box-shadow:0 0 0 3px rgba(31,99,224,.14)}
+.pw{position:relative}.pw input{padding-left:46px}.pw .eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:17px;cursor:pointer;padding:8px;opacity:.7}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:15px;cursor:pointer;background:var(--deep);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}.btn:hover{transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#2B1D00;box-shadow:0 8px 20px rgba(255,180,0,.3)}.btn.green{background:var(--ok)}.btn.soft{background:#EEF3FF;color:var(--deep)}.btn.block{width:100%}
+button:disabled{opacity:.55;cursor:wait}
+.msg{font-size:13px;color:var(--danger);margin:10px 0 0;min-height:18px}.msg.ok{color:var(--ok)}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);border:1px solid #FFE3A0;color:#6B4E00;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-top:12px}.note img{width:26px;height:26px;flex:none}
+/* لوحة ولي الأمر */
+.hello{background:linear-gradient(135deg,var(--deep),var(--deep-2) 60%,#1F63E0);color:#fff;border-radius:20px;padding:22px 22px 0;display:flex;gap:10px;align-items:flex-end;justify-content:space-between;overflow:hidden;position:relative;margin-bottom:16px;box-shadow:0 14px 34px rgba(10,34,96,.25)}
+.hello::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-light),transparent)}
+.hello .tx{padding-bottom:22px}.hello .eyebrow{color:var(--gold-light)}.hello h2{color:#fff;font-size:24px;margin:0 0 4px;display:block}.hello p{margin:0;color:#C9D6F6;font-size:13.5px}
+.hello img.char{height:150px;width:auto;flex:none;margin-bottom:-4px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;gap:10px;align-items:center}
+.kpi::before{content:"";position:absolute;top:0;right:0;width:4px;height:100%;background:var(--gold)}
+.kpi img{width:40px;height:40px;object-fit:contain;flex:none}.kpi .lb{font-size:12px;color:var(--ink-soft)}.kpi .vl{font:700 20px 'Readex Pro';color:var(--deep);line-height:1.3}
+.seg2{display:flex;gap:6px;margin:12px 0 0}.seg2 button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink-soft)}.seg2 button.on{border-color:var(--deep);background:#EEF3FF;color:var(--deep)}
+.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.row>div{flex:1;min-width:140px}
+/* الأبناء */
+.child{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;background:#FCFDFF}
+.child-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.child-head img{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#6AA6FF,#1F63E0);object-fit:cover;object-position:50% 8%;flex:none}
+.child-head h3{margin:0;font-size:17px}.child-head small{color:var(--ink-soft)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:6px}.mini div{background:#F5F8FF;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.mini b{display:block;font:700 18px 'Readex Pro';color:var(--deep)}.mini span{font-size:11.5px;color:var(--ink-soft)}
+.subj{border:1px solid var(--line);border-radius:14px;margin-top:10px;background:#fff;overflow:hidden}
+.subj summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;font-weight:700}.subj summary::-webkit-details-marker{display:none}
+.subj summary .pct{margin-right:auto;font-size:13px;padding:3px 11px;border-radius:99px;color:#fff}
+.subj summary::after{content:"▾";color:var(--ink-soft);transition:.2s}.subj[open] summary::after{transform:rotate(180deg)}
+.subj-body{padding:2px 14px 14px;border-top:1px solid var(--line)}
+.bar{height:8px;background:#E9EEF9;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;border-radius:99px}
+.lvl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}.lvl span{display:inline-flex;align-items:center;gap:6px;background:var(--gold-soft);color:#7A5200;border-radius:99px;padding:3px 12px 3px 10px;font-size:12.5px;font-weight:700}.lvl img{width:22px;height:22px;object-fit:contain}
+.line{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #EDF1F8;padding:8px 0;font-size:13px}.line:last-child{border:0}
+.empty{text-align:center;padding:18px 8px}.empty img{width:70px;height:70px;object-fit:contain;opacity:.9}
+@media(max-width:520px){.hello h2{font-size:20px}.hello img.char{height:118px}.card{padding:20px 16px}.brand small{display:none}}
+
+/* منع أي تمرير أفقي + تنقل سفلي */
+html,body{overflow-x:hidden;max-width:100%}
+.stage,.card,.hello,.kpis>*,.child,.subj,.row>div{min-width:0}
+.stage{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px));overflow-wrap:anywhere}
+.topbar-in>*{min-width:0}.brand{flex:none}.top-actions{min-width:0;flex:0 1 auto}
+.user-chip .uname{max-width:min(120px,28vw)}
+.view{animation:vin .35s both}@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bnav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:520px;margin:auto;z-index:50;display:flex;gap:4px;padding:6px;border-radius:22px;background:rgba(10,34,96,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(5,15,43,.4);border:1px solid rgba(255,209,92,.35)}
+.bnav button{flex:1;border:0;background:transparent;color:#B9C6EA;border-radius:16px;padding:7px 4px 6px;font:700 11.5px 'IBM Plex Sans Arabic';cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.2s}
+.bnav button img{width:30px;height:30px;object-fit:contain;filter:grayscale(.5) opacity(.75);transition:.2s}
+.bnav button.on{background:linear-gradient(135deg,#FFD15C,#FFB400);color:#2B1D00}.bnav button.on img{filter:none;transform:translateY(-2px) scale(1.08)}
+.hello .duo{display:flex;align-items:flex-end;flex:none;margin-bottom:-4px}.hello .duo img{height:138px;width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}.hello .duo img+img{margin-right:-30px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wallet-hero{background:linear-gradient(135deg,#FFE9A8,#FFD15C 55%,#FFB400);border-radius:20px;padding:20px;display:flex;align-items:center;gap:14px;box-shadow:0 14px 30px rgba(255,180,0,.3);margin-bottom:16px}
+.wallet-hero img{width:74px;height:74px;object-fit:contain;flex:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.2))}.wallet-hero .lb{font-size:12.5px;color:#6B4E00;font-weight:700}.wallet-hero .vl{font:800 28px 'Readex Pro';color:#2B1D00;line-height:1.3}
+@media(max-width:520px){.kpi{flex-direction:column;align-items:flex-start;gap:4px}.kpi img{width:34px;height:34px}.user-chip{padding:4px 4px 4px 8px}.user-chip .uname{display:none}.pill-link{padding:7px 10px}.hello .duo img{height:112px}.hello{padding:18px 16px 0}}
+
+/* ===== مركز الإشعارات والمراسلة ===== */
+.bnav button{position:relative}
+.pc-sum{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;background:linear-gradient(135deg,#FFFBEA,#fff)}
+.pc-sum .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}.pc-sum .hd img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#EEF2FB}
+.pc-sum .hd h3{margin:0}.pc-sum .hd small{color:var(--ink-soft)}
+.pc-hl{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--gold-soft);color:#6b4b00;font-size:13px;font-weight:700}
+.pc-sum .cg-cards{margin-top:12px}
+.pc-tg{display:flex;align-items:center;gap:12px;padding:16px 18px}.pc-tg .tx{flex:1}.pc-tg h3{margin:0 0 2px}.pc-tg p{margin:0}
+.sw{flex:none;width:54px;height:30px;border-radius:30px;border:0;background:#C9D2E6;position:relative;cursor:pointer;transition:.2s}.sw i{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
+.sw[aria-checked="true"]{background:var(--ok)}.sw[aria-checked="true"] i{right:27px}.sw:disabled{opacity:.5}
+.nbadge{position:absolute;top:1px;right:calc(50% - 26px);min-width:18px;height:18px;border-radius:18px;padding:0 5px;background:#E5484D;color:#fff;font:800 10.5px 'IBM Plex Sans Arabic';display:none;place-items:center;border:2px solid rgba(10,34,96,.94);line-height:1}
+.nbadge.on{display:grid}
+.bnav button .ic{font-size:22px;line-height:30px;height:30px;filter:grayscale(.5) opacity(.8);transition:.2s}.bnav button.on .ic{filter:none;transform:translateY(-2px) scale(1.08)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-weight:700;font-size:12.5px;color:var(--ink-soft);cursor:pointer}
+.chip.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tools select{flex:1;min-width:130px;width:auto;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);font:600 13px inherit;background:#fff;color:var(--ink)}
+.btn.sm{padding:9px 13px;font-size:12.5px;border-radius:10px}
+.nlist{display:grid;gap:8px}
+.nitem{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;box-shadow:0 2px 8px rgba(10,34,96,.04)}
+.nitem.un{background:#F4F8FF;border-color:#C9DAFB}
+.nitem.un::after{content:"";position:absolute;top:14px;left:12px;width:9px;height:9px;border-radius:50%;background:#1F63E0}
+.nico{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:#EEF3FF}
+.nico.ok{background:#E2F6EF}.nico.warn{background:#FFF1C9}.nico.bad{background:#FBE6E3}.nico.gold{background:var(--gold-soft)}
+.nmid{min-width:0;flex:1}.nmid b{display:block;font-size:14px;color:var(--deep);line-height:1.5}.nmid p{margin:2px 0 0;font-size:13px;color:#33405A;line-height:1.6}
+.nmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px;font-size:11.5px;color:var(--ink-soft)}
+.nmeta .who{background:#EEF3FF;color:var(--deep);border-radius:99px;padding:1px 9px;font-weight:700}
+.more{margin:12px auto 0;display:flex}
+/* المراسلة */
+.clist{display:grid;gap:8px}
+.citem{display:flex;gap:12px;align-items:center;width:100%;text-align:right;background:#fff;border:0;border-bottom:1px solid #EEF1F7;border-radius:0;padding:12px 6px;cursor:pointer;font:inherit;color:inherit}
+.citem:first-child{border-radius:14px 14px 0 0}.citem:last-child{border-bottom:0;border-radius:0 0 14px 14px}.citem:only-child{border-radius:14px}
+.clist{gap:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.citem:hover{background:#F7F9FE}
+.cav{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 19px 'Readex Pro';color:#fff;background:linear-gradient(135deg,#1F63E0,#0A2260)}
+.cav.t{background:linear-gradient(135deg,#FFB400,#E08A00);color:#2B1D00}
+.cmid{flex:1;min-width:0}.cmid b{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--deep)}
+.cmid small{display:block;color:#667781;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role-tag{font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:99px;background:#EEF3FF;color:var(--deep)}.role-tag.t{background:var(--gold-soft);color:#7A5200}
+.cun{flex:none;min-width:22px;height:22px;border-radius:22px;background:#25D366;color:#fff;font:800 11.5px sans-serif;display:grid;place-items:center;padding:0 6px}
+.gtitle{font-size:12.5px;color:var(--ink-soft);font-weight:800;margin:16px 4px 7px}
+/* محادثة بتصميم واتساب */
+.chat{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(10,34,96,.14);height:calc(100vh - 230px);min-height:380px}
+.chat-h{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(135deg,var(--deep),var(--deep-2));color:#fff;border-bottom:3px solid var(--gold)}
+.chat-h .back{margin:0;border:0;background:rgba(255,255,255,.16);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+.chat-h .cmid b{color:#fff}.chat-h .cmid small{color:#B9C6EA}.chat-h .role-tag{background:rgba(255,255,255,.16);color:#fff}.chat-h .cav{box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.thread{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:3px;background-color:#EFEAE2;background-image:radial-gradient(rgba(10,34,96,.055) 1.3px,transparent 1.3px),radial-gradient(rgba(255,180,0,.07) 1.3px,transparent 1.3px);background-size:22px 22px;background-position:0 0,11px 11px}
+.mb{position:relative;max-width:82%;padding:6px 10px 4px;border-radius:12px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;background:#fff;color:#111B21;box-shadow:0 1px 1px rgba(11,20,26,.16);align-self:flex-end;border-top-left-radius:0;margin-left:8px;unicode-bidi:plaintext}
+.mb::before{content:"";position:absolute;top:0;left:-8px;width:0;height:0;border-right:8px solid #fff;border-bottom:8px solid transparent}
+.mb.me{align-self:flex-start;background:#D9FDD3;color:#111B21;border-top-left-radius:12px;border-top-right-radius:0;margin-left:0;margin-right:8px}
+.mb.me::before{left:auto;right:-8px;border-right:0;border-left:8px solid #D9FDD3}
+.mb small{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:11px;color:#667781;margin-top:1px;direction:ltr;opacity:1}
+.mb.del{background:#F4F5F7}.tk{width:16px;height:16px;color:#8696A0;flex:none}.tk.r{color:#53BDEB}
+.mday{align-self:center;font-size:12px;color:#54656F;background:rgba(255,255,255,.92);box-shadow:0 1px 1px rgba(11,20,26,.13);border-radius:8px;padding:4px 12px;margin:8px 0}
+.sendrow{display:flex;gap:8px;padding:8px 10px;background:#F0F2F5;align-items:flex-end}
+.sendrow textarea{flex:1;resize:none;max-height:110px;padding:11px 16px;border-radius:24px;border:0;background:#fff;font:inherit;font-size:15px;line-height:1.55;box-shadow:0 1px 1px rgba(11,20,26,.1)}
+.sendrow textarea:focus{outline:0;box-shadow:0 0 0 2px rgba(0,168,132,.35)}
+.sendrow .send{flex:none;width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;background:#00A884;color:#fff;cursor:pointer;box-shadow:0 3px 8px rgba(0,168,132,.4);transition:.15s}.sendrow .send:active{transform:scale(.92)}.sendrow .send:disabled{opacity:.55}
+.sendrow .send svg{width:22px;height:22px;transform:scaleX(-1)}
+.hint{display:flex;gap:8px;align-items:flex-start;background:#EEF3FF;border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--deep);margin-bottom:12px}
+.bnav button{font-size:10.5px}
+@media(max-width:520px){.chat{height:calc(100vh - 210px)}}
+
+
+/* ===== زر الذهاب إلى المحفظة (الصفحة الرئيسية) ===== */
+.wal-go{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 16px;border:0;border-radius:22px;cursor:pointer;text-align:right;color:#fff;font-family:inherit;
+  background:linear-gradient(135deg,#050F2B,#0A2260 55%,#1F63E0 140%);box-shadow:0 16px 34px rgba(10,34,96,.30),0 0 0 1.5px rgba(255,209,92,.40);transition:transform .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent}
+.wal-go::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:130px;background:radial-gradient(circle at 100% 50%,rgba(255,180,0,.30),transparent 70%);pointer-events:none}
+.wal-go::after{content:"";position:absolute;top:0;bottom:0;width:70px;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);animation:walShine 3.8s 1s ease-in-out infinite;pointer-events:none}
+.wal-go:active{transform:scale(.975);box-shadow:0 8px 18px rgba(10,34,96,.30),0 0 0 1.5px rgba(255,209,92,.55)}
+.wal-go .wg-ic{flex:none;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;color:#3a2b05;background:linear-gradient(145deg,#FFE08A,#FFB400);box-shadow:0 10px 22px rgba(255,180,0,.45),0 0 0 6px rgba(255,180,0,.15);position:relative;z-index:1}
+.wal-go .wg-ic svg{width:26px;height:26px}
+.wal-go .wg-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;position:relative;z-index:1}
+.wal-go .wg-tx small{font-size:12px;font-weight:800;color:var(--gold-light);letter-spacing:.5px}
+.wal-go .wg-tx b{font:800 17px 'Readex Pro','IBM Plex Sans Arabic',sans-serif;color:#fff;line-height:1.4}
+.wal-go .wg-tx em{font-style:normal;font-size:12.5px;color:#C9D6F6;font-weight:600}
+.wal-go .wg-tx em i{font-style:normal;color:var(--gold-light);font-weight:800}
+.wal-go .wg-ar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#2B1D00;background:linear-gradient(160deg,#FFE08A,#FFB400);box-shadow:0 6px 14px rgba(255,180,0,.4);position:relative;z-index:1;transition:transform .2s}
+.wal-go .wg-ar svg{width:20px;height:20px}
+.wal-go:hover .wg-ar{transform:translateX(-4px)}
+@keyframes walShine{0%,55%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(520%) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){.wal-go::after{animation:none}}
+/* ===== محفظة ولي الأمر (نفس تصميم محفظة المعلم والطالب) ===== */
+.ew{--ew-deep:#0A2260;--ew-royal:#1F63E0;--ew-gold:#FFB400;--ew-gl:#FFD15C;--ew-ink:#0B1633;--ew-mut:#55627F;--ew-line:#E1E8F6;--ew-ok:#0E9F7E;--ew-bad:#D6453D;font-family:inherit;direction:rtl;color:var(--ew-ink)}
+.ew *{box-sizing:border-box}
+.ew button{font-family:inherit;cursor:pointer}
+.ew-head{display:flex;align-items:center;gap:12px;margin:6px 2px 16px}
+.ew-head i{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#FFD15C,#FFB400);color:#0A2260;box-shadow:0 8px 18px rgba(255,180,0,.35)}
+.ew-head i svg{width:23px;height:23px}
+.ew-head h2{margin:0;font-size:21px;font-weight:800}
+.ew-head p{margin:2px 0 0;font-size:13px;color:var(--ew-mut)}
+.ew-head .ew-grow{flex:1}
+
+/* ---------- بطاقة المحفظة ---------- */
+.wcard{position:relative;overflow:hidden;width:100%;border:0;text-align:right;color:#fff;border-radius:26px;padding:22px 22px 20px;min-height:208px;display:flex;flex-direction:column;justify-content:space-between;
+ background:radial-gradient(120% 140% at 100% 0%,#2D7BFF 0%,rgba(45,123,255,0) 55%),radial-gradient(90% 100% at 0% 100%,rgba(255,180,0,.38) 0%,rgba(255,180,0,0) 60%),linear-gradient(135deg,#0A2260 0%,#0E3290 55%,#123C9C 100%);
+ box-shadow:0 22px 44px rgba(10,34,96,.34),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .25s var(--ease,cubic-bezier(.2,.8,.2,1)),box-shadow .25s}
+.wcard:active{transform:scale(.985)}
+.wcard::before{content:"";position:absolute;inset:-40% -20% auto auto;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 38px rgba(255,255,255,.04),0 0 0 80px rgba(255,255,255,.03)}
+.wcard::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:wShine 5.5s ease-in-out infinite}
+@keyframes wShine{0%,55%{left:-80%}100%{left:140%}}
+.wc-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wc-brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;letter-spacing:.3px}
+.wc-brand em{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)}
+.wc-brand em svg{width:17px;height:17px}
+.wc-chip{width:42px;height:31px;border-radius:8px;background:linear-gradient(135deg,#FFE29A,#E8A400 60%,#FFD15C);position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.wc-chip::before,.wc-chip::after{content:"";position:absolute;background:rgba(120,70,0,.35)}
+.wc-chip::before{left:0;right:0;top:50%;height:1px}
+.wc-chip::after{top:0;bottom:0;left:35%;width:1px;box-shadow:12px 0 0 rgba(120,70,0,.35)}
+.wc-mid{position:relative;z-index:1;margin:14px 0 10px}
+.wc-lbl{font-size:12.5px;opacity:.78;font-weight:600;display:flex;align-items:center;gap:8px}
+.wc-eye{width:28px;height:28px;border-radius:9px;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.wc-eye svg{width:16px;height:16px}
+.wc-bal{display:flex;align-items:baseline;gap:8px;margin-top:4px;font-weight:800;line-height:1;direction:ltr;justify-content:flex-end}
+.wc-bal b{font-size:44px;letter-spacing:-.5px;font-variant-numeric:tabular-nums;text-shadow:0 4px 16px rgba(0,0,0,.25)}
+.wc-bal span{font-size:17px;color:var(--ew-gl)}
+.wc-bot{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;font-size:12.5px}
+.wc-name{font-weight:700;font-size:14.5px}
+.wc-id{opacity:.7;font-size:11.5px;letter-spacing:2px;direction:ltr;margin-top:2px}
+.wc-tap{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px;font-weight:700;font-size:12px}
+.wc-tap svg{width:14px;height:14px}
+
+/* ---- تحويل برمز المحفظة ---- */
+.w-acts.two{grid-template-columns:1fr 1fr}
+.w-acts.two .w-act{flex-direction:column;align-items:flex-start;gap:8px}
+.w-code{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;background:#fff;border:1.5px dashed #B9C5E3;border-radius:18px;padding:14px 16px;margin:16px 0 14px}
+.w-code span{grid-column:1/-1;text-align:center;color:var(--ew-mut);font-size:12.5px;font-weight:700}
+.w-code b{direction:ltr;text-align:center;font:800 20px/1.2 monospace;letter-spacing:2px;color:#0A2260;background:#F3F6FC;border-radius:12px;padding:10px 8px;word-break:break-all}
+.w-code button{border:0;background:#0A2260;color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer}
+/* ---------- أزرار سريعة ---------- */
+.w-acts{display:grid;gap:12px;margin:16px 0}
+.w-act{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;border:1.5px solid var(--ew-line);background:#fff;text-align:right;transition:.2s;box-shadow:0 6px 18px rgba(10,34,96,.05)}
+.w-act:hover{transform:translateY(-2px);border-color:var(--ew-gold)}
+.w-act i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
+.w-act i svg{width:22px;height:22px}
+.w-act.add i{background:#E4F6EF;color:#0E9F7E}
+.w-act.out i{background:#FFF1D2;color:#B87A00}
+.w-act b{display:block;font-size:15px}
+.w-act small{color:var(--ew-mut);font-size:12px}
+
+.ew-card{background:#fff;border:1.5px solid var(--ew-line);border-radius:22px;padding:16px;box-shadow:0 10px 30px rgba(10,34,96,.06);margin-top:14px}
+.ew-card h3{margin:0 0 12px;font-size:16px}
+.w-note{display:flex;gap:10px;align-items:flex-start;background:#FFF8E5;border:1px solid #FFE3A3;color:#6B4A00;border-radius:16px;padding:12px 14px;font-size:12.8px;line-height:1.7}
+.w-note svg{width:18px;height:18px;flex:none;margin-top:2px}
+
+/* ---------- سجل الطلبات ---------- */
+.w-tx{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px dashed var(--ew-line)}
+.w-tx:last-child{border-bottom:0}
+.w-tx i{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}
+.w-tx i svg{width:20px;height:20px}
+.w-tx.topup i{background:#E4F6EF;color:#0E9F7E}
+.w-tx.withdraw i{background:#FFF1D2;color:#B87A00}
+.w-tx.buy i{background:#E8EEFF;color:#1F63E0}
+.w-tx .t{flex:1;min-width:0}
+.w-tx .t b{display:block;font-size:14px}
+.w-tx .t small{color:var(--ew-mut);font-size:12px}
+.w-tx .a{font-weight:800;direction:ltr;font-size:15px;white-space:nowrap}
+.w-tx.topup .a{color:#0E9F7E}.w-tx.withdraw .a,.w-tx.buy .a{color:#C2410C}
+.w-st{display:inline-block;margin-top:3px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.w-st.pending{background:#FFF1C9;color:#8A5A00}.w-st.done{background:#DDF0E6;color:#0A7A5F}.w-st.rejected{background:#FBEAE7;color:#B3322B}
+.ew-empty{text-align:center;color:var(--ew-mut);padding:26px 10px;font-size:14px}
+.ew-empty svg{width:42px;height:42px;opacity:.35;display:block;margin:0 auto 8px}
+
+
+@media (max-width:420px){.wc-bal b{font-size:38px}}
+@media (prefers-reduced-motion:reduce){.wcard::after{animation:none}}
+.ew-head{margin-top:0}.w-hint{margin-top:12px}
+.bnav{overflow-x:auto;scrollbar-width:none}.bnav::-webkit-scrollbar{display:none}.bnav button{min-width:52px}.kids-sec{margin-bottom:16px}.kids-sec>h2{margin-bottom:12px}
+</style></head><body>
+
+<header class="topbar"><div class="topbar-in">
+ <a class="brand" href="index.html"><div class="brand-mark"><img src="assets/icon-192.png" alt=""></div><div><h1>Edu</h1><small>بوابة ولي الأمر</small></div></a>
+ <div class="top-actions">
+  <a class="pill-link" href="index.html">الرئيسية</a>
+  <div class="user-chip" id="user-chip"><div class="avatar" id="user-avatar">—</div><div class="uname" id="user-name">—</div>
+   <button class="icon-btn" id="logout" title="تسجيل الخروج" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div>
+ </div></div></header>
+
+<main class="stage">
+
+<section id="auth" class="narrow">
+ <div class="auth-hero"><div class="chars"><img src="assets/brand/characters/parent-mother.svg" alt=""><img src="assets/brand/characters/parent-father.svg" alt=""></div></div>
+ <div class="card" style="padding-top:44px">
+  <div class="eyebrow" id="auth-eyebrow">بوابة ولي الأمر</div>
+  <h2 id="auth-title">أهلاً بك 👋</h2><p class="muted" id="auth-sub" style="margin:0 0 12px">سجّل دخولك لمتابعة أبنائك</p>
+  <div class="seg"><button id="tab-login" class="on" type="button">تسجيل الدخول</button><button id="tab-signup" type="button">إنشاء حساب</button></div>
+  <form id="auth-form" novalidate>
+   <div id="name-wrap" class="hidden"><label for="name">الاسم</label><input id="name" maxlength="100" autocomplete="name" placeholder="اسم ولي الأمر"></div>
+   <label for="email">البريد الإلكتروني</label><input id="email" type="email" required autocomplete="email" dir="ltr" style="text-align:right" placeholder="name@example.com">
+   <label for="password">كلمة المرور</label><div class="pw"><input id="password" type="password" minlength="8" required autocomplete="current-password" dir="ltr" style="text-align:right" placeholder="8 أحرف على الأقل"><button type="button" class="eye" data-eye="password" aria-label="إظهار">👁</button></div>
+   <div id="confirm-wrap" class="hidden"><label for="password2">تأكيد كلمة المرور</label><div class="pw"><input id="password2" type="password" autocomplete="new-password" dir="ltr" style="text-align:right"><button type="button" class="eye" data-eye="password2" aria-label="إظهار">👁</button></div></div>
+   <div class="note hidden" id="signup-note"><img src="assets/brand/icons/icon-shield-check.svg" alt=""><span>استخدم بريداً <b>مختلفاً</b> عن بريد ابنك أو معلمه. حساب ولي الأمر منفصل تماماً عن حساب الطالب والمعلم ولا يمكن الدخول به إلى بوابتيهما.</span></div>
+   <button class="btn gold block" style="margin-top:18px" id="auth-submit">دخول</button>
+   <p id="auth-msg" class="msg"></p>
+  </form>
+ </div>
+</section>
+
+<section id="app" class="hidden">
+ <div id="v-kids" class="view">
+  <div class="hello"><div class="tx"><div class="eyebrow">ولي الأمر</div><h2 id="hello-title">أهلاً بك</h2><p id="hello-sub">تابع رحلة أبنائك التعليمية وادعم تقدمهم</p></div><div class="duo"><img src="assets/brand/characters/parent-father.svg" alt=""><img src="assets/brand/characters/parent-mother.svg" alt=""></div></div>
+  <div class="kpis">
+   <div class="kpi"><img src="assets/brand/icons/icon-parents.svg" alt=""><div><div class="lb">الأبناء المتابَعون</div><div class="vl" id="child-count">0</div></div></div>
+   <div class="kpi"><img src="assets/brand/icons/icon-trophy.png" alt=""><div><div class="lb">رصيد محفظتك</div><div class="vl" id="balance">—</div></div></div>
+  </div>
+   <button type="button" class="wal-go" id="go-wallet" aria-label="الذهاب إلى المحفظة"><span class="wg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><path d="M17 14h.01"/></svg></span><span class="wg-tx"><small>المحفظة</small><b>اشحن رصيدك وحوّل لأبنائك</b><em>رصيدك الحالي: <i id="wg-bal">—</i></em></span><span class="wg-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span></button>
+  <section class="kids-sec"><div class="eyebrow" style="color:#E69A00">التقارير</div><h2><img src="assets/brand/icons/icon-book.png" alt="">أبنائي وتقاريرهم</h2><div id="children"><div class="empty muted"><img src="assets/brand/icons/icon-lock.png" alt=""><p>لم يتم ربط أي طالب بعد.</p></div></div></section>
+ </div>
+
+
+ <div id="v-notifs" class="view hidden">
+  <section class="card" style="padding-bottom:14px">
+   <div class="eyebrow" style="color:#E69A00">مركز الإشعارات</div>
+   <h2>🔔 ماذا فعل أبنائي؟</h2>
+   <p class="muted" style="margin:0 0 12px">دخول الاختبارات وإنهاؤها، مغادرة شاشة الاختبار، الاشتراكات، وشراء الكتب والكورسات — فور حدوثها.</p>
+   <div class="chips" id="n-chips">
+    <button class="chip on" data-f="all" type="button">الكل</button>
+    <button class="chip" data-f="unread" type="button">غير المقروء</button>
+    <button class="chip" data-f="exams" type="button">📝 الاختبارات</button>
+    <button class="chip" data-f="subs" type="button">🎓 الاشتراكات</button>
+    <button class="chip" data-f="buys" type="button">🛒 المشتريات</button>
+    <button class="chip" data-f="certs" type="button">🏅 الشهادات</button>
+    <button class="chip" data-f="wallet" type="button">💰 المحفظة</button>
+   </div>
+   <div class="tools">
+    <select id="n-child" aria-label="تصفية حسب الابن" class="hidden"><option value="all">كل الأبناء</option></select>
+    <button class="btn soft sm" id="n-readall" type="button">✓ تعليم الكل كمقروء</button>
+    <button class="btn soft sm" id="n-perm" type="button">🔔 تنبيهات المتصفح</button>
+   </div>
+   <div id="n-list" class="nlist"><div class="empty muted"><p>جارٍ التحميل...</p></div></div>
+   <button class="btn soft more hidden" id="n-more" type="button">عرض المزيد</button>
+  </section>
+ </div>
+
+ <div id="v-chat" class="view hidden">
+  <div id="chat-list-box">
+   <section class="card">
+    <div class="eyebrow" style="color:#E69A00">المراسلة</div>
+    <h2>💬 الرسائل</h2>
+    <div class="hint">🔒 تراسل ابنك أو معلميه مباشرة. حسابك كولي أمر يظهر لهم بوضوح باسمك وصفتك، ولا يختلط بحساب الطالب أو المعلم.</div>
+    <div id="chat-contacts" class="clist"><div class="empty muted"><p>جارٍ التحميل...</p></div></div>
+   </section>
+  </div>
+  <div id="chat-thread-box" class="hidden"></div>
+ </div>
+
+ <div id="v-link" class="view hidden">
+  <section class="card">
+   <div class="eyebrow" style="color:#E69A00">ربط طالب</div>
+   <h2><img src="assets/brand/icons/icon-link.svg" alt="">متابعة طالب</h2>
+   <p class="muted" style="margin:0">اربط ابنك بحسابك لتظهر نتائجه ومستواه في كل مادة.</p>
+   <div class="seg2"><button id="m-cred" class="on" type="button">ببريد الطالب وكلمة مروره</button><button id="m-code" type="button">برمز الربط</button></div>
+   <form id="link-form" novalidate>
+    <div id="cred-box">
+     <label for="st-email">بريد الطالب</label><input id="st-email" type="email" dir="ltr" autocomplete="off" style="text-align:right" placeholder="student@example.com">
+     <label for="st-pass">كلمة مرور الطالب</label><div class="pw"><input id="st-pass" type="password" dir="ltr" autocomplete="new-password" style="text-align:right"><button type="button" class="eye" data-eye="st-pass" aria-label="إظهار">👁</button></div>
+     <div class="note"><img src="assets/brand/icons/icon-shield-check.svg" alt=""><span>تُستخدم كلمة المرور للتحقق اللحظي فقط، ولا تُحفظ في حسابك ولا في المتصفح.</span></div>
+    </div>
+    <div id="code-box" class="hidden"><label for="link-code">رمز الربط</label><input id="link-code" maxlength="10" dir="ltr" style="text-align:right" placeholder="الرمز الذي أنشأه الطالب من حسابه"></div>
+    <button class="btn gold block" style="margin-top:14px" id="link-child">ربط الطالب</button>
+    <p id="link-msg" class="msg"></p>
+   </form>
+  </section>
+ </div>
+
+ <div id="v-certs" class="view hidden">
+  <section class="card" style="padding-bottom:14px">
+   <div class="eyebrow" style="color:#E69A00">الشهادات والتفوق</div>
+   <h2>🏅 شهادات أبنائي وتفوقهم</h2>
+   <p class="muted" style="margin:0">كل شهادة يحصل عليها ابنك تظهر هنا فور صدورها، وتصله منك رسالة تحفيزية تلقائية.</p>
+  </section>
+  <section class="card pc-tg"><div class="tx"><h3>🎉 الرسالة التحفيزية التلقائية</h3><p class="muted" id="auto-sub">عند استلام ابنك شهادة تصله منك رسالة تحفيزية تلقائياً.</p></div><button type="button" class="sw" id="auto-sw" role="switch" aria-checked="true" aria-label="الرسالة التحفيزية التلقائية"><i></i></button></section>
+  <div id="certs-root"><div class="empty muted"><p>جارٍ التحميل…</p></div></div>
+ </div>
+
+ <div id="v-love" class="view hidden"><div id="love-root"></div></div>
+
+ <div id="v-wallet" class="view hidden"><div class="ew" id="wallet-root"><div class="ew-card ew-empty">جارٍ تحميل المحفظة…</div></div></div>
+
+ <nav class="bnav" id="bnav" aria-label="التنقل">
+  <button data-v="kids" class="on" type="button"><img src="assets/brand/icons/icon-parents.svg" alt=""><span>أبنائي</span></button>
+  <button data-v="notifs" type="button"><span class="ic">🔔</span><span>الإشعارات</span><i class="nbadge" id="nb-notifs">0</i></button>
+  <button data-v="chat" type="button"><span class="ic">💬</span><span>الرسائل</span><i class="nbadge" id="nb-chat">0</i></button>
+  <button data-v="certs" type="button"><span class="ic">🏅</span><span>الشهادات</span><i class="nbadge" id="nb-certs">0</i></button>
+  <button data-v="love" type="button"><span class="ic">💌</span><span>محبة</span></button>
+  <button data-v="link" type="button"><img src="assets/brand/icons/icon-link.svg" alt=""><span>ربط طالب</span></button>
+  <button data-v="wallet" type="button"><img src="assets/brand/icons/icon-trophy.png" alt=""><span>المحفظة</span></button>
+ </nav>
+</section>
+
+</main>
+<script src="focus.js?v=1"></script><script src="edu-dialog.js?v=20261201"></script><script src="subject-icons.js"></script><script src="certificates.js"></script><script src="parent-chat.js?v=20261129"></script><script src="love.js?v=3"></script><script src="parent-child.js?v=1"></script><script src="parent.js?v=20261201c"></script><script src="sfx.js?v=1"></script>
+</body></html>
