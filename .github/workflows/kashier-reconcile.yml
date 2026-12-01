@@ -1,0 +1,21 @@
+name: kashier-reconcile
+# شبكة أمان: تلتقط أي دفعة أو تحويل لم يصل إشعاره من كاشير (كل 5 دقائق)
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+concurrency:
+  group: kashier-reconcile
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Reconcile
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body -sS -X POST "$SUPABASE_URL/functions/v1/kashier-reconcile" \
+            -H "x-cron-secret: $CRON_SECRET" -H "Content-Type: application/json" -d '{}'
