@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD15C"/><stop offset="1" stop-color="#E69A00"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#1F63E0"/></linearGradient>
+<linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3A8F"/><stop offset="1" stop-color="#071A4A"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FD6BC"/><stop offset="1" stop-color="#0E9F86"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0BE9A"/><stop offset="1" stop-color="#D99A74"/></linearGradient>
+<radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0A2260" stop-opacity=".3"/><stop offset="1" stop-color="#0A2260" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="256" cy="462" rx="150" ry="22" fill="url(#sh)"/><path d="M256 76 C132 76 56 170 66 270 C76 372 170 440 262 436 C310 434 322 396 296 374 C270 352 290 316 330 316 H386 C428 316 452 290 450 250 C446 150 372 76 256 76Z" fill="url(#g)" stroke="#0A2260" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="160" cy="224" r="30" fill="#D6453D" stroke="#0A2260" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="240" cy="154" r="30" fill="url(#b)" stroke="#0A2260" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="340" cy="176" r="30" fill="url(#t)" stroke="#0A2260" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="166" cy="320" r="30" fill="#7B4DD8" stroke="#0A2260" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M340 430 L450 300" stroke="#0A2260" stroke-width="22" stroke-linecap="round"/><path d="M340 430 L450 300" stroke="#C98600" stroke-width="10" stroke-linecap="round"/></svg>
