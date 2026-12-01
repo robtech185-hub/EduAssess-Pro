@@ -46,16 +46,28 @@
 
   /* ---------- الحصول على رابط الكتاب (لا يُجلب مع قائمة المكتبة؛ يُتحقق من الملكية في قاعدة البيانات) ---------- */
   function errText(e) { return String((e && (e.message || e.details)) || ""); }
+  function isFreeBook(b) { return !(b && b.is_free === false && (Number(b.price) || 0) > 0); }
+  async function directUrl(c, b) {
+    try {
+      var q = await c.from("edu_books").select("pdf_url").eq("id", b.id).maybeSingle();
+      if (q && q.data && q.data.pdf_url) return String(q.data.pdf_url);
+    } catch (e) {}
+    return "";
+  }
   async function getUrl(b) {
     var c = window.sbClient; if (!c) throw { code: "net" };
-    var missing = false;
+    var missing = false, free = isFreeBook(b);
     try {
       var r = await c.rpc("edu_book_read_url", { p_book: String(b.id) });
       if (!r.error && r.data) return String(r.data);
       if (r.error) {
         var m = errText(r.error);
         if (/not_purchased/i.test(m)) throw { code: "buy" };
-        if (/not_authenticated/i.test(m)) throw { code: "auth" };
+        /* الكتاب المجاني لا يحتاج تسجيل دخول: نقرأ الرابط مباشرة */
+        if (/not_authenticated/i.test(m)) {
+          if (free) { var du = await directUrl(c, b); if (du) return du; }
+          throw { code: "auth" };
+        }
         if (/book_not_available/i.test(m)) throw { code: "gone" };
         if (/edu_book_read_url/i.test(m) && /(not exist|schema cache|could not find)/i.test(m)) missing = true;
         else if (!/no_file/i.test(m)) throw { code: "net" };
@@ -233,7 +245,7 @@
       var did = driveId(url);
       if (did) {
         var px = await proxyOpts(S); if (R !== S) return;
-        return startPdf(S, px.url, { headers: px.headers, fb: "https://drive.google.com/file/d/" + did + "/preview" });
+        return startPdf(S, px.url, { headers: px.headers, noFrame: true, alt: "https://drive.usercontent.google.com/download?id=" + encodeURIComponent(did) + "&export=download&confirm=t" });
       }
       await startPdf(S, url);
     } catch (e) { if (R !== S) return; fail(e && e.code ? e.code : "net", !(e && (e.code === "buy" || e.code === "setup" || e.code === "nofile" || e.code === "gone"))); }
@@ -282,15 +294,24 @@
   async function proxyOpts(S) {
     var c = window.sbClient, base = c && (c.supabaseUrl || (window.EDU_SB && window.EDU_SB.url)) || "", tok = "";
     try { var r = await c.auth.getSession(); tok = r && r.data && r.data.session && r.data.session.access_token || ""; } catch (e) {}
-    return { url: base + "/functions/v1/book-file?book=" + encodeURIComponent(S.id), headers: tok ? { Authorization: "Bearer " + tok } : undefined };
+    var key = (c && (c.supabaseKey || c.anonKey)) || (window.EDU_SB && (window.EDU_SB.key || window.EDU_SB.anonKey)) || "";
+    var h = {}; if (key) h.apikey = key;
+    if (tok) h.Authorization = "Bearer " + tok; else if (key) h.Authorization = "Bearer " + key;
+    return { url: base + "/functions/v1/book-file?book=" + encodeURIComponent(S.id), headers: h };
   }
   async function startPdf(S, url, o) {
-    var alt = (o && o.fb) || "https://docs.google.com/gview?embedded=1&url=" + encodeURIComponent(url);
-    var lib; try { lib = await loadPdfJs(); } catch (e) { return startFrame(S, alt); }
+    /* روابط درايف: لا نستخدم أي إطار من Google لأنه يطلب تسجيل الدخول بحساب Google */
+    var noFrame = !!(o && o.noFrame), alt = noFrame ? "" : "https://docs.google.com/gview?embedded=1&url=" + encodeURIComponent(url);
+    function giveUp() { if (noFrame) { fail("net", true); return null; } return startFrame(S, alt); }
+    var lib; try { lib = await loadPdfJs(); } catch (e) { return giveUp(); }
     if (R !== S) return;
     var doc;
     try { doc = await lib.getDocument({ url: url, withCredentials: false, httpHeaders: (o && o.headers) || undefined }).promise; }
-    catch (e) { if (R !== S) return; return startFrame(S, alt); } /* غالبًا CORS: نعرضه عبر عارض خارجي */
+    catch (e) {
+      if (R !== S) return;
+      if (o && o.alt) { try { doc = await lib.getDocument({ url: o.alt, withCredentials: false }).promise; } catch (e2) {} }
+      if (!doc) { if (R !== S) return; return giveUp(); } /* غالبًا CORS */
+    }
     if (R !== S) { try { doc.destroy(); } catch (x) {} return; }
     S.doc = doc; S.n = doc.numPages; S.mode = "canvas";
     await bmLoad(S); if (R !== S) return;
