@@ -84,11 +84,34 @@
       try { var m = await C.me(); uid = m.id || "local"; uname = m.name || ""; } catch (e) {}
       var d = null; try { d = JSON.parse(ls(key()) || "null"); } catch (e) {}
       R = blank(); if (d && typeof d === "object") for (var k in R) if (d[k] != null) R[k] = d[k];
+      /* ترحيل: آخر صفحة وصل لها الطالب (يحفظها القارئ) تُحتسب كأبعد صفحة، فتصحّ النسبة للكتب المقروءة سابقًا */
+      for (var bk in R.books) { var rr = R.books[bk], sp = Number(ls("edu_rd_p_" + bk)) || 0; if (sp > (rr.max || 0)) rr.max = sp; }
+      setTimeout(syncAll, 2500);
       return R;
     })();
     return ready;
   }
   function save() { if (R) ls(key(), JSON.stringify(R)); }
+  /* التقدّم الحقيقي = أبعد صفحة وصل إليها الطالب (أو عدد الصفحات التي توقف عندها، أيهما أكبر).
+     سابقًا كان يُحسب فقط من الصفحات التي بقي فيها ٦ ثوانٍ، فيظهر ٣٣٪ لمن قلّب الكتاب كاملًا بسرعة. */
+  function cov(r) { return Math.max(r.seen ? r.seen.length : 0, r.max || 0); }
+  function pctOf(r) { return r && r.total ? Math.min(100, Math.round(cov(r) / r.total * 100)) : 0; }
+  /* مزامنة التقدّم مع قاعدة البيانات ليراه ولي الأمر */
+  var syncT = 0;
+  function syncRows(ids) {
+    var c = window.sbClient; if (!c || !R || uid === "local") return;
+    var rows = [];
+    ids.forEach(function (id) { var r = R.books[id]; if (r && r.max > 0) rows.push({ user_id: uid, book_id: id, page: Math.min(r.max, r.total || r.max), total: r.total || 0, updated_at: new Date().toISOString() }); });
+    if (!rows.length) return;
+    try { Promise.resolve(c.from("edu_reading_progress").upsert(rows, { onConflict: "user_id,book_id" })).catch(function () {}); } catch (e) {}
+  }
+  var dirty = {};
+  function syncSoon(id, now) {
+    dirty[id] = 1; clearTimeout(syncT);
+    var go = function () { var ids = Object.keys(dirty); dirty = {}; syncRows(ids); };
+    if (now) go(); else syncT = setTimeout(go, 2500);
+  }
+  function syncAll() { if (R) syncRows(Object.keys(R.books)); }
   function streak() {
     var s = 0, off = R.days[today()] ? 0 : -1;
     while (R.days[today(off - s)]) s++;
@@ -159,8 +182,21 @@
   }
   function bookRec(b) {
     var id = String(b.id), r = R.books[id];
-    if (!r) { r = R.books[id] = { title: b.title || "", seen: [], total: 0, done: false, cat: b.category_id != null ? String(b.category_id) : "" }; addXP(5, "open"); }
+    if (!r) { r = R.books[id] = { title: b.title || "", seen: [], max: 0, total: 0, done: false, cat: b.category_id != null ? String(b.category_id) : "" }; addXP(5, "open"); }
     return r;
+  }
+  function finishCheck(b, r) {
+    if (!r.done && r.total >= 3 && cov(r) >= Math.ceil(r.total * .9)) {
+      r.done = true; addXP(50, "done");
+      celebrate({ type: "done", icon: "🏆", kicker: "إنجاز", title: "أنهيت كتاب «" + (b.title || "") + "»", text: "كتاب كامل في رصيدك. هذه شهادتك تذكارًا.", xp: 50, cert: { head: "شهادة إتمام قراءة", line: "لإتمامه قراءة كتاب «" + (b.title || "") + "»", sub: "" } });
+    }
+  }
+  /* يُسجَّل فور تقليب الصفحة (دون انتظار ٦ ثوانٍ) */
+  function trackPage(b, page, total) {
+    var n = Number(page); if (!n || n < 1) return;
+    var r = bookRec(b); if (total) r.total = total;
+    if (n > (r.max || 0)) { r.max = n; }
+    finishCheck(b, r); checkBadges(); save(); syncSoon(String(b.id)); refreshPanel();
   }
   function countPage(b, page, total) {
     var r = bookRec(b); if (total) r.total = total;
@@ -174,10 +210,7 @@
       R.goalDays[td] = 1; R.goals++;
       celebrate({ type: "goal", icon: "🎯", kicker: "هدف اليوم", title: "أحسنت! حققت هدفك اليومي", text: "قرأت " + arn(DAILY_GOAL) + " صفحات اليوم. افتح صندوق الكنز من لوحة الجوائز!" });
     }
-    if (!r.done && r.total >= 3 && r.seen.length >= Math.ceil(r.total * .9)) {
-      r.done = true; addXP(50, "done");
-      celebrate({ type: "done", icon: "🏆", kicker: "إنجاز", title: "أنهيت كتاب «" + (b.title || "") + "»", text: "كتاب كامل في رصيدك. هذه شهادتك تذكارًا.", xp: 50, cert: { head: "شهادة إتمام قراءة", line: "لإتمامه قراءة كتاب «" + (b.title || "") + "»", sub: "" } });
-    }
+    finishCheck(b, r);
     checkBadges(); save(); refreshPanel();
   }
 
@@ -199,11 +232,12 @@
     var d = e.detail; if (!d || !cur) return;
     cur.paged = true; clearTimeout(cur.timer);
     var b = d.book, p = d.page, n = d.total, c0 = cur;
+    init().then(function () { trackPage(b, p, n); });
     cur.timer = setTimeout(function () { if (cur === c0) init().then(function () { countPage(b, p, n); }); }, DWELL_MS);
   });
   function clearTimers() { if (!cur) return; clearTimeout(cur.timer); clearTimeout(cur.frame); clearInterval(cur.vi); }
   document.addEventListener("edu:read-close", function () {
-    clearTimers(); cur = null;
+    clearTimers(); cur = null; syncSoon("", true);
     setTimeout(function () { flush(); refreshPanel(); try { if (host && mode === "shelves") renderShelves(); } catch (e) {} }, 450);
   });
 
@@ -251,8 +285,8 @@
   function inProgress() {
     var best = null;
     L.state.books.forEach(function (b) {
-      var r = R && R.books[String(b.id)]; if (!r || r.done || !r.total || !r.seen.length) return;
-      if (!best || r.seen.length > best.r.seen.length) best = { b: b, r: r };
+      var r = R && R.books[String(b.id)]; if (!r || r.done || !r.total || !cov(r)) return;
+      if (!best || cov(r) > cov(best.r)) best = { b: b, r: r };
     });
     return best;
   }
@@ -274,7 +308,7 @@
       '<div class="lr-cell"><div class="lr-ring">' + ring(Math.min(1, td / DAILY_GOAL)) + '<span>' + arn(Math.min(td, DAILY_GOAL)) + '/' + arn(DAILY_GOAL) + '</span></div><small>هدف اليوم: صفحات</small></div>' +
       '<button type="button" class="lr-cell lr-chest ' + chestCls + '" id="lr-chest" ' + (chestCls === "locked" ? 'aria-disabled="true"' : "") + '>' + CHEST.replace(/id="lrc/g, 'id="lrx').replace(/url\(#lrc/g, "url(#lrx") + '<small>' + chestTxt + '</small></button></div>' +
       '<div class="lr-acts"><button type="button" class="lr-btn" id="lr-badges">🏅 أوسمتي وجوائزي</button></div></div>' +
-      (ip ? '<button type="button" class="lr-cont" id="lr-cont" data-id="' + esc(ip.b.id) + '">' + L.coverHTML(ip.b) + '<div><small>أكمل من حيث توقفت</small><b>' + esc(ip.b.title) + '</b><div class="lr-bar"><i style="width:' + Math.min(100, Math.round(ip.r.seen.length / ip.r.total * 100)) + '%"></i></div></div><em>' + arn(Math.min(100, Math.round(ip.r.seen.length / ip.r.total * 100))) + '٪</em></button>' : "") +
+      (ip ? '<button type="button" class="lr-cont" id="lr-cont" data-id="' + esc(ip.b.id) + '">' + L.coverHTML(ip.b) + '<div><small>أكمل من حيث توقفت</small><b>' + esc(ip.b.title) + '</b><div class="lr-bar"><i style="width:' + pctOf(ip.r) + '%"></i></div></div><em>' + arn(pctOf(ip.r)) + '٪</em></button>' : "") +
       '<div class="lr-mode"><div class="lr-seg" role="group" aria-label="طريقة العرض"><button type="button" data-m="shelves" class="' + (mode === "shelves" ? "on" : "") + '" aria-pressed="' + (mode === "shelves") + '">🗄️ رفوف المكتبة</button><button type="button" data-m="cards" class="' + (mode === "cards" ? "on" : "") + '" aria-pressed="' + (mode === "cards") + '">🗂️ بطاقات</button></div></div>';
   }
   function refreshPanel() {
@@ -400,7 +434,7 @@
     var h = hash(b.id), ic = L.parseIcon(b.cover_icon), t = String(b.title || ""), len = Math.min(t.length, 36);
     var w = 32 + (len > 13 ? 11 : 0) + (len > 26 ? 6 : 0) + (h % 6), ht = 150 + (h >> 3) % 46;
     var col = SPINES[(ic.g * 3 + h) % SPINES.length], gold = GOLDS[(h >> 5) % GOLDS.length];
-    var rec = R && R.books[String(b.id)], pct = rec && rec.total ? Math.min(100, Math.round(rec.seen.length / rec.total * 100)) : 0;
+    var rec = R && R.books[String(b.id)], pct = pctOf(rec);
     var free = (b.is_free !== false && !(Number(b.price) > 0)), owned = !free && L.state.owned && L.state.owned[String(b.id)];
     var isNew = b.published_at && (Date.now() - new Date(b.published_at).getTime()) < 7 * 864e5;
     return { html: '<button type="button" class="lr-bk" data-id="' + esc(b.id) + '" aria-label="' + esc((b.title || "") + " — " + L.priceText(b)) + '" style="--w:' + w + 'px;--h:' + ht + 'px;--c:' + col + ';--g:' + gold + ';--d:' + Math.min(i, 24) * 28 + 'ms">' +

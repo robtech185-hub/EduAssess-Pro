@@ -66,7 +66,7 @@
     });
     /* القراءة والتعلّم */
     var O = ov || {};
-    m.reading = O.reading || []; m.owned = O.owned_books || []; m.courses = O.courses || []; m.planner = O.planner || []; m.teachers = O.teachers || [];
+    m.reading = mergeReading(O.reading || [], ov && ov.__rd || []); m.owned = O.owned_books || []; m.courses = O.courses || []; m.planner = O.planner || []; m.teachers = O.teachers || [];
     var now = Date.now(), wk = now - 7 * DAY;
     var tasks = m.planner.filter(function (i) { return i.due_at; });
     m.tasksDoneWeek = tasks.filter(function (i) { return i.done_at && +new Date(i.done_at) >= wk; }).length;
@@ -145,6 +145,19 @@
   function stat(ic, v, l, t) { return '<div class="pk-st ' + (t || '') + '"><i>' + ic + '</i><b>' + v + '</b><span>' + l + '</span></div>'; }
   function empty(ic, t, p) { return '<div class="pk-empty"><i>' + ic + '</i><b>' + t + '</b><p>' + p + '</p></div>'; }
   function head(ic, t, sub) { return '<div class="pk-sh"><i>' + ic + '</i><div><h4>' + t + '</h4>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></div>'; }
+  /* يدمج كتب RPC القديمة مع جدول التقدّم الجديد (الأحدث أولًا، دون تكرار) */
+  function mergeReading(a, b) {
+    var by = {}, out = [];
+    (a || []).concat(b || []).forEach(function (r) {
+      var k = String(r.id || r.book_id || r.title);
+      if (!by[k]) { by[k] = r; out.push(r); return; }
+      var o = by[k]; if ((Number(r.page) || 0) > (Number(o.page) || 0)) o.page = r.page;
+      if (r.total) o.total = r.total;
+      if (+new Date(r.updated_at) > +new Date(o.updated_at)) o.updated_at = r.updated_at;
+      ['title', 'category', 'cover_url', 'cover_icon'].forEach(function (f) { if (!o[f] && r[f]) o[f] = r[f]; });
+    });
+    return out.sort(function (x, y) { return +new Date(y.updated_at) - +new Date(x.updated_at); });
+  }
   function cover(b) {
     var ic = String(b.cover_icon || '');
     if (b.cover_url) return '<img src="' + esc(b.cover_url) + '" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{textContent:\'📘\'}))">';
@@ -174,7 +187,7 @@
     var h = '';
     h += '<section class="pk-card">' + head('📖', 'يقرأ الآن', 'آخر الكتب التي فتحها ومكان توقفه') +
       (m.reading.length ? '<div class="pk-books">' + m.reading.slice(0, 6).map(function (b) {
-        return '<div class="pk-book"><div class="cv">' + cover(b) + '</div><div class="bi"><b>' + esc(b.title || 'كتاب') + '</b>' + (b.category ? '<span class="tag">' + esc(b.category) + '</span>' : '') + '<small>وصل إلى صفحة ' + num(b.page) + ' · ' + esc(ago(b.updated_at)) + '</small></div></div>';
+        return '<div class="pk-book"><div class="cv">' + cover(b) + '</div><div class="bi"><b>' + esc(b.title || 'كتاب') + '</b>' + (b.category ? '<span class="tag">' + esc(b.category) + '</span>' : '') + '<small>وصل إلى صفحة ' + num(b.page) + (b.total ? ' من ' + num(b.total) + ' (' + num(Math.min(100, Math.round(b.page / b.total * 100))) + '٪)' : '') + ' · ' + esc(ago(b.updated_at)) + '</small></div></div>';
       }).join('') + '</div>' : empty('📚', 'لا قراءة حالية', 'عندما يفتح كتاباً سيظهر هنا مكان توقفه.')) + '</section>';
     h += '<section class="pk-card">' + head('🗃️', 'مكتبته', num(m.owned.length) + ' كتاب في مكتبته') +
       (m.owned.length ? '<div class="pk-shelf">' + m.owned.slice(0, 12).map(function (b) { return '<div class="pk-mini"><div class="cv">' + cover(b) + '</div><small>' + esc(b.title || '') + '</small></div>'; }).join('') + '</div>' : empty('📘', 'مكتبته فارغة', 'لم يشترِ كتباً بعد.')) + '</section>';
@@ -271,9 +284,11 @@
     if (S.ov[id]) return;
     S.ov[id] = { state: 'loading' };
     var sb = S.ctx.sb;
-    Promise.resolve(sb.rpc('edu_parent_child_overview', { p_student: id })).then(function (r) {
+    var rdP = Promise.resolve(sb.rpc('edu_parent_child_reading', { p_student: id })).then(function (x) { return x && !x.error && Array.isArray(x.data) ? x.data : []; }).catch(function () { return []; });
+    Promise.all([Promise.resolve(sb.rpc('edu_parent_child_overview', { p_student: id })), rdP]).then(function (a) {
+      var r = a[0];
       if (r.error) { if (window.console) console.warn('child_overview', r.error.message); S.ov[id] = { state: 'err' }; }
-      else S.ov[id] = { state: 'ok', data: r.data || {} };
+      else { var d = r.data || {}; d.__rd = a[1]; S.ov[id] = { state: 'ok', data: d }; }
       if (S.sel === id) paint();
     }).catch(function () { S.ov[id] = { state: 'err' }; if (S.sel === id) paint(); });
   }
