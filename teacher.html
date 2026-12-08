@@ -1738,9 +1738,9 @@ function avInit(){
  ['dragenter','dragover'].forEach(n=>ring.addEventListener(n,e=>{e.preventDefault();ring.classList.add('over')}));
  ['dragleave','drop'].forEach(n=>ring.addEventListener(n,e=>{e.preventDefault();ring.classList.remove('over')}));
  const up=async f=>{if(ring.classList.contains('busy'))return;ring.classList.add('busy');say('');
-  try{const blob=await avCrop(f),path=me.id+'/avatar.jpg',o={contentType:'image/jpeg',upsert:true,cacheControl:'60'};
+  try{const blob=await avCrop(f),path=me.id+'/avatar.jpg',o={contentType:'image/jpeg',cacheControl:'60'};
    let r=await sbClient.storage.from(AVB).upload(path,blob,o);
-   if(r.error){await sbClient.storage.from(AVB).remove([path]).catch(()=>{});r=await sbClient.storage.from(AVB).upload(path,blob,o)}
+   if(r.error&&/exist|duplicate/i.test(r.error.message)){await sbClient.storage.from(AVB).remove([path]);r=await sbClient.storage.from(AVB).upload(path,blob,o)}
    if(r.error)throw r.error;
    AVV=String(Date.now());try{localStorage.setItem('edu_av_v',AVV)}catch(e){}
    avPaint();say('تم حفظ صورتك بنجاح','ok');toast('تم حفظ صورتك الشخصية')}
