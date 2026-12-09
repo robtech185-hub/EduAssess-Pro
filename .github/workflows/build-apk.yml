@@ -1,0 +1,191 @@
+name: build-apk
+on:
+  workflow_dispatch: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+
+      - name: تجهيز ملفات التطبيق (www)
+        run: |
+          for f in focus.js sfx.js native.js proctor.js reader.js reader.css android-native/ExamLockPlugin.java android-native/MainActivity.java; do
+            [ -f "$f" ] || { echo "ملف ناقص في المستودع: $f"; exit 1; }
+          done
+          mkdir -p www
+          cp focus.js sfx.js gate.css adventure.css adventure.js planner.js planner.css places.js love.js index.html exam.html teacher.html i18n.js i18n-dict.js push.js native.js proctor.js sw.js ui.js ui.css wallet.js courses.js wallet.css library.js library.css library-room.js library-room.css reader.js reader.css library-teacher.js library-teacher.css ads.js certificates.js manifest.webmanifest edu-dialog.js parent-chat.js parent-child.css parent-child.js parent.html parent.js student-family.html pay-return.html subject-icons.js teacher-earnings.js teacher-paywall.js www/
+          cp -r assets www/assets
+          if [ -f supabase.js ]; then cp supabase.js www/; else echo "::warning::supabase.js غير موجود في المستودع — لن يتصل التطبيق بقاعدة البيانات"; fi
+          for f in assets/edu.css assets/edu.js; do
+            [ -f "$f" ] || { echo "تنبيه: الملف غير موجود في المستودع وسيُنشأ فارغًا: $f"; touch "www/$f"; }
+          done
+          for f in assets/cert1.webp assets/cert2.webp assets/cert3.webp assets/cert4.webp assets/poster.jpg assets/promo.mp4 assets/student.png assets/teacher.png; do
+            [ -f "$f" ] || echo "تنبيه: صورة ناقصة ستظهر مكسورة في الصفحة الرئيسية: $f"
+          done
+
+      - name: إنشاء مشروع أندرويد (Capacitor)
+        run: |
+          npm init -y
+          npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/local-notifications@8 @capacitor/push-notifications@8 sharp@0.33
+          npx cap init "Edu" com.eduassess.app --web-dir www
+          npx cap add android
+
+      - name: أيقونة التطبيق
+        run: |
+          cat > icon.js <<'EOF'
+          const sharp = require("sharp");
+          const R = "android/app/src/main/res";
+          const sizes = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
+          (async () => {
+            for (const [d, s] of Object.entries(sizes)) {
+              for (const n of ["ic_launcher", "ic_launcher_round", "ic_launcher_foreground"]) {
+                await sharp("assets/logo.png").resize(s, s, { fit: "contain", background: { r: 255, g: 255, b: 255, alpha: 0 } }).png().toFile(R + "/mipmap-" + d + "/" + n + ".png");
+              }
+            }
+          })().catch(e => { console.error(e); process.exit(1); });
+          EOF
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          node icon.js
+
+      - name: صلاحيات الإشعارات
+        run: |
+          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+
+      - name: أيقونة الإشعارات (صغيرة بيضاء + كبيرة بألوان الشعار)
+        run: |
+          cat > notif-icon.js <<'EOF'
+          const sharp = require("sharp");
+          const fs = require("fs");
+          const R = "android/app/src/main/res";
+          (async () => {
+            const { data, info } = await sharp("assets/logo.png").ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+            const out = Buffer.alloc(data.length);
+            for (let i = 0; i < data.length; i += 4) {
+              const on = data[i + 3] > 40 && data[i] > 150;
+              out[i] = 255; out[i + 1] = 255; out[i + 2] = 255; out[i + 3] = on ? 255 : 0;
+            }
+            const base = await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } }).trim().png().toBuffer();
+            const sizes = { mdpi: 24, hdpi: 36, xhdpi: 48, xxhdpi: 72, xxxhdpi: 96 };
+            for (const [d, s] of Object.entries(sizes)) {
+              const dir = R + "/drawable-" + d;
+              fs.mkdirSync(dir, { recursive: true });
+              await sharp(base).resize(s, s, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(dir + "/ic_stat_icon_config_sample.png");
+            }
+            fs.mkdirSync(R + "/drawable", { recursive: true });
+            await sharp("assets/logo.png").resize(192, 192).png().toFile(R + "/drawable/edu_large_icon.png");
+            await sharp(base).resize(72, 72, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(R + "/drawable/ic_stat_icon_config_sample.png");
+          })().catch(e => { console.error(e); process.exit(1); });
+          EOF
+          node notif-icon.js
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="edu_notif_color">#0A2260</color>\n</resources>\n' > android/app/src/main/res/values/edu_notif.xml
+          sed -i 's#</application>#    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_icon_config_sample"/>\n        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/edu_notif_color"/>\n    </application>#' android/app/src/main/AndroidManifest.xml
+          grep -q default_notification_icon android/app/src/main/AndroidManifest.xml || { echo "::error::فشل إضافة أيقونة الإشعارات"; exit 1; }
+          # الصورة الكبيرة الملوّنة داخل الإشعارات المحلية
+          sed -i 's/channelId: CH/channelId: CH, largeIcon: "edu_large_icon"/g' www/native.js
+          sed -i 's/channelId: "edu"/channelId: "edu", largeIcon: "edu_large_icon"/g' www/planner.js
+          grep -q 'largeIcon' www/native.js || { echo "::error::فشل إضافة الصورة الكبيرة في native.js"; exit 1; }
+          grep -q 'largeIcon' www/planner.js || { echo "::error::فشل إضافة الصورة الكبيرة في planner.js"; exit 1; }
+
+      - name: قفل الاختبار + الكاميرا (أندرويد)
+        run: |
+          D=android/app/src/main/java/com/eduassess/app
+          mkdir -p "$D"
+          cp android-native/ExamLockPlugin.java android-native/MainActivity.java "$D/"
+          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/>\n    <uses-feature android:name="android.hardware.camera" android:required="false"/>\n    <uses-feature android:name="android.hardware.camera.front" android:required="false"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.CAMERA' android/app/src/main/AndroidManifest.xml || { echo "::error::فشل إضافة صلاحية الكاميرا"; exit 1; }
+          grep -q 'ExamLockPlugin' "$D/MainActivity.java"
+
+      - name: Firebase (إشعارات تصل والتطبيق مغلق)
+        env:
+          GSJ: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          # Firebase اختياري: غيابه (أو خطؤه) لا يُفشل البناء، بل يُبنى التطبيق بدون إشعارات FCM (تبقى تنبيهات الجدولة المحلية تعمل)
+          FCM=0
+          if [ -z "$GSJ" ]; then
+            echo "::warning::السر GOOGLE_SERVICES_JSON غير موجود — سيُبنى التطبيق بدون إشعارات FCM (الإشعارات الفورية والتطبيق مغلق). لتفعيلها أضف السر من Settings > Secrets and variables > Actions."
+          elif ! echo "$GSJ" | base64 -d > android/app/google-services.json 2>/dev/null; then
+            echo "::warning::قيمة GOOGLE_SERVICES_JSON ليست base64 صالحًا — سيُبنى التطبيق بدون FCM."
+            rm -f android/app/google-services.json
+          elif ! grep -q '"package_name": *"com.eduassess.app"' android/app/google-services.json; then
+            echo "::warning::package_name داخل google-services.json يجب أن يكون com.eduassess.app — سيُبنى التطبيق بدون FCM."
+            rm -f android/app/google-services.json
+          else
+            FCM=1; echo "تم وضع google-services.json"
+          fi
+          # بدون FCM نعطّل تسجيل الإشعارات في الواجهة حتى لا ينهار التطبيق عند تشغيله
+          if [ "$FCM" = "0" ]; then sed -i '1i window.EDU_NO_FCM=true;' www/native.js; fi
+
+      - name: ربط أيقونة الإشعارات الصغيرة بالمكتبة
+        run: |
+          node -e '
+          const fs=require("fs");
+          const f=fs.existsSync("capacitor.config.json")?"capacitor.config.json":null;
+          if(!f){console.error("capacitor.config.json غير موجود");process.exit(1);}
+          const c=JSON.parse(fs.readFileSync(f,"utf8"));
+          c.plugins=c.plugins||{};
+          c.plugins.LocalNotifications={smallIcon:"ic_stat_icon_config_sample",iconColor:"#0A2260"};
+          fs.writeFileSync(f,JSON.stringify(c,null,2));
+          '
+          grep -q ic_stat_icon_config_sample capacitor.config.json || { echo "::error::فشل ضبط smallIcon"; exit 1; }
+
+      - run: npx cap sync android
+
+      - name: التأكد من مستوى API (جوجل تشترط 36)
+        run: |
+          grep -E "compileSdkVersion|targetSdkVersion|minSdkVersion" android/variables.gradle || true
+          grep -Eq 'targetSdkVersion *= *36' android/variables.gradle || echo "::warning::targetSdkVersion ليس 36 — جوجل بلاي تشترط 36 للتطبيقات الجديدة"
+
+      - name: تجهيز التوقيع (للنسخة الرسمية AAB)
+        id: sign
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+          KSP: ${{ secrets.KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.KEY_ALIAS }}
+          KP: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$KSP" ] || [ -z "$KA" ] || [ -z "$KP" ]; then
+            echo "::warning::أسرار التوقيع غير مكتملة — سيُبنى APK التجريبي فقط بدون AAB"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$KS" | base64 -d > android/app/upload-key.jks
+          G=android/app/build.gradle
+          # 1) ربط نسخة release بالتوقيع
+          sed -E -i '0,/^ +release \{/s//&\n            signingConfig signingConfigs.release/' "$G"
+          # 2) تعريف إعدادات التوقيع داخل android { }
+          sed -E -i '0,/^android \{/s//&\n    signingConfigs {\n        release {\n            storeFile file("upload-key.jks")\n            storePassword System.getenv("KSP")\n            keyAlias System.getenv("KA")\n            keyPassword System.getenv("KP")\n        }\n    }/' "$G"
+          # 3) رقم الإصدار يزيد تلقائيًا مع كل تشغيل
+          sed -E -i "s/versionCode( =)? +1\$/versionCode \1 ${{ github.run_number }}/" "$G"
+          grep -q 'signingConfig signingConfigs.release' "$G" || { echo "::error::فشل ربط التوقيع بـ build.gradle"; exit 1; }
+          grep -q 'storeFile file' "$G" || { echo "::error::فشل إضافة signingConfigs"; exit 1; }
+          grep -E "versionCode|versionName" "$G"
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: بناء ملف APK التجريبي
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+      - name: بناء ملف AAB الرسمي لجوجل بلاي
+        if: steps.sign.outputs.ok == 'true'
+        working-directory: android
+        env:
+          KSP: ${{ secrets.KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.KEY_ALIAS }}
+          KP: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew bundleRelease --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Edu-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        if: steps.sign.outputs.ok == 'true'
+        with:
+          name: Edu-AAB-for-Google-Play
+          path: android/app/build/outputs/bundle/release/app-release.aab
