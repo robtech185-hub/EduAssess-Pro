@@ -104,7 +104,7 @@
     var u = sess && sess.data && sess.data.session && sess.data.session.user;
     if (!u) { S.err = "auth"; return; }
     S.uid = u.id;
-    var r1 = await c.from("edu_planner_access").select("user_id").eq("user_id", S.uid).maybeSingle();
+    var r1 = await c.rpc("edu_my_access");
     if (r1.error) { S.err = "setup"; return; }
     S.access = !!r1.data;
     try {
@@ -463,7 +463,7 @@
       if (S.busy) return; S.busy = true; pay.disabled = true; var old = pay.innerHTML; pay.textContent = "جارٍ الدفع…";
       var er = $("#pl-berr", sh.el);
       try {
-        var r = await sb().rpc("edu_buy_planner");
+        window.EduSub && window.EduSub.show(); return;
         if (r.error) throw r.error;
         if (!r.data || r.data.ok === false) throw { message: "failed" };
         S.busy = false; sh.close(); S.access = true; S.items = [];

@@ -198,21 +198,7 @@ async function walletTransfer(){
  const r=await sb.rpc('edu_wallet_transfer',{p_code:c,p_amount:v,p_reason:reason});
  if(r.error)return EduDialog.alert({title:'تعذر التحويل',text:trErr(r.error.message),tone:'err'});
  EduDialog.toast('تم التحويل بنجاح','ok');await load();}
-async function deposit(){
- const raw=await EduDialog.prompt({title:'إضافة رصيد',text:'اكتب المبلغ بالجنيه المصري (من 10 إلى 50000). تُخصم رسوم إيداع 2% + 2 ج.م رسوم بوابة الدفع، وسنعرض لك المبلغ الذي سيصل قبل الدفع.',placeholder:'مثال: 200',type:'number',inputmode:'decimal',ok:'متابعة',cancel:'إلغاء',icon:'money'});
- if(raw===null)return;const amount=Math.round(Number(raw)*100)/100;
- if(!(amount>=10&&amount<=50000))return EduDialog.toast('المبلغ يجب أن يكون بين 10 و50000 جنيه','err');
- const go=await EduDialog.confirm({title:'رسوم الإيداع',html:EduDialog.depositFeeHtml(amount,n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n)),ok:'متابعة للدفع',cancel:'تعديل المبلغ',icon:'money'});
- if(!go)return deposit();
- EduDialog.toast('جارٍ تجهيز صفحة الدفع…','ok');
- try{
-  const r=await sb.functions.invoke('kashier-checkout',{body:{action:'create',purpose:'parent_deposit',amount}});
-  if(r.error||!r.data||!r.data.url){let d='';try{d=(await r.error.context.json()).error||''}catch(_){}
-   return EduDialog.alert({title:'تعذر بدء الدفع',text:d==='gateway_unavailable'?'بوابة الدفع غير متاحة مؤقتاً. حاول بعد قليل.':'تأكد من الاتصال وحاول مرة أخرى.',tone:'err'})}
-  window.location.href=r.data.url;
- }catch(e){EduDialog.alert({title:'تعذر بدء الدفع',text:'تأكد من الاتصال وحاول مرة أخرى.',tone:'err'})}
-}
-
+async function deposit(){}
 /* =====================================================================
    مركز الإشعارات
    ===================================================================== */

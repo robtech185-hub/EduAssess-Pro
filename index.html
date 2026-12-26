@@ -497,7 +497,7 @@ $$("[data-msg]").forEach(function(a){a.href=wa(a.dataset.msg);a.target="_blank";
 
 /* ---------- قفل الهوية: بعد اختيار نوع الحساب يبقى زر الهوية المختارة فقط ---------- */
 (function(){
-  var role=null;try{role=localStorage.getItem("edu_role")}catch(e){}
+  var role=null;
   var PAGE={student:"exam.html",teacher:"teacher.html",parent:"parent.html"};
   if(!PAGE[role])return;
   var NAME={student:"بوابة الطالب",teacher:"بوابة المعلم",parent:"بوابة ولي الأمر"};
@@ -515,7 +515,7 @@ $$("[data-msg]").forEach(function(a){a.href=wa(a.dataset.msg);a.target="_blank";
   var ks=$("#st-"+role);if(ks)ks.hidden=false;
   if(keep){keep.setAttribute("aria-selected","true");keep.textContent=JOURNEY[role]}
   var tabs=$(".tabs");if(tabs)tabs.style.pointerEvents="none";
-  if(role!=="teacher"){var pr=$("#price");if(pr)pr.style.display="none";$$('a[href="#price"]').forEach(function(a){a.remove()})}
+  if(false){var pr=$("#price");if(pr)pr.style.display="none";$$('a[href="#price"]').forEach(function(a){a.remove()})}
   document.documentElement.setAttribute("data-role",role);
 })();
 
@@ -613,7 +613,7 @@ show(0);restart();
 /* ---------- الأسعار ---------- */
 function drawPlans(){
   var best=EDU.bestPlan();
-  $("#plans").innerHTML=EDU.PLANS.map(function(p){
+  if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())$("#plans").style.display="none";$("#plans").innerHTML=EDU.PLANS.map(function(p){
     var pr=EDU.price(p),hot=p.m===best.m,sv=EDU.saving(p);
     return '<div class="plan'+(hot?' hot':'')+'">'+(hot?'<span class="ribbon">الأوفر شهريًا</span>':'')+
       '<h3>'+p.name+'</h3>'+
