@@ -220,7 +220,7 @@ window.EDU_DICT_TXT += `
 تصحيح تلقائي ونتائج فورية|Automatic grading and instant results|Correction automatique et résultats immédiats
 شهادات للأوائل|Certificates for top performers|Certificats pour les meilleurs
 عدد غير محدود من الطلاب|Unlimited number of students|Nombre d'élèves illimité
-٣ أيام تجربة مجانية للمعلمين|3-day free trial for teachers|3 jours d'essai gratuit pour les enseignants
+٧ أيام تجربة مجانية لكل الحسابات|3-day free trial for teachers|3 jours d'essai gratuit pour les enseignants
 اختبار تجريبي في الهيرو|Demo exam|Examen de démonstration
 اختر إجابتك قبل انتهاء الوقت.|Choose your answer before time runs out.|Choisissez votre réponse avant la fin du temps.
 سؤال آخر|Another question|Autre question
@@ -270,7 +270,7 @@ Edu © نظام الاختبارات الإلكترونية|Edu © Online examin
 إضافة فيديو حل|Add a solution video|Ajouter une vidéo de correction
 إلغاء التعديل|Cancel editing|Annuler la modification
 ابحث عن معلمك واشترك لتصلك مواعيد اختباراته في التقويم.|Find your teacher and subscribe to get their exam dates in your calendar.|Trouvez votre enseignant et abonnez-vous pour recevoir les dates de ses examens dans votre calendrier.
-ابدأ بتجربة مجانية ٣ أيام، ثم اختر المدة المناسبة.|Start with a 3-day free trial, then choose the plan that suits you.|Commencez par un essai gratuit de 3 jours, puis choisissez la durée qui vous convient.
+ابدأ بتجربة مجانية 7 أيام، ثم اختر المدة المناسبة.|Start with a 7-day free trial, then choose the plan that suits you.|Commencez par un essai gratuit de 7 jours, puis choisissez la durée qui vous convient.
 اختبارات بتوقيت واضح لكل سؤال|Exams with a clear timer for every question|Des examens avec un minuteur clair pour chaque question
 اختباراتي|My exams|Mes examens
 اختر الاختبار|Choose the exam|Choisissez l'examen
@@ -364,7 +364,7 @@ Edu © نظام الاختبارات الإلكترونية|Edu © Online examin
 لكل اختبار رمز فريد. يدخل به الطالب من هاتفه ويبدأ فورًا.|Every exam has a unique code. The student enters it from their phone and starts immediately.|Chaque examen a un code unique. L'élève le saisit depuis son téléphone et commence aussitôt.
 لماذا Edu؟|Why Edu?|Pourquoi Edu ?
 لن يستطيع الطالب دخول الاختبار قبل وقت البداية أو بعد وقت الانتهاء.|Students cannot enter the exam before the start time or after the end time.|L'élève ne pourra pas entrer dans l'examen avant l'heure de début ni après l'heure de fin.
-ليس لديك حساب؟ سجّل وابدأ تجربة مجانية 3 أيام|No account? Sign up and start a 3-day free trial|Pas de compte ? Inscrivez-vous et commencez un essai gratuit de 3 jours
+ليس لديك حساب؟ سجّل وابدأ تجربة مجانية 7 أيام|No account? Sign up and start a 7-day free trial|Pas de compte ? Inscrivez-vous et commencez un essai gratuit de 7 jours
 محاولة واحدة للطالب|One attempt per student|Une seule tentative par élève
 مدة الاختبار (دقيقة)|Exam duration (minutes)|Durée de l'examen (minutes)
 مراجعة الاختبار|Exam review|Révision de l'examen
@@ -653,7 +653,7 @@ https://... (اتركه فارغًا لاستخدام صورة يوتيوب تل
 تابع كل طالب ومدة حلّه|Follow each student and how long they took|Suivez chaque élève et son temps de réponse
 تاريخ النهاية قبل البداية|The end date is before the start date|La date de fin est antérieure à la date de début
 تجربة مجانية|Free trial|Essai gratuit
-تجربة مجانية — ٣ أيام|Free trial — 3 days|Essai gratuit — 3 jours
+تجربة مجانية — 7 أيام|Free trial — 7 days|Essai gratuit — 7 jours
 تركت {1} سؤالًا بلا إجابة ({2}% من الأسئلة) — حاول الإجابة على كل الأسئلة.|You left {1} question(s) unanswered ({2}% of the questions) — try to answer every question.|Vous avez laissé {1} question(s) sans réponse ({2} % des questions) — essayez de répondre à toutes les questions.
 تستهلك {1}% من الوقت المتاح — جرّب تنظيم وقتك بين الأسئلة.|You use {1}% of the available time — try to organise your time between questions.|Vous utilisez {1} % du temps disponible — essayez de mieux répartir votre temps entre les questions.
 تنهي اختباراتك في {1}% من الوقت المتاح — لديك فرصة لمراجعة إجاباتك قبل التسليم.|You finish your exams in {1}% of the available time — you have a chance to review your answers before submitting.|Vous terminez vos examens en {1} % du temps disponible — vous avez le temps de relire vos réponses avant de rendre.
@@ -722,7 +722,7 @@ https://... (اتركه فارغًا لاستخدام صورة يوتيوب تل
 حذف الفيديو؟|Delete the video?|Supprimer la vidéo ?
 حذف مجموعة «{1}»؟|Delete the group «{1}»?|Supprimer le groupe « {1} » ?
 حذف هذا الدوري؟|Delete this league?|Supprimer cette ligue ?
-حسابك جاهز الآن! أمامك ٣ أيام كاملة لتجرّب كل شيء بلا قيود: أنشئ اختبارك الأول، شارك رمزه مع طلابك، وشاهد النتائج تتحدّث عنك.|Your account is ready! You have 3 full days to try everything with no limits: create your first exam, share its code with your students and watch the results speak for you.|Votre compte est prêt ! Vous avez 3 jours complets pour tout essayer sans limite : créez votre premier examen, partagez son code avec vos élèves et laissez les résultats parler pour vous.
+حسابك جاهز الآن! أمامك 7 أيام كاملة لتجرّب كل شيء بلا قيود: أنشئ اختبارك الأول، شارك رمزه مع طلابك، وشاهد النتائج تتحدّث عنك.|Your account is ready! You have 3 full days to try everything with no limits: create your first exam, share its code with your students and watch the results speak for you.|Votre compte est prêt ! Vous avez 7 jours complets pour tout essayer sans limite : créez votre premier examen, partagez son code avec vos élèves et laissez les résultats parler pour vous.
 حضور احترافي يليق بمعلّم متميّز|A professional presence worthy of an outstanding teacher|Une présence professionnelle digne d'un enseignant exceptionnel
 حفظ التعديلات|Save changes|Enregistrer les modifications
 حُفظ الاختبار لكن تعذر ربطه بالدوري|The exam was saved but could not be linked to the league|L'examen a été enregistré mais n'a pas pu être lié à la ligue
@@ -1046,7 +1046,6 @@ https://... (اتركه فارغًا لاستخدام صورة يوتيوب تل
 ستظهر هنا الكتب فور موافقة الإدارة عليها. عُد قريبًا لتجد جديد المعلمين.|Books appear here once approved by the admin. Come back soon for new teacher titles.|Les livres apparaissent ici dès leur approbation. Revenez bientôt pour les nouveautés.
 تعذر فتح المكتبة|Couldn't open the library|Impossible d'ouvrir la bibliothèque
 إعادة المحاولة|Try again|Réessayer
-نشر كتبي|Publish my books|Publier mes livres
 انشر كتبك واربح 50% من مبيعاتها|Publish your books and earn 50% of sales|Publiez vos livres et gagnez 50 % des ventes
 انشر كتبك ومراجعك للطلاب، وتحصل على 50% من قيمة كل كتاب يُباع|Publish your books and references for students and earn 50% of every book sold|Publiez vos livres et références pour les élèves et gagnez 50 % de chaque vente
 إضافة كتاب جديد|Add a new book|Ajouter un nouveau livre
@@ -1611,7 +1610,6 @@ https://... (اتركه فارغًا لاستخدام صورة يوتيوب تل
 كتاب مجاني للطلاب|Free book for students|Livre gratuit pour les élèves
 بدون عنوان|Untitled|Sans titre
 انتهت فترتك. جدّد اشتراكك من «حسابي» لتتمكن من نشر الكتب.|Your period has ended. Renew your subscription from "My account" to publish books.|Votre période est terminée. Renouvelez votre abonnement depuis « Mon compte » pour pouvoir publier des livres.
-رجوع إلى نشر كتبي|Back to publish my books|Retour à la publication de mes livres
 الكتب مجانية لجميع الطلاب|Books are free for all students|Les livres sont gratuits pour tous les élèves
 بعد الإرسال تراجع الإدارة الكتاب قبل ظهوره للطلاب. الكتب متاحة للطلاب مجانًا دون أي رسوم.|After submission, the admin reviews the book before it appears to students. Books are available to students for free, with no fees.|Après l'envoi, l'administration examine le livre avant qu'il n'apparaisse aux élèves. Les livres sont accessibles gratuitement aux élèves, sans frais.
 قسم المكتبة قيد التجهيز. على مسؤول المنصة تشغيل ملف library-01-tables.sql في Supabase.|The library section is being set up. The platform admin must run library-01-tables.sql in Supabase.|La section bibliothèque est en cours de préparation. L'administrateur de la plateforme doit exécuter library-01-tables.sql dans Supabase.
@@ -1828,7 +1826,7 @@ JPG أو PNG أو WebP حتى {1} ميجا. يُفضّل غلاف طولي بن�
 شراء الكورس ·|Buy course ·|Acheter le cours ·
 التحاق مجاني|Free enrollment|Inscription gratuite
 تم شراء الكورس وإضافته إلى كورساتك 🎉|Course purchased and added to your courses 🎉|Cours acheté et ajouté à vos cours 🎉
-حسابك جاهز. جرّب كل المزايا مجانًا لمدة ٣ أيام.|Your account is ready. Try all features free for 3 days.|Votre compte est prêt. Essayez toutes les fonctionnalités gratuitement pendant 3 jours.
+حسابك جاهز. جرّب كل المزايا مجانًا لمدة 7 أيام.|Your account is ready. Try all features free for 7 days.|Votre compte est prêt. Essayez toutes les fonctionnalités gratuitement pendant 7 jours.
 تم تفعيل باقة الشهر|1-month plan activated|Forfait 1 mois activé
 اشتراكك فعّال الآن. نتمنى لك شهرًا موفّقًا.|Your subscription is now active. Wishing you a successful month.|Votre abonnement est maintenant actif. Nous vous souhaitons un excellent mois.
 تم تفعيل باقة الشهرين|2-month plan activated|Forfait 2 mois activé
@@ -1935,7 +1933,7 @@ JPG أو PNG أو WebP حتى {1} ميجا. يُفضّل غلاف طولي بن�
 % من الوقت المتاح|% of the available time|% du temps imparti
 · محفوظة في حسابك|· saved in your account|· enregistré dans votre compte
 شهادات جديدة — افتح «شهاداتي»|New certificates — open "My certificates"|Nouveaux certificats — ouvrez « Mes certificats »
-أنشئ اختبارات MCQ بمدة ومواعيد محددة، وانشرها لطلابك بتنبيه، وصحّح تلقائيًا، وأصدر شهادات التفوق وأطلق دوري الأبطال. بوابة للطالب وبوابة للمعلم. تجربة مجانية 3 أيام.|Create MCQ exams with set durations and dates, publish them to your students with a notification, grade automatically, issue excellence certificates and launch the Champions League. A portal for students and a portal for teachers. 3-day free trial.|Créez des examens QCM avec durée et dates définies, publiez-les à vos élèves avec une notification, corrigez automatiquement, délivrez des certificats d'excellence et lancez la ligue des champions. Un portail pour l'élève et un portail pour l'enseignant. Essai gratuit de 3 jours.
+أنشئ اختبارات MCQ بمدة ومواعيد محددة، وانشرها لطلابك بتنبيه، وصحّح تلقائيًا، وأصدر شهادات التفوق وأطلق دوري الأبطال. بوابة للطالب وبوابة للمعلم. تجربة مجانية 7 أيام.|Create MCQ exams with set durations and dates, publish them to your students with a notification, grade automatically, issue excellence certificates and launch the Champions League. A portal for students and a portal for teachers. 7-day free trial.|Créez des examens QCM avec durée et dates définies, publiez-les à vos élèves avec une notification, corrigez automatiquement, délivrez des certificats d'excellence et lancez la ligue des champions. Un portail pour l'élève et un portail pour l'enseignant. Essai gratuit de 7 jours.
 حساب ولي الأمر|Parent account|Compte parent
 بوابة ولي الأمر|Parent portal|Portail parent
 أنشئ حسابك واربط أبناءك ببريد الطالب، وتابع مستواهم ونتائجهم في كل مادة على حدة، وحوّل رصيد المحفظة لهم بسهولة.|Create your account and link your children using their student email, follow their level and results in each subject separately, and easily transfer wallet balance to them.|Créez votre compte et liez vos enfants avec l'e-mail de l'élève, suivez leur niveau et leurs résultats matière par matière, et transférez facilement du solde de portefeuille vers eux.
@@ -1993,8 +1991,8 @@ JPG أو PNG أو WebP حتى {1} ميجا. يُفضّل غلاف طولي بن�
 أنهِ ٣ كتب|Finish 3 books|Terminez 3 livres
 رفّ كامل|A full shelf|Une étagère complète
 أنهِ ١٠ كتب|Finish 10 books|Terminez 10 livres
-٣ أيام متتالية|3 days in a row|3 jours de suite
-اقرأ ٣ أيام وراء بعض|Read 3 days in a row|Lisez 3 jours d'affilée
+7 أيام متتالية|7 days in a row|7 jours de suite
+اقرأ 7 أيام وراء بعض|Read 7 days in a row|Lisez 7 jours d'affilée
 أسبوع التميّز|Excellence Week|Semaine d'excellence
 اقرأ ٧ أيام متتالية|Read 7 days in a row|Lisez 7 jours d'affilée
 شهر الإصرار|Month of Determination|Mois de détermination

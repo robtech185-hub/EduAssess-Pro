@@ -730,6 +730,7 @@ h1,h2,h3,h4,.brand h1,.sec-tx h2,.btn,.tab,.chip{font-family:'Readex Pro','IBM P
 <script src="ui.js"></script><script src="parent-chat.js?v=20261129"></script>
 
 <link rel="stylesheet" href="planner.css?v=20261203"><link rel="stylesheet" href="gate.css?v=20261202"><link rel="stylesheet" href="adventure.css?v=20261201"><script src="subject-icons.js"></script><script src="planner.js?v=20261203"></script><script src="love.js?v=3"></script><script src="places.js?v=2"></script><script src="certificates.js"></script>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -1307,7 +1308,7 @@ async function fetchAttempts(force){
   if(examIds.length){
     const [ex, qs] = await Promise.all([
       sbClient.from("exams").select("*").in("id",examIds),
-      sbClient.from("questions").select("*").in("exam_id",examIds).order("order_index",{ascending:true})
+      sbClient.rpc("edu_review_questions")
     ]);
     (ex.data||[]).forEach(e=>state.examMap[e.id]=e);
     (qs.data||[]).forEach(q=>{ (state.qMap[q.exam_id] ||= []).push(q); });
@@ -1380,8 +1381,7 @@ $("btn-check-code").addEventListener("click", async ()=>{
       }
       return;
     }
-    const { data:qs, error:e3 } = await sbClient.from("questions").select("*").eq("exam_id",exam.id)
-      .order("order_index",{ascending:true}).limit(10);
+    const { data:qs, error:e3 } = await sbClient.rpc("edu_exam_questions",{p_exam:exam.id});
     if(e3) throw e3;
     if(!qs||!qs.length){ setMsg("code-error","لا توجد أسئلة لهذا الاختبار حاليًا."); return; }
 
@@ -1995,23 +1995,17 @@ async function finishExam(manual,reason){
   if(state.finished) return;
   state.finished=true; try{EduProctor.end()}catch(e){} if(state.timerHandle) clearInterval(state.timerHandle);
   let score=0,total=0,ok=0,bad=0,blank=0;
-  state.questions.forEach(q=>{
-    total+=(q.points||0);
-    const a=state.answers[q.id];
-    if(!a) blank++; else if(isRight(q,a)){ok++;score+=(q.points||0);} else bad++;
-  });
   showView("loading");
-  const payload={ score, total_score:total, answers:state.answers, finished_at:new Date().toISOString() };
-  let saved=false;
+    let saved=false;
   for(let i=0;i<3&&!saved;i++){
-    const { error } = await sbClient.from("exam_students").update(payload).eq("id",state.attemptId);
-    if(!error) saved=true; else await new Promise(r=>setTimeout(r,900));
+    const { data, error } = await sbClient.rpc("edu_submit_exam",{p_attempt:state.attemptId,p_answers:state.answers});
+    if(!error){ saved=true; ({score,total,ok,bad,blank}=data); } else await new Promise(r=>setTimeout(r,900));
   }
   state.inExam=false; state.attempts=null;
   const pct= total>0 ? score/total*100 : 0, g=gradeOf(pct);
   $("result-exam-name").textContent=state.exam.exam_name;
-  $("result-score").textContent=score; $("result-total").textContent=total;
-  const gp=$("result-grade"); gp.textContent=`${g.t} — ${round1(pct)}%`; gp.className="pill "+g.c;
+  $("result-score").textContent=saved?score:"—"; $("result-total").textContent=saved?total:"—";
+  const gp=$("result-grade"); gp.textContent=`${g.t} — ${round1(pct)}%`; gp.className="pill "+g.c; if(!saved) gp.textContent="—";
   $("rs-ok").textContent=ok; $("rs-bad").textContent=bad; $("rs-blank").textContent=blank;
   $("result-note").textContent = (manual?"تم إنهاء الاختبار.":reason==="left"?"تم تسليم الاختبار تلقائيًا بسبب تكرار الخروج منه، وتم إبلاغ المعلم.":"انتهى الوقت وتم إنهاء الاختبار تلقائيًا.") + (saved?"":" ⚠️ تعذر حفظ النتيجة على الخادم، التقط صورة لهذه الشاشة وتواصل مع الإدارة.");
   showView("result");
@@ -2320,5 +2314,34 @@ function drawVideos(){
 <script src="sub.js"></script>
 <script src="delete-account.js"></script>
 <script src="email-note.js"></script>
+<style id="navfx">
+.tabs .tab{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.tabs .tab svg{transform-origin:50% 80%}
+.tabs .tab:active svg{scale:.82}
+.tabs .tab.active svg{animation:nfx-pop .5s cubic-bezier(.3,1.6,.5,1)}
+.tabs .tab.active[data-tab=home] svg{animation-name:nfx-hop}
+.tabs .tab.active[data-tab=stats] svg{animation-name:nfx-rise}
+.tabs .tab.active[data-tab=calendar] svg{animation-name:nfx-flip}
+.tabs .tab.active[data-tab=teachers] svg,.tabs .tab.active[data-tab=more] svg{animation-name:nfx-wave}
+.tabs .tab.active::after{content:"";position:absolute;bottom:3px;left:30%;right:30%;height:3px;border-radius:3px;background:currentColor;animation:nfx-line .3s ease-out}
+.nfx-ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:currentColor;opacity:.25;pointer-events:none;animation:nfx-ripple .5s ease-out forwards}
+@keyframes nfx-pop{40%{transform:scale(1.3)}}
+@keyframes nfx-hop{35%{transform:translateY(-7px) scale(.95,1.1)}70%{transform:scale(1.1,.92)}}
+@keyframes nfx-rise{0%{transform:scaleY(.3)}60%{transform:scaleY(1.2)}}
+@keyframes nfx-flip{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+@keyframes nfx-wave{25%{transform:rotate(-18deg)}50%{transform:rotate(14deg)}75%{transform:rotate(-7deg)}}
+@keyframes nfx-line{from{transform:scaleX(0)}}
+@keyframes nfx-ripple{to{transform:scale(6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tabs .tab svg,.tabs .tab::after{animation:none!important}.nfx-ripple{display:none}}
+</style>
+<script>
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest(".tabs .tab"); if(!t) return;
+  var r=t.getBoundingClientRect(), d=document.createElement("span");
+  d.className="nfx-ripple"; d.style.left=(e.clientX?e.clientX-r.left:r.width/2)+"px"; d.style.top=(e.clientY?e.clientY-r.top:r.height/2)+"px";
+  t.appendChild(d); setTimeout(function(){d.remove()},550);
+  try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
+},true);
+</script>
 </body>
 </html>

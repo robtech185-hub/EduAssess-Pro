@@ -6,7 +6,7 @@
    ===================================================================== */
 (function () {
   'use strict';
-  var PRICE = 20;
+  var PRICE = 0;
   var NF = new Intl.NumberFormat('ar-EG', { maximumFractionDigits: 2 });
   var num = function (n) { return NF.format(Number(n) || 0); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -141,7 +141,7 @@
   }
   function renderParent() {
     var root = P.ctx.root, c = P.ctx;
-    var h = '<div class="lv"><div class="lv-hero"><div class="big">' + HEART + '</div><h2>💌 رسالة محبة</h2><p>كلمات صادقة منك تصل ابنك من حساب Edu الرسمي في الوقت الذي تختاره، فتبقى في قلبه طويلاً.</p><span class="lv-price">' + num(PRICE) + ' جنيه للرسالة</span></div>' +
+    var h = '<div class="lv"><div class="lv-hero"><div class="big">' + HEART + '</div><h2>💌 رسالة محبة</h2><p>كلمات صادقة منك تصل ابنك من حساب Edu الرسمي في الوقت الذي تختاره، فتبقى في قلبه طويلاً.</p><span class="lv-price">مجانية ضمن الاشتراك</span></div>' +
       '<button type="button" class="lv-new" id="lv-new">' + HEART + ' اكتب رسالة جديدة</button>';
     if (P.err) h += '<div class="lv-note">⚙️ الخدمة غير مفعّلة بعد في قاعدة البيانات. نفّذ ملف <b>love-letters.sql</b> في Supabase.</div>';
     h += '<div class="lv-card"><h3>رسائلي</h3>' + (P.list.length ? P.list.map(function (x) {
@@ -153,7 +153,7 @@
     root.querySelector('#lv-new').onclick = openForm;
     [].forEach.call(root.querySelectorAll('[data-x]'), function (b) {
       b.onclick = async function () {
-        if (!(await ask({ title: 'إلغاء الرسالة؟', text: 'سيُسترد المبلغ إلى محفظتك.', ok: 'إلغاء الرسالة', cancel: 'رجوع', tone: 'danger' }))) return;
+        if (!(await ask({ title: 'إلغاء الرسالة؟', text: 'لن تصل الرسالة إلى ابنك.', ok: 'إلغاء الرسالة', cancel: 'رجوع', tone: 'danger' }))) return;
         var r = await c.sb.rpc('edu_love_cancel', { p_id: b.dataset.x });
         if (r.error) return toast(/already_delivered/.test(r.error.message) ? 'وصلت الرسالة بالفعل ولا يمكن إلغاؤها' : 'تعذر الإلغاء', 'err');
         toast('تم الإلغاء واسترداد المبلغ', 'ok'); if (c.onSpent) c.onSpent(); loadParent();
@@ -184,8 +184,8 @@
       '<label>متى تصل إليه؟</label><div class="lv-chips" id="lv-wh"><button type="button" class="lv-chip" data-w="now">الآن</button><button type="button" class="lv-chip on" data-w="night">الليلة ٨ م</button><button type="button" class="lv-chip" data-w="morn">صباح الغد ٧ ص</button><button type="button" class="lv-chip" data-w="cust">وقت آخر</button></div>' +
       '<input type="datetime-local" id="lv-when" style="margin-top:10px;display:none">' +
       '<div class="lv-pvl">هكذا ستظهر لابنك</div><div class="lv-pv" id="lv-pv"></div>' +
-      '<div class="lv-sum"><div><span>رسالة محبة</span><b>' + num(PRICE) + ' ج.م</b></div><div><span>رصيدك الحالي</span><b id="lv-bal">—</b></div><div class="t"><span>الرصيد بعد الإرسال</span><b id="lv-aft">—</b></div></div>' +
-      '<p class="lv-err" id="lv-e"></p><button type="button" class="lv-go" id="lv-go">أرسل رسالتي ❤️ · ' + num(PRICE) + ' ج.م</button></div>';
+      '<div class="lv-sum" style="display:none"><div><span>رسالة محبة</span><b>' + num(PRICE) + ' ج.م</b></div><div><span>رصيدك الحالي</span><b id="lv-bal">—</b></div><div class="t"><span>الرصيد بعد الإرسال</span><b id="lv-aft">—</b></div></div>' +
+      '<p class="lv-err" id="lv-e"></p><button type="button" class="lv-go" id="lv-go">أرسل رسالتي ❤️</button></div>';
     document.body.appendChild(ov); requestAnimationFrame(function () { ov.classList.add('in'); });
     var q = function (s) { return ov.querySelector(s); };
     function close() { ov.classList.remove('in'); setTimeout(function () { ov.remove(); }, 230); }

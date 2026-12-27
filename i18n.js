@@ -218,24 +218,11 @@
       Object.keys(LANGS).map(function (k, i) { return '<button type="button" class="o' + (i === 1 ? " t2" : "") + '" data-l="' + k + '" lang="' + k + '" dir="' + LANGS[k].dir + '"><span class="bd">' + codes[k] + '</span><span class="tx"><b>' + LANGS[k].n + "</b><small>" + subs[k] + '</small></span><span class="ch">' + IC.chev + "</span></button>"; }).join(""));
     g.querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { set(b.dataset.l); document.documentElement.setAttribute("dir", LANGS[lang].dir); document.documentElement.setAttribute("lang", lang); pickRole(); }; });
   }
-  function pickRole() {
-    var roles = [
-      { r: "student", img: "assets/brand/characters/student-boy.png", c: "t1", n: "طالب", d: "أريد أداء الاختبارات ومتابعة نتائجي" },
-      { r: "teacher", img: "assets/brand/characters/teacher-male.png", c: "t2", n: "معلم", d: "أريد إنشاء الاختبارات ومتابعة طلابي" },
-      { r: "parent", img: "assets/brand/characters/parent-father.svg", c: "t3", n: "ولي أمر", d: "أريد متابعة مستوى أبنائي ودعمهم" }
-    ];
-    var g = screen(2, "<h2>" + t("من أنت؟") + "</h2><p>" + t("اختر هويتك للمتابعة. لا يمكن عرض الهوية الأخرى بعد الاختيار.") + "</p>" +
-      roles.map(function (x) {
-        return '<button type="button" class="o ' + x.c + '" data-r="' + x.r + '"><span class="av"><img src="' + x.img + '" alt="" loading="eager"></span><span class="tx"><b>' + t(x.n) + "</b><small>" + t(x.d) + '</small></span><span class="ch">' + IC.chev + "</span></button>";
-      }).join("") +
-      '<button type="button" class="bk" id="eg-bk">' + IC.back + (lang === "en" ? "Change language" : lang === "fr" ? "Changer de langue" : "تغيير اللغة") + "</button>");
-    g.querySelectorAll("[data-r]").forEach(function (b) { b.onclick = function () { ls("edu_role", b.dataset.r); g.style.transition = "opacity .25s"; g.style.opacity = "0"; setTimeout(function () { location.reload(); }, 220); }; });
-    g.querySelector("#eg-bk").onclick = function () { lang = null; try { localStorage.removeItem("edu_lang"); } catch (e) {} document.documentElement.setAttribute("dir", "rtl"); pickLang(); };
-  }
+  function pickRole() { location.reload(); }
   function boot() {
-    if (GATE && (!lang || (["student","teacher","parent"].indexOf(ls("edu_role")) < 0))) {
+    if (GATE && !lang) {
       css(); document.documentElement.classList.add("edu-gate");
-      if (!lang) pickLang(); else pickRole();
+      pickLang();
       return;
     }
     apply();
@@ -243,3 +230,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
   window.EduI18N = { countries: function (codes) { var dn; try { dn = new Intl.DisplayNames([lang || "ar"], { type: "region" }); } catch (e) {} return codes.map(function (c) { return [c, (dn && dn.of(c)) || c]; }).sort(function (a, b) { return a[1].localeCompare(b[1], lang || "ar"); }); }, t: t, msg: msg, set: set, lang: function () { return lang || "ar"; }, apply: apply, dict: D, patterns: PAT, missing: missing, tr: tr };
 })();
+
+;(function(){var st=document.createElement("style");st.textContent="*{scrollbar-width:none}::-webkit-scrollbar{display:none}html,body{overflow-x:clip;overscroll-behavior-x:none}#edu-gate{overflow:hidden;align-items:safe center;overscroll-behavior:none}@media(max-height:760px){#edu-gate{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px;zoom:.88}}";(document.body||document.documentElement).appendChild(st)})();
