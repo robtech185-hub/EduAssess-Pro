@@ -409,7 +409,7 @@
       '<p>حوّل أسبوعك الدراسي إلى رحلة ممتعة: رتّب حصصك، أنجز مهامك، واصعد في الرتب — مع تنبيهات تسبق كل موعد.</p>' +
       '<div class="pq-ranks" aria-label="الرتب">' + RANKS.slice(0, 4).map(function (r, i) { return '<span class="r' + i + '">' + r[1] + '</span>'; }).join('<em>›</em>') + '</div>' +
       '<div class="pq-chars" aria-hidden="true"><img src="' + BR + 'characters/student-girl-hijab.png" alt="" loading="lazy" decoding="async"><img src="' + BR + 'characters/student-boy.png" alt="" loading="lazy" decoding="async"></div>' +
-      '<div class="pq-buyrow"><div class="pl-price"><b>' + money(S.price) + '</b><span>جنيه مصري</span></div>' + buy + '<small>يُخصم من رصيد محفظتك • دفعة واحدة</small></div></div>' +
+      (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? '</div>' : '<div class="pq-buyrow"><div class="pl-price"><b>' + money(S.price) + '</b><span>جنيه مصري</span></div>' + buy + '<small>متاح ضمن الاشتراك</small></div></div>') +
       '<div class="pq-h">⚔️ ما الذي ستحصل عليه؟</div>' +
       '<div class="pq-grid">' + quests.map(function (q) { return '<div class="pq-q q-' + q[0] + '"><img src="' + BR + 'icons/icon-' + q[1] + '.png" alt="" width="54" height="54" loading="lazy"><b>' + q[2] + '</b><span>' + q[3] + '</span></div>'; }).join("") + '</div>' +
       '<div class="pq-alert"><i>' + IC.bell + '</i><div><b>منبّه الأبطال</b><span>إشعار يصلك قبل الحصة أو الواجب بالوقت الذي تختاره — فلا يفوتك أي موعد.</span></div></div>' +

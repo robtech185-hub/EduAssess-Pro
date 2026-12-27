@@ -20,7 +20,8 @@
   var BYK = {}; PLACES.forEach(function (p) { BYK[p.k] = p; });
   function keyOf() {
     var txt = [].slice.call(arguments).join(' ');
-    for (var i = 0; i < PLACES.length; i++) if (PLACES[i].re && PLACES[i].re.test(txt)) return PLACES[i].k;
+    if (/قرآن|قرءان|قران|تجويد|شرعي/.test(txt)) return 'quran';
+  for (var i = 0; i < PLACES.length; i++) if (PLACES[i].re && PLACES[i].re.test(txt)) return PLACES[i].k;
     return 'other';
   }
   var E = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };

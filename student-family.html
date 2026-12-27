@@ -37,7 +37,8 @@ button{font-family:inherit}
 .note{display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);border:1px solid #FFE3A0;color:#6B4E00;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-top:14px;text-align:start}.note img{width:26px;height:26px;flex:none}
 .msg{font-size:13px;color:var(--ink-soft);margin:12px 0 0;min-height:20px;text-align:center}.msg.err{color:var(--danger)}
 .back{display:block;text-align:center;color:var(--deep);font-weight:700;text-decoration:none;font-size:14px;margin-top:6px}
-</style></head><body>
+</style><link rel="stylesheet" href="theme.css">
+</head><body>
 <header class="topbar"><div class="topbar-in">
  <a class="brand" href="index.html"><div class="brand-mark"><img src="assets/icon-192.png" alt=""></div><div><h1>Edu</h1><small>ربط ولي الأمر</small></div></a>
  <a class="pill-link" href="exam.html">← بوابة الطالب</a></div></header>
@@ -86,4 +87,4 @@ $('generate').onclick=async()=>{const b=$('generate');b.disabled=true;setMsg('ج
  b.lastChild.textContent='إنشاء رمز جديد';setMsg('شارك هذا الرمز مع ولي أمرك فقط.');startTimer()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);setMsg('تم نسخ الرمز ✅')}catch(e){setMsg('انسخ الرمز يدويًا: '+code)}};
 $('share').onclick=()=>{const t='رمز ربط حسابي بحسابك في Edu: '+code+'\nادخل بوابة ولي الأمر وأضفه خلال 20 دقيقة.';window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
-</script></body></html>
+</script><script src="sub.js"></script></body></html>

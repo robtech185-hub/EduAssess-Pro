@@ -481,8 +481,6 @@ html.ms-lock,html.ms-lock body{overflow:hidden}
 .mi.c2 .mi-ic{background:linear-gradient(145deg,#FFB400,#FF8A00)}
 .mi.c3 .mi-ic{background:linear-gradient(145deg,#13B59B,#0E9F7E)}
 .mi.c4 .mi-ic{background:linear-gradient(145deg,#0A2260,#1F63E0)}
-/* أيقونة «نشر كتبي»: تعريف مباشر لضمان ظهورها حتى عند تعذر تحميل library-teacher.css */
-.mi.c6 .mi-ic{background:linear-gradient(145deg,#E8590C,#FFB400)}
 .mi-tx{min-width:0;width:100%}
 .mi-tx b{display:block;font:800 15.5px/1.35 'Readex Pro','IBM Plex Sans Arabic',sans-serif;color:var(--deep)}
 .mi-tx small{display:block;margin-top:3px;font-size:12px;line-height:1.6;color:var(--mut)}
@@ -711,24 +709,25 @@ html.ms-lock,html.ms-lock body{overflow:hidden}
 </style><link rel="stylesheet" href="ui.css?v=20261201b">
 <script src="i18n-dict.js"></script><script src="i18n.js"></script><script src="ui.js?v=20261201b"></script><script src="parent-chat.js?v=20261129"></script>
 <script src="edu-dialog.js?v=20261201"></script>
-<script src="certificates.js" onerror="window.__cgLoad='fail'"></script><script>window.addEventListener("error",function(e){if(e&&e.filename&&/certificates\.js/.test(e.filename))window.__cgJsErr=(e.message||"")+" (سطر "+(e.lineno||"?")+")"});try{if(!window.EduCert&&typeof EduCert!=="undefined")window.EduCert=EduCert}catch(e){}</script></head><body>
+<script src="certificates.js" onerror="window.__cgLoad='fail'"></script><script>window.addEventListener("error",function(e){if(e&&e.filename&&/certificates\.js/.test(e.filename))window.__cgJsErr=(e.message||"")+" (سطر "+(e.lineno||"?")+")"});try{if(!window.EduCert&&typeof EduCert!=="undefined")window.EduCert=EduCert}catch(e){}</script><link rel="stylesheet" href="theme.css">
+</head><body>
 <div id="auth" class="w"><div class="card" style="text-align:center;border-top:5px solid var(--gold)"><img class="lg-auth" src="assets/icon-512.png" alt="Edu" width="96" height="96"><div class="brand" style="color:var(--deep)"><b>Edu</b><small style="color:var(--mut)">نظام الاختبارات الإلكترونية</small></div>
 <h3 id="atitle" style="margin-top:12px">تسجيل دخول المعلم</h3><div style="text-align:right">
 <div id="regf" class="hide"><label>الاسم الثلاثي</label><input id="fn"><label>رقم الواتساب (مع رمز الدولة)</label><input id="wa" type="tel" dir="ltr" placeholder="+201012345678"><label>الدولة</label><select id="co"></select></div>
-<label>البريد الإلكتروني</label><input id="em" type="email" dir="ltr"><label>كلمة المرور (6 أحرف على الأقل)</label><input id="pw" type="password" dir="ltr"></div>
+<label for="em">البريد الإلكتروني</label><input id="em" type="email" dir="ltr"><label for="pw">كلمة المرور (6 أحرف على الأقل)</label><input id="pw" type="password" dir="ltr"></div>
 <button class="btn g" id="go" style="width:100%;margin-top:8px">دخول</button><p id="amsg" class="err"></p>
-<p style="margin-top:12px"><a href="#" id="sw" style="color:var(--deep);font-weight:700">ليس لديك حساب؟ سجّل وابدأ تجربة مجانية 3 أيام</a></p></div></div>
+<p style="margin-top:12px"><a href="#" id="sw" style="color:var(--deep);font-weight:700">ليس لديك حساب؟ سجّل وابدأ تجربة مجانية 7 أيام</a></p></div></div>
 
 <div id="app" class="hide"><div class="top"><div class="w"><div class="bm"><span class="lg"><img src="assets/icon-192.png" alt="" width="46" height="46"></span></div>
 <div style="display:flex;align-items:center;gap:8px"><div class="who"><div class="av" id="av"></div><div><b id="hn"></b><span id="hb" class="badge"></span></div></div><button id="ew-chip" style="display:none" aria-label="المحفظة"></button><button class="lo" id="tl" aria-label="دوري الأبطال" title="دوري الأبطال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button><button class="lo" id="tm" aria-label="الرسائل" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span id="tm-b" style="display:none;position:absolute;top:-5px;left:-5px;min-width:19px;height:19px;border-radius:19px;background:#E5484D;color:#fff;font:800 11px sans-serif;place-items:center;padding:0 5px">0</span></button><button class="lo" id="lo" aria-label="تسجيل الخروج"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button></div></div></div>
 <div class="w"><div class="tabs" id="tabs">
 <button data-p="acc" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>الرئيسية</span></button>
 <button data-p="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14h6M12 11v6"/></svg><span>الاختبارات</span></button>
-<button data-p="pub" class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg><span>نشر كتبي</span></button>
+
 <button data-p="vid" class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg><span>الفيديوهات</span></button>
 <button data-p="stu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>النتائج</span></button>
 <button data-p="sbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>المشتركون</span></button>
-<button data-p="grp" class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg><span>المجموعات</span></button>
+<button data-p="grp" class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg><span>المجموعات</span></button>
 <button data-p="live" class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span>مباشر</span></button>
 <button data-p="star" class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><span>المتميزون</span></button><button data-p="cert" class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg><span>الشهادات</span></button><button data-p="me" class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><span>حسابي</span></button><button type="button" class="more" id="moreBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="moreSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>المزيد</span></button></div>
 <div id="lock" class="card hide" style="border-color:var(--bad)"><b style="color:var(--bad)">انتهت فترتك. العمليات متوقفة مؤقتًا</b> — جدّد اشتراكك من صفحة «حسابي» لاستعادة بياناتك.</div>
@@ -736,33 +735,32 @@ html.ms-lock,html.ms-lock body{overflow:hidden}
 <div id="add" class="pg hide"><div class="card wz">
 <h3>إضافة اختبار جديد</h3>
 <ol class="wz-bar" id="wzbar" aria-label="خطوات إنشاء الاختبار">
-<li data-s="1"><button type="button" class="wz-st"><i><span class="wz-n">1</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i><b>البيانات الأساسية</b></button></li>
-<li data-s="2"><button type="button" class="wz-st"><i><span class="wz-n">2</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i><b>الأسئلة</b></button></li>
-<li data-s="3"><button type="button" class="wz-st"><i><span class="wz-n">3</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i><b>التنبيهات</b></button></li>
-</ol>
+<li data-s="1"><button type="button" class="wz-st"><i><span class="wz-n">1</span></i><b>البيانات</b></button></li><li data-s="2"><button type="button" class="wz-st"><i><span class="wz-n">2</span></i><b>الموعد</b></button></li><li data-s="3"><button type="button" class="wz-st"><i><span class="wz-n">3</span></i><b>الإعدادات</b></button></li><li data-s="4"><button type="button" class="wz-st"><i><span class="wz-n">4</span></i><b>الأسئلة</b></button></li><li data-s="5"><button type="button" class="wz-st"><i><span class="wz-n">5</span></i><b>النشر</b></button></li></ol>
 <div class="wz-prog"><i id="wzfill"></i></div>
 
 <section class="wz-pane" data-s="1">
-<div class="wz-ph"><h4>الخطوة 1: البيانات الأساسية</h4><p>اسم الاختبار ومدته ومواعيده والرمز السري.</p></div>
+<div class="wz-ph"><h4>الخطوة 1: البيانات الأساسية</h4><p>اسم الاختبار ومادته.</p></div>
 <label>اسم الاختبار</label><input id="en" placeholder="مثال: اختبار أحكام التجويد">
 <label>المادة التعليمية</label><select id="esub"><option value="">— اختر المادة —</option><option>علوم القرآن الكريم</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>اللغة الفرنسية</option><option>اللغة الألمانية</option><option>اللغة الإيطالية</option><option>الفيزياء</option><option>الكيمياء</option><option>الأحياء</option><option>التاريخ</option><option>الجغرافيا</option><option>علم النفس</option><option>البرمجة</option><option>الرسم</option><option value="__custom">مادة أخرى (اكتب الاسم)</option></select>
 <input id="esub-custom" class="hide" maxlength="80" placeholder="اكتب اسم المادة الجديدة">
-<div class="g2"><div><label>الرمز السري (فريد لكل اختبار)</label><input id="ec" dir="ltr" placeholder="اتركه فارغًا لإنشاء رمز تلقائي"></div><div><label>مدة الاختبار (دقيقة)</label><input id="ed" type="number" value="30" min="1"></div><div><label>موعد بداية الاختبار</label><input id="es" type="datetime-local" required></div><div><label>موعد انتهاء دخول الاختبار</label><input id="ee" type="datetime-local" required></div></div><p class="hint">لن يستطيع الطالب دخول الاختبار قبل وقت البداية أو بعد وقت الانتهاء.</p>
-<label>🏆 ضمن دوري أبطال (اختياري)</label><select id="elg"><option value="">— بدون —</option></select>
+</section>
+<section class="wz-pane hide" data-s="2"><div class="wz-ph"><h4>الموعد والرمز</h4></div><div class="g2"><div><label>الرمز السري (فريد لكل اختبار)</label><input id="ec" dir="ltr" placeholder="اتركه فارغًا لإنشاء رمز تلقائي"></div><div><label>مدة الاختبار (دقيقة)</label><input id="ed" type="number" value="30" min="1"></div><div><label>موعد بداية الاختبار</label><input id="es" type="datetime-local" required></div><div><label>موعد انتهاء دخول الاختبار</label><input id="ee" type="datetime-local" required></div></div><p class="hint">لن يستطيع الطالب دخول الاختبار قبل وقت البداية أو بعد وقت الانتهاء.</p>
+</section>
+<section class="wz-pane hide" data-s="3"><div class="wz-ph"><h4>الإعدادات</h4></div><label>🏆 ضمن دوري أبطال (اختياري)</label><select id="elg"><option value="">— بدون —</option></select>
 <label class="ac-opt" for="eac"><input type="checkbox" id="eac"><span><b>🏆 الشهادة الآلية</b><small>تُرسل شهادة تفوق ورسالة تهنئة تلقائيًا لكل طالب يحصل على الدرجة النهائية في هذا الاختبار — دون أي تدخل منك.</small></span></label>
 <div id="eact-w" class="hide"><label for="eact">قالب الشهادة الآلية</label><select id="eact"></select></div>
 
 </section>
 
-<section class="wz-pane hide" data-s="2">
-<div class="wz-ph"><h4>الخطوة 2: الأسئلة <small id="qc"></small></h4><p>أضف الأسئلة وحدّد الإجابة الصحيحة والدرجة. كل ما تكتبه محفوظ أثناء التنقل بين الخطوات.</p></div>
+<section class="wz-pane hide" data-s="4">
+<div class="wz-ph"><h4>الخطوة 4: الأسئلة <small id="qc"></small></h4><p>أضف الأسئلة وحدّد الإجابة الصحيحة والدرجة. كل ما تكتبه محفوظ أثناء التنقل بين الخطوات.</p></div>
 <div class="wz-sum" id="qsum"></div>
 <div id="qs"></div>
 <div class="act-bar"><button type="button" class="qa qa-add" id="aq"><i data-ic="plus"></i><span>إضافة سؤال جديد</span></button><button type="button" class="qa qa-bank" id="qbk"><i data-ic="bank"></i><span>بنك الأسئلة</span></button><button type="button" class="qa qa-save" id="qsa"><i data-ic="save"></i><span>حفظ الكل في البنك</span></button></div>
 </section>
 
-<section class="wz-pane hide" data-s="3">
-<div class="wz-ph"><h4>الخطوة 3: التنبيهات</h4><p>اختر هل يصل الطلاب إشعار عند نشر الاختبار.</p></div>
+<section class="wz-pane hide" data-s="5">
+<div class="wz-ph"><h4>الخطوة 5: التنبيهات</h4><p>اختر هل يصل الطلاب إشعار عند نشر الاختبار.</p></div>
 <div class="wz-opts" role="radiogroup">
 <label class="wz-opt on" id="wo-n"><input type="radio" name="wnotify" value="none" checked><i></i><span><b>نشر بدون إشعار</b><small>يُحفظ الاختبار ويظهر للطلاب برمز الدخول دون إرسال أي تنبيه.</small></span></label>
 <label class="wz-opt" id="wo-s"><input type="radio" name="wnotify" value="send"><i></i><span><b>نشر مع إرسال إشعار</b><small>يصل التنبيه للطلاب برمز الدخول وموعدي البداية والنهاية.</small></span></label>
@@ -780,7 +778,7 @@ html.ms-lock,html.ms-lock body{overflow:hidden}
 <div id="wal" class="pg hide"></div>
 <div id="earn" class="pg hide"></div>
 <div id="ads" class="pg hide"></div>
-<div id="pub" class="pg hide"></div>
+
 <div id="vid" class="pg hide"><div class="sec-head"><div class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></div><div class="sec-tx"><h2>فيديوهات الحل</h2><p>ارفع رابط فيديو حل الاختبار؛ لا يفتحه إلا الطالب الذي أنهى الاختبار.</p></div><div class="pill"><b id="vn">0</b><small>فيديو</small></div></div>
 <div class="card" id="vform"><h3 id="vft">إضافة فيديو حل</h3>
 <label>الاختبار</label><select id="vx"></select>
@@ -816,8 +814,8 @@ html.ms-lock,html.ms-lock body{overflow:hidden}
 <div class="card"><h3>كيف تظهر للطالب</h3><div id="bprev"></div></div>
 <div class="card"><h3>مركز الإشعارات</h3><p class="hint">اختر ما يصلك على هاتفك حتى والتطبيق مغلق، وجرّب الإشعارات للتأكد أنها تعمل.</p><div id="pushset"></div></div>
 <div class="card"><h3>بيانات الحساب</h3><div class="sc" id="minfo"></div></div>
-<div class="card"><h3>باقات الاشتراك</h3><div class="g2" id="plans"></div><p style="color:var(--mut);margin-top:12px;font-size:13px">يُخصم المبلغ من رصيد محفظتك ويُفعَّل الاشتراك فورًا ويُضاف إلى المدة المتبقية.</p></div></div>
-</div><div class="ms-ov" id="moreOv" hidden><div class="ms" id="moreSheet" role="dialog" aria-modal="true" aria-labelledby="msT"><div class="ms-grab" aria-hidden="true"><span></span></div><div class="ms-h"><div><h3 id="msT">المزيد</h3><p>باقي أقسام لوحة المعلم</p></div><button type="button" class="ms-x" id="moreX" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="ms-g"><button type="button" class="mi c6" data-p="pub"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg></i><span class="mi-tx"><b>نشر كتبي</b><small>انشر كتبك واربح 50% من مبيعاتها</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c1" data-p="vid"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></i><span class="mi-tx"><b>الفيديوهات</b><small>فيديوهات حلّ الاختبارات</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c2" data-p="grp"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></i><span class="mi-tx"><b>المجموعات</b><small>نظّم مشتركيك ووجّه الاختبارات</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c3" data-p="live"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></i><span class="mi-tx"><b>مباشر</b><small>مراقبة الطلاب أثناء الاختبار</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c2" data-p="star"><i class="mi-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></i><span class="mi-tx"><b>المتميزون</b><small>طلاب الدرجة النهائية بانتظار التقدير</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c1" data-p="cert"><i class="mi-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg></i><span class="mi-tx"><b>الشهادات</b><small>أصدر شهادات تقدير لطلابك</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c4" data-p="me"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></i><span class="mi-tx"><b>حسابي</b><small>النبذة والاشتراك والإشعارات</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button></div></div></div></div>
+<div class="card"><h3>باقات الاشتراك</h3><div class="g2" id="plans"></div><p style="color:var(--mut);margin-top:12px;font-size:13px">تنتقل إلى صفحة كاشير الآمنة للدفع، ويُفعَّل الاشتراك تلقائيًا ويُضاف إلى المدة المتبقية.</p></div></div>
+</div><div class="ms-ov" id="moreOv" hidden><div class="ms" id="moreSheet" role="dialog" aria-modal="true" aria-labelledby="msT"><div class="ms-grab" aria-hidden="true"><span></span></div><div class="ms-h"><div><h3 id="msT">المزيد</h3><p>باقي أقسام لوحة المعلم</p></div><button type="button" class="ms-x" id="moreX" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="ms-g"><button type="button" class="mi c1" data-p="vid"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></i><span class="mi-tx"><b>الفيديوهات</b><small>فيديوهات حلّ الاختبارات</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c3" data-p="live"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></i><span class="mi-tx"><b>مباشر</b><small>مراقبة الطلاب أثناء الاختبار</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c2" data-p="star"><i class="mi-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></i><span class="mi-tx"><b>المتميزون</b><small>طلاب الدرجة النهائية بانتظار التقدير</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c1" data-p="cert"><i class="mi-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg></i><span class="mi-tx"><b>الشهادات</b><small>أصدر شهادات تقدير لطلابك</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c4" data-p="me"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></i><span class="mi-tx"><b>حسابي</b><small>النبذة والاشتراك والإشعارات</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button></div></div></div></div>
 
 <script>
 window.addEventListener('error',e=>{const m=document.getElementById('amsg');if(m)m.textContent='خطأ في الصفحة: '+e.message});
@@ -835,7 +833,7 @@ const cname=c=>{try{const n=dn&&dn.of(c);if(n&&n!==c)return n}catch(e){}return F
 $('co').value=cname('EG');
 const getRole=()=>{try{return localStorage.getItem('edu_role')}catch(e){return null}};
 function lockRole(){}
-$('sw').onclick=e=>{e.preventDefault();if(false)return lockRole();reg=!reg;$('regf').classList.toggle('hide',!reg);$('go').textContent=reg?'إنشاء حساب':'دخول';$('atitle').textContent=reg?'تسجيل معلم جديد':'تسجيل دخول المعلم';$('sw').textContent=reg?'لديك حساب؟ سجّل دخولك':'ليس لديك حساب؟ سجّل وابدأ تجربة مجانية 3 أيام'};
+$('sw').onclick=e=>{e.preventDefault();if(false)return lockRole();reg=!reg;$('regf').classList.toggle('hide',!reg);$('go').textContent=reg?'إنشاء حساب':'دخول';$('atitle').textContent=reg?'تسجيل معلم جديد':'تسجيل دخول المعلم';$('sw').textContent=reg?'لديك حساب؟ سجّل دخولك':'ليس لديك حساب؟ سجّل وابدأ تجربة مجانية 7 أيام'};
 // رقم هاتف دولي: + اختيارية ثم 7-15 رقمًا
 const cleanPhone=p=>{p=p.replace(/[\s\-().]/g,'');return p.startsWith('00')?'+'+p.slice(2):p},okPhone=p=>/^\+?[0-9]{7,15}$/.test(cleanPhone(p));
 $('go').onclick=async()=>{$('amsg').textContent='';if(reg&&false)return lockRole();const email=$('em').value.trim(),password=$('pw').value;let r;
@@ -856,28 +854,28 @@ async function boot(){const{data:{session}}=await sbClient.auth.getSession();if(
  const paid=me.subscription_ends_at&&new Date(me.subscription_ends_at)>new Date();
  $('hb').className='badge '+(!active?'bad':paid?'ok':'tr');$('hb').textContent=!active?'منتهي':paid?'مشترك':'تجربة مجانية';
  $('lock').classList.toggle('hide',active);try{EduPaywall.apply(me,end)}catch(e){window.__pw=[me,end]}acc();plans();exams();profileInit();welcomeCheck();try{if(sessionStorage.getItem('edu_hi')){sessionStorage.removeItem('edu_hi');EduUI.toast('أهلًا بك '+((me.full_name||'').trim().split(/\s+/)[0]||''),'ok',{title:'تم تسجيل الدخول',icon:'shield'})}}catch(e){}
- try{EduPush.attach(sbClient);EduPush.mountSettings($('pushset'),'teacher');var tb=new URLSearchParams(location.search).get('tab');if(tb&&['acc','add','vid','stu','sbs','grp','me','msg','lg','cert','star','crs','wal','earn','ads','pub'].includes(tb))showPg(tb)}catch(e){}}
+ try{EduPush.attach(sbClient);EduPush.mountSettings($('pushset'),'teacher');var tb=new URLSearchParams(location.search).get('tab');if(tb&&['acc','add','vid','stu','sbs','grp','me','msg','lg','cert','star','crs','wal','earn','ads'].includes(tb))showPg(tb)}catch(e){}}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showPg(b.dataset.p));
 async function acc(){const left=Math.max(0,Math.ceil((end-new Date())/864e5));let d='',t=new Date();t.setHours(0,0,0,0);
  for(let i=0;i<left&&i<120;i++){const x=new Date(t.getTime()+i*864e5);d+=`<div class="${i?'':'t'}">${x.getDate()}/${x.getMonth()+1}<br>${x.toLocaleDateString('ar',{weekday:'short'})}</div>`}
  const[{count:ne},sr,{count:ng}]=await Promise.all([sbClient.from('exams').select('id',{count:'exact',head:true}),sbClient.rpc('my_subscribers'),sbClient.from('teacher_groups').select('id',{count:'exact',head:true})]);
  const ns=sr.error?'—':(sr.data||[]).length,TL=(c,ico,n,l,go)=>`<button class="tile" data-go="${go}"><i style="background:${c}">${ico}</i><b>${n}</b><span>${l}</span></button>`;
- $('acc').innerHTML=`<div class="hero"><div class="hero-tx"><small>مرحبًا بعودتك</small><h2>${esc(((me.full_name||'').trim().split(/\s+/)[0])||'أيها المعلم')}</h2><p>${left?`متبقٍّ <b>${left}</b> يومًا على انتهاء اشتراكك`:'انتهى اشتراكك — جدّد من «حسابي»'}</p></div><button class="btn g hero-cta" data-go="add">${IC.exam}<span>اختبار جديد</span></button></div>
+ $('acc').innerHTML=`<div class="hero"><div class="hero-tx"><small>مرحبًا بعودتك</small><h2>${esc((me.full_name||'').trim().split(/\s+/).slice(0,3).join(' ')||'أيها المعلم')}</h2><p>${left?`متبقٍّ <b>${left}</b> يومًا على انتهاء اشتراكك`:'انتهى اشتراكك — جدّد من «حسابي»'}</p></div><button class="btn g hero-cta" data-go="add">${IC.exam}<span>اختبار جديد</span></button></div>
  <div class="tiles">${TL('linear-gradient(145deg,#0A2260,#1F63E0)',IC.users,ns,'مشترك','sbs')}${TL('linear-gradient(145deg,#7A5C14,#FFB400)',IC.layers,ng??0,'مجموعة','grp')}${TL('linear-gradient(145deg,#1F4E6B,#3E6C8F)',IC.exam,ne??0,'اختبار','add')}${TL('linear-gradient(145deg,#0E9F7E,#4FA37B)',IC.clock,left,'يوم متبقٍ','me')}</div>
  ${me.bio?'':`<div class="nudge" data-go="me"><div class="ni">${IC.user}</div><div><b>أكمل نبذتك الشخصية</b><small>اكتب تخصصك ونبذة قصيرة لتظهر للطلاب في صفحة «المعلمون» ويجدوك بسهولة.</small></div></div>`}
  <div class="card"><h3>الأيام المسموح بها <small style="font:600 13px IBM Plex Sans Arabic;color:var(--ok)">(الأخضر = متاح)</small></h3><p class="hint">ينتهي اشتراكك في ${end.toLocaleDateString('ar-EG')}</p>${left?`<div class="days">${d}</div>`:'<p class="err">لا توجد أيام متاحة — جدّد اشتراكك من «حسابي».</p>'}</div>`;
  $('acc').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPg(b.dataset.go))}
 function plans(){
- if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){$('plans').innerHTML='<p>الاشتراك غير متاح من داخل التطبيق.</p>';return}
+ if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){$('plans').innerHTML='<p>يمكنك الاشتراك من خلال موقعنا.</p>';return}
  const best=EDU.bestPlan(),old=$('rgn');if(old)old.remove();
  $('plans').innerHTML=EDU.PLANS.map(p=>{const hot=p.m===best.m,sv=EDU.saving(p),per=Math.round(p.egp/p.m*100)/100;
-  return`<div class="plan ${hot?'hot':''}">${hot?'<span class="ribbon">الأوفر شهريًا</span>':''}<h3>${p.name}</h3><div class="price"><b>${p.egp}</b><sup>ج.م</sup></div><p class="per">≈ ${per} ج.م / شهر</p>${sv>0?`<p class="save">وفّر ${sv} ج.م</p>`:'<p class="save off">&nbsp;</p>'}<button type="button" class="btn ${hot?'g':'o'}" data-plan="${p.m}">اشترك من المحفظة</button></div>`}).join('');
+  return`<div class="plan ${hot?'hot':''}">${hot?'<span class="ribbon">الأوفر شهريًا</span>':''}<h3>${p.name}</h3><div class="price"><b>${p.egp}</b><sup>ج.م</sup></div><p class="per">≈ ${per} ج.م / شهر</p>${sv>0?`<p class="save">وفّر ${sv} ج.م</p>`:'<p class="save off">&nbsp;</p>'}<button type="button" class="btn ${hot?'g':'o'}" data-plan="${p.m}">ادفع بكاشير</button></div>`}).join('');
  $('plans').querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>buyPlan(+b.dataset.plan,b))}
 // ---- شراء الاشتراك: يُخصم من رصيد المحفظة ويُسجَّل في سجل المعاملات
 async function buyPlan(m,btn){
  if(btn&&btn.disabled)return;if(btn)btn.disabled=true;
  const r=await sbClient.functions.invoke('kashier-checkout',{body:{action:'create',months:m}});
- if(r.error||!r.data||!r.data.url){if(btn)btn.disabled=false;return toast('تعذر فتح صفحة الدفع، حاول مرة أخرى','err')}
+ if(r.error||!r.data||!r.data.url){if(btn)btn.disabled=false;let c='';try{const j=await r.error.context.json();c=j.detail||j.error||j.message||''}catch(e){c=(r.error&&r.error.message)||(r.data&&r.data.error)||''}return toast('تعذر فتح صفحة الدفع: '+String(c).slice(0,160),'err')}
  EDU.store.set('eduassess_plan_choice',String(m));location.href=r.data.url}
 // ---- رسالة الترحيب بعد الاشتراك (حسب الباقة)
 function welcomeCheck(){
@@ -1138,11 +1136,13 @@ function wzCheck(n){
  var am=$('am');am.style.color='';am.textContent='';
  if(n===1){
   if(!$('en').value.trim())return 'اكتب اسم الاختبار';
+ }
+ if(n===2){
   if(!(+$('ed').value>=1))return 'حدد مدة الاختبار بالدقائق';
   if(!$('es').value||!$('ee').value)return 'حدد موعد البداية والنهاية';
   if(!wzIsoOk())return 'موعد النهاية يجب أن يكون بعد موعد البداية';
  }
- if(n===2){
+ if(n===4){
   var cs=[...document.querySelectorAll('#qs .q')];
   if(cs.some(function(d){return d.dataset.busy}))return 'انتظر حتى يكتمل رفع الصور';
   var bad=cs.findIndex(function(d){return qBad(cardToQ(d,0))});
@@ -1174,9 +1174,9 @@ function wzShow(n,quiet){
  WZ.s=n;WZ.max=Math.max(WZ.max,n);
  document.querySelectorAll('.wz-pane').forEach(function(p){p.classList.toggle('hide',+p.dataset.s!==n)});
  document.querySelectorAll('#wzbar li').forEach(function(li){var k=+li.dataset.s;li.classList.toggle('cur',k===n);li.classList.toggle('done',k<n);if(k===n)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
- $('wzfill').style.width=(n/3*100)+'%';$('wcnt').textContent='الخطوة '+n+' من 3';
- $('wprev').disabled=n===1;$('wnext').classList.toggle('hide',n===3);$('sv').classList.toggle('hide',n!==3);
- if(n===2)wzSummary();if(n===3){wzNotify();wzReview()}
+ $('wzfill').style.width=(n/5*100)+'%';$('wcnt').textContent='الخطوة '+n+' من 5';
+ $('wprev').disabled=n===1;$('wnext').classList.toggle('hide',n===5);$('sv').classList.toggle('hide',n!==5);
+ if(n===4)wzSummary();if(n===5){wzNotify();wzReview()}
  var c=document.querySelector('.wz');if(c&&!quiet)c.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function wzInit(){
@@ -1329,7 +1329,7 @@ const IC={users:SVG('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circl
  copy:SVG('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
  send:SVG('<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>'),edit:SVG('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>'),
  check:SVG('<path d="M20 6L9 17l-5-5"/>'),search:SVG('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>'),
- wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>'};
+ wa:'<img src="assets/whatsapp.png" alt="" width="28" height="28">'};
 const SPECS=['القرآن الكريم','العلوم الشرعية','اللغة العربية','اللغة الإنجليزية','الرياضيات','الفيزياء','الكيمياء','الأحياء','علوم الحاسوب','التاريخ والجغرافيا','مهارات وتطوير'];
 const AVC=[['#0A2260','#1F63E0'],['#7A5C14','#FFB400'],['#1F4E6B','#3E6C8F'],['#6B2E4A','#A5527A'],['#0E9F7E','#4FA37B'],['#5B3A1E','#A8743F']];
 const avgr=id=>{let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;const[a,b]=AVC[h%AVC.length];return`linear-gradient(135deg,${a},${b})`};
@@ -1342,7 +1342,7 @@ let EXAMS=[],SUBS=[],GROUPS=[],MEM={},_tt;
 function toast(m,t,o){EduUI.toast(m,t,o)}
 async function copyTxt(v){try{await navigator.clipboard.writeText(v)}catch(e){const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove()}toast('تم النسخ ✓')}
 function showPg(p){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==p));document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('hide',x.id!=p));window.scrollTo({top:0});
- if(p=='stu')stuList();else if(p=='sbs')subsPage();else if(p=='grp')grpPage();else if(p=='vid')vidPage();else if(p=='add')fillTargets();else if(p=='msg')tMsgPage();else if(p=='cert')certPage();else if(p=='star')starPage();else if(p=='lg')lgPage();else if(p=='acc'&&me)acc();else if(p=='crs')EduCourses.mountTeacher($('crs'));else if(p=='wal')EduWallet.mount($('wal'),'teacher');else if(p=='earn')EduEarnings.mount($('earn'));else if(p=='pub'){if(window.EduLibrary&&EduLibrary.mountTeacher)EduLibrary.mountTeacher($('pub'))}else if(p=='ads')EduAds.mountTeacher($('ads'))}
+ if(p=='stu')stuList();else if(p=='sbs')subsPage();else if(p=='grp')grpPage();else if(p=='vid')vidPage();else if(p=='add')fillTargets();else if(p=='msg')tMsgPage();else if(p=='cert')certPage();else if(p=='star')starPage();else if(p=='lg')lgPage();else if(p=='acc'&&me)acc();else if(p=='crs')EduCourses.mountTeacher($('crs'));else if(p=='wal')EduWallet.mount($('wal'),'teacher');else if(p=='earn')EduEarnings.mount($('earn'));else if(p=='ads')EduAds.mountTeacher($('ads'))}
 /* ===== المراسلة ===== */
 (function(){const st=document.createElement('style');st.textContent=`
 /* ---- قائمة المحادثات ---- */
@@ -1650,18 +1650,22 @@ async function subsPage(){const box=$('sblist');box.innerHTML=skels(3);
 
 /* ---- المجموعات ---- */
 async function grpPage(){const box=$('glist');box.innerHTML=skels(2);const[,e2]=await Promise.all([loadSubs(),loadGroups()]);if(e2){box.innerHTML=SQLH;return}drawGroups()}
+function pickGroupIcon(b){const old=document.querySelector('.g-pick');if(old)old.remove();
+ const d=document.createElement('div');d.className='g-pick';d.innerHTML='🎓 📚 🔬 🧮 🌍 🕌 💻 🎨 ⚽ 👑 ⭐ 🚀'.split(' ').map(x=>'<button type="button">'+x+'</button>').join('');
+ d.onclick=e=>{const t=e.target.closest('button');if(!t)return;localStorage.setItem('edu_gi_'+b.dataset.gi,t.textContent);d.remove();drawGroups()};b.closest('.g-card').appendChild(d)}
 function drawGroups(){const box=$('glist');
  box.innerHTML=GROUPS.length?GROUPS.map((g,i)=>{const mem=gmem(g);
-  return`<div class="g-card" style="animation-delay:${Math.min(i,8)*45}ms"><div class="g-top"><div class="g-ic" style="background:${avgr(g.id)}">${IC.layers}</div><div class="g-t"><h4>${esc(g.name)}</h4><small>${mem.length} طالب</small></div></div>
+  return`<div class="g-card" style="animation-delay:${Math.min(i,8)*45}ms"><div class="g-top"><button type="button" class="g-pic" data-gi="${g.id}" aria-label="تغيير أيقونة المجموعة">${localStorage.getItem('edu_gi_'+g.id)||'🎓'}<i>📷</i></button><div class="g-t"><h4>${esc(g.name)}</h4><small>👥 ${mem.length} طالب</small></div></div>
   <div class="stack">${mem.slice(0,6).map(s=>`<i style="background:${avgr(s.student_id)}" title="${esc(sname(s))}">${esc(initial(sname(s)))}</i>`).join('')}${mem.length>6?`<em>+${mem.length-6}</em>`:''}${mem.length?'':'<span class="muted">لا يوجد أعضاء بعد</span>'}</div>
   <div class="g-act"><button class="btn g s" data-gs="${g.id}">${IC.send} إرسال اختبار</button><button class="btn o s" data-gm="${g.id}">${IC.edit} الأعضاء</button><button class="btn r s" data-gd="${g.id}" aria-label="حذف">${IC.trash}</button></div></div>`}).join(''):
   `<div class="empty" style="grid-column:1/-1">لا توجد مجموعات بعد — أنشئ أول مجموعة من الأعلى.</div>`;
+ box.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>pickGroupIcon(b));
  box.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>openSend(null,b.dataset.gs));
  box.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>openMembers(b.dataset.gm));
  box.querySelectorAll('[data-gd]').forEach(b=>b.onclick=async()=>{const g=GROUPS.find(x=>x.id===b.dataset.gd);if(!g||!await EduUI.confirm('لن يُحذف الطلاب من اشتراكك.',{title:`حذف مجموعة «${g.name}»؟`,ok:'حذف',danger:true}))return;
   const r=await sbClient.from('teacher_groups').delete().eq('id',g.id);if(r.error)return toast('تعذر الحذف','err');await loadGroups();drawGroups();toast('تم حذف المجموعة')})}
 $('gnew').onclick=async()=>{const m=$('gmsg');m.textContent='';const name=$('gname').value.trim();
- if(!active)return m.textContent='اشتراكك منتهٍ';if(!name)return m.textContent='اكتب اسم المجموعة أولًا';
+ if(!active)return m.textContent='اشتراكك منتهٍ';if(!name){m.textContent='';return toast('اكتب اسم المجموعة أولًا','err')}
  if(GROUPS.some(g=>g.name.trim().toLowerCase()===name.toLowerCase()))return m.textContent='لديك مجموعة بهذا الاسم';
  $('gnew').disabled=true;const{data,error}=await sbClient.from('teacher_groups').insert({name,teacher_id:me.id}).select().single();$('gnew').disabled=false;
  if(error)return m.textContent=/relation|schema cache|does not exist/i.test(error.message)?'شغّل ملف setup-teacher-features.sql في Supabase أولًا':'تعذر الإنشاء: '+error.message;
@@ -1920,7 +1924,7 @@ $('vsv').onclick=async()=>{
 (function(){
  var tabs=document.getElementById('tabs'),mb=document.getElementById('moreBtn'),ov=document.getElementById('moreOv'),sh=document.getElementById('moreSheet'),xb=document.getElementById('moreX');
  if(!tabs||!mb||!ov||!sh||typeof showPg!=='function')return;
- var SEC=['pub','wal','vid','grp','live','cert','star','me'],last=null,tm=null,root=document.documentElement;
+ var SEC=['vid','live','cert','star','me'],last=null,tm=null,root=document.documentElement;
  function isOpen(){return !ov.hidden&&ov.classList.contains('show')}
  function open(){
   if(!ov.hidden)return;clearTimeout(tm);last=document.activeElement;ov.hidden=false;root.classList.add('ms-lock');mb.setAttribute('aria-expanded','true');
@@ -1976,4 +1980,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="teacher-paywall.js?v=20261201"></script>
 <script src="delete-account.js"></script>
 <script src="email-note.js"></script>
-</body></html>
+<script src="sub.js"></script></body></html>
