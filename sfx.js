@@ -92,3 +92,42 @@
 
   window.EduSFX = { play: play, toast: toast, enabled: enabled, setEnabled: setEnabled };
 })();
+
+/* زر إظهار/إخفاء كلمة المرور — شكل موحّد في كل الصفحات */
+(function () {
+  var svg = function (p) { return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+  var OPEN = svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.500 12 18.500 2.500 12 2.500 12Z"/><circle cx="12" cy="12" r="3.200"/><circle cx="12" cy="12" r="1" fill="currentColor"/>');
+  var SHUT = svg('<path d="M3 9.500c2.200 3 5.200 4.700 9 4.700s6.800-1.700 9-4.700"/><path d="M12 14.200V17M7 13.300 5.500 15.800M17 13.300l1.500 2.500"/>');
+  var css = ".edu-pw{position:relative;display:block}.edu-pw>input{padding-left:52px!important}" +
+    "html body .edu-pw>button.edu-eye{position:absolute!important;left:7px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;width:36px!important;height:36px!important;min-height:0!important;margin:0!important;padding:0!important;display:grid!important;place-items:center;border:1px solid #DFE4FA!important;border-radius:11px!important;background:#F4F6FF!important;box-shadow:none!important;color:#0B2A7A!important;cursor:pointer;transition:background .2s,color .2s,border-color .2s}" +
+    "html body .edu-pw>button.edu-eye:hover{border-color:#9DB4F5!important}" +
+    "html body .edu-pw>button.edu-eye[aria-pressed=true]{background:#0B2A7A!important;border-color:#0B2A7A!important;color:#FFD15C!important}" +
+    "html body .edu-pw>button.edu-eye:focus-visible{outline:2px solid #FFB400;outline-offset:2px}";
+  function paint(i, b) {
+    var on = i.type === "text";
+    b.innerHTML = on ? SHUT : OPEN;
+    b.setAttribute("aria-pressed", on);
+    b.setAttribute("aria-label", on ? "إخفاء كلمة المرور" : "إظهار كلمة المرور");
+  }
+  function enhance() {
+    document.querySelectorAll("input[type=password]:not([data-eyed])").forEach(function (i) {
+      i.setAttribute("data-eyed", "1");
+      var w = i.parentNode, b = w.querySelector("button.eye");
+      if (!b) {
+        var cs = getComputedStyle(i), m = cs.margin;
+        w = document.createElement("div"); w.style.margin = m;
+        i.parentNode.insertBefore(w, i); w.appendChild(i); i.style.margin = "0"; i.style.width = "100%"; i.style.boxSizing = "border-box";
+        b = document.createElement("button"); b.type = "button"; w.appendChild(b);
+        b.addEventListener("click", function () { i.type = i.type === "password" ? "text" : "password"; });
+      }
+      w.classList.add("edu-pw"); b.classList.add("edu-eye");
+      b.addEventListener("click", function () { setTimeout(function () { paint(i, b); }, 0); });
+      paint(i, b);
+    });
+  }
+  function start() {
+    var s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
+    enhance(); new MutationObserver(enhance).observe(document.body, { childList: true, subtree: true });
+  }
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
+})();

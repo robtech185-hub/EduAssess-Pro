@@ -55,7 +55,7 @@
       document.body.appendChild(t); setTimeout(function () { t.remove(); }, 4000);
     } catch (e) {}
   }
-  window.EduSub = { native: native, show: show };
+  window.EduSub = { native: native, show: show, buy: buy };
   var done = false, busy = false;
   setInterval(async function () {
     var c = client(); if (!c || busy) return; busy = true;

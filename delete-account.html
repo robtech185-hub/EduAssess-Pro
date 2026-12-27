@@ -9,4 +9,4 @@ b.onclick=async function(){
  var r=await sb.rpc("edu_delete_my_account");
  if(r.error){m.textContent="تعذر الحذف، راسل الدعم";return}
  await sb.auth.signOut({scope:"local"});m.textContent="تم حذف حسابك";b.disabled=true};
-</script>
+</script><script src="sfx.js"></script>

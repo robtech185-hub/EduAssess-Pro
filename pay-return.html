@@ -47,7 +47,7 @@ a.b{display:block;margin-top:20px;padding:14px;border-radius:16px;background:#0A
     if(ICONS[kind])ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+ICONS[kind]+'</svg>';
     $('t').textContent=t;$('s').textContent=s;
     try{if(kind==='ok')EduSFX.play('coin');else if(kind==='bad')EduSFX.play('error')}catch(e){}
-    if(amount!=null){$('a').hidden=false;$('a').textContent='+'+new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(amount)+' EGP'}
+    if(amount!=null){$('a').hidden=false;$('a').textContent=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(amount)+' EGP'}
   }
   async function home(){
     try{var r=await sb.auth.getUser();var role=r.data&&r.data.user&&r.data.user.user_metadata&&r.data.user.user_metadata.role;
@@ -57,11 +57,11 @@ a.b{display:block;margin-top:20px;padding:14px;border-radius:16px;background:#0A
     try{
       var r=await sb.functions.invoke('kashier-checkout',{body:{action:'status',order:order}});
       var st=r.data&&r.data.status;
-      if(st==='paid')return show('ok','تم الدفع بنجاح','أُضيف المبلغ إلى رصيدك.',r.data.amount);
+      if(st==='paid')return show('ok','تم الدفع بنجاح','تم تفعيل اشتراكك.',r.data.amount);
       if(st==='failed'||st==='expired')return show('bad','لم تكتمل العملية','لم يُخصم أي مبلغ. يمكنك المحاولة مرة أخرى.');
-      if(st==='needs_review')return show('wait','دفعتك قيد المراجعة','استلمنا الدفع وسيُضاف الرصيد بعد مراجعة سريعة من الإدارة. لا تكرر الدفع.');
+      if(st==='needs_review')return show('wait','دفعتك قيد المراجعة','استلمنا الدفع وسيُفعَّل اشتراكك بعد مراجعة سريعة من الإدارة. لا تكرر الدفع.');
     }catch(e){}
-    if(n>=30)return show('wait','ما زلنا نؤكد دفعتك','إن كنت قد أتممت الدفع فسيُضاف الرصيد تلقائياً خلال دقائق، ولا داعي لتكرار العملية.');
+    if(n>=30)return show('wait','ما زلنا نؤكد دفعتك','إن كنت قد أتممت الدفع فسيُفعَّل اشتراكك تلقائياً خلال دقائق، ولا داعي لتكرار العملية.');
     setTimeout(function(){poll(n+1)},2000);
   }
   home();
