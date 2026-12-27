@@ -49,6 +49,18 @@ const RENEW = [
   "اشحن محفظتك واختر باقتك — ويُفتح حسابك تلقائيًا فور التجديد",
   "لا تدع طلابك دون متابعة. التجديد يستغرق ثوانٍ"
 ];
+/* حذف لقطات المراقبة الأقدم من 30 يومًا */
+async function purgeSnapshots() {
+  const { data, error } = await sb.rpc("edu_old_snapshots");
+  if (error) throw error;
+  if (!data || !data.length) return;
+  const del = await sb.storage.from("proctor").remove(data);
+  if (del.error) throw del.error;
+  const up = await sb.from("exam_proctor_events").update({ snapshot_path: null }).in("snapshot_path", data);
+  if (up.error) throw up.error;
+  console.log("حُذفت لقطات قديمة:", data.length);
+}
+
 async function enqueueRenewalReminders() {
   const now = new Date();
   const hour = +new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: "Africa/Cairo" }).format(now) % 24;
@@ -70,6 +82,7 @@ async function enqueueRenewalReminders() {
 }
 
 (async () => {
+  try { await purgeSnapshots(); } catch (e) { console.warn("حذف اللقطات:", e.message || e); }
   try { await enqueueRenewalReminders(); } catch (e) { console.warn("تذكيرات التجديد:", e.message || e); }
   /* تذكيرات جدول تنظيم الوقت: تُنشأ كصفوف في push_outbox ثم تُرسل مع باقي الإشعارات أدناه */
   try {
