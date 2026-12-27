@@ -709,9 +709,9 @@ html.ms-lock,html.ms-lock body{overflow:hidden}
 </style><link rel="stylesheet" href="ui.css?v=20261201b">
 <script src="i18n-dict.js"></script><script src="i18n.js"></script><script src="ui.js?v=20261201b"></script><script src="parent-chat.js?v=20261129"></script>
 <script src="edu-dialog.js?v=20261201"></script>
-<script src="certificates.js" onerror="window.__cgLoad='fail'"></script><script>window.addEventListener("error",function(e){if(e&&e.filename&&/certificates\.js/.test(e.filename))window.__cgJsErr=(e.message||"")+" (سطر "+(e.lineno||"?")+")"});try{if(!window.EduCert&&typeof EduCert!=="undefined")window.EduCert=EduCert}catch(e){}</script><link rel="stylesheet" href="theme.css">
+<script src="certificates.js" onerror="window.__cgLoad='fail'"></script><script>window.addEventListener("error",function(e){if(e&&e.filename&&/certificates\.js/.test(e.filename))window.__cgJsErr=(e.message||"")+" (سطر "+(e.lineno||"?")+")"});try{if(!window.EduCert&&typeof EduCert!=="undefined")window.EduCert=EduCert}catch(e){}</script><link rel="stylesheet" href="theme.css?v=20261227">
 </head><body>
-<div id="auth" class="w"><div class="card" style="text-align:center;border-top:5px solid var(--gold)"><img class="lg-auth" src="assets/icon-512.png" alt="Edu" width="96" height="96"><div class="brand" style="color:var(--deep)"><b>Edu</b><small style="color:var(--mut)">نظام الاختبارات الإلكترونية</small></div>
+<div id="auth" class="w"><div class="card" style="text-align:center;border-top:5px solid var(--gold)"><a class="edu-home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>الصفحة الرئيسية</span></a><img class="lg-auth" src="assets/icon-512.png" alt="Edu" width="96" height="96"><div class="brand" style="color:var(--deep)"><b>Edu</b><small style="color:var(--mut)">نظام الاختبارات الإلكترونية</small></div>
 <h3 id="atitle" style="margin-top:12px">تسجيل دخول المعلم</h3><div style="text-align:right">
 <div id="regf" class="hide"><label>الاسم الثلاثي</label><input id="fn"><label>رقم الواتساب (مع رمز الدولة)</label><input id="wa" type="tel" dir="ltr" placeholder="+201012345678"><label>الدولة</label><select id="co"></select></div>
 <label for="em">البريد الإلكتروني</label><input id="em" type="email" dir="ltr"><label for="pw">كلمة المرور (6 أحرف على الأقل)</label><input id="pw" type="password" dir="ltr"></div>
@@ -1664,7 +1664,8 @@ function drawGroups(){const box=$('glist');
    return`<div class="g-card gx" style="animation-delay:${Math.min(i,8)*45}ms">
    <div class="gx-top"><button type="button" class="gx-pic" data-gi="${g.id}" aria-label="تغيير صورة المجموعة"><img src="${gimg(g.id)}" alt=""><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
    <div class="gx-info"><div class="gx-title"><h4>${esc(g.name)}</h4>${IC.users}</div>
-   <div class="gx-stats"><div class="gx-st"><span>${IC.users}عدد الطلاب</span><b>${mem.length}</b></div><div class="gx-st ex"><span>${IC.exam}عدد الاختبارات</span><b>${gexOk?GEX[g.id]||0:'—'}</b></div></div></div></div>
+   </div></div>
+    <div class="gx-stats"><div class="gx-st"><i>${IC.users}</i><div><b>${mem.length}</b><span>عدد الطلاب</span></div></div><div class="gx-st gx-st2"><i>${IC.exam}</i><div><b>${gexOk?GEX[g.id]||0:'—'}</b><span>عدد الاختبارات</span></div></div></div>
    <div class="gx-status ${active?'':'off'}"><div class="gx-mem">${mem.length?mem.slice(0,5).map(s=>`<i style="background:${avgr(s.student_id)}" title="${esc(sname(s))}">${esc(initial(sname(s)))}</i>`).join('')+(mem.length>5?`<em>+${mem.length-5}</em>`:''):IC.users+'<span>لا يوجد أعضاء بعد</span>'}</div><strong>${active?'نشطة':'متوقفة'}${IC.check}</strong></div>
    <div class="gx-act"><button class="gx-send" data-gs="${g.id}">${IC.send}<span>إرسال اختبار</span></button><button class="gx-mb" data-gm="${g.id}">${IC.edit}<span>الأعضاء</span></button><button class="gx-del" data-gd="${g.id}">${IC.trash}<span>حذف</span></button></div></div>`}).join(''):
    `<div class="empty" style="grid-column:1/-1">لا توجد مجموعات بعد — أنشئ أول مجموعة من الأعلى.</div>`;
