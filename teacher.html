@@ -1125,7 +1125,7 @@ $('sv').onclick=async()=>{const am=$('am');am.style.color='';am.textContent='';i
  const r=await sbClient.from('questions').insert(qs.map(q=>({...q,exam_id:ex.id})));
  if(r.error){await sbClient.from('exams').delete().eq('id',ex.id);$('sv').disabled=false;return am.textContent='فشل حفظ الأسئلة: '+r.error.message}
   {const lgv=$('elg').value;if(lgv){const lr=await sbClient.from('edu_league_exams').insert({league_id:lgv,exam_id:ex.id});if(lr.error)toast('حُفظ الاختبار لكن تعذر ربطه بالدوري','err')}}
- let note='';const tg=$('etg').value;if(tg){const r2=await sbClient.rpc('send_exam_notification',{p_exam_id:String(ex.id),p_group_id:tg==='all'?null:tg});note=r2.error?`<div class="err">تم الحفظ لكن تعذر إرسال التنبيه: ${esc(r2.error.message)}</div>`:`<div class="okm" style="margin-top:8px;font-weight:700">📣 أُرسل التنبيه إلى ${r2.data} طالب.</div>`}
+ let note='';const tg=$('etg').value;if(tg){const r2=await sbClient.rpc('send_exam_notification',{p_exam_id:String(ex.id),p_group_id:tg==='all'?null:tg});if(!r2.error)await logGroupExam(tg,ex.id);note=r2.error?`<div class="err">تم الحفظ لكن تعذر إرسال التنبيه: ${esc(r2.error.message)}</div>`:`<div class="okm" style="margin-top:8px;font-weight:700">📣 أُرسل التنبيه إلى ${r2.data} طالب.</div>`}
  resetExamForm();try{$('eac').checked=false;$('eact-w').classList.add('hide')}catch(e){}
  $('sv').disabled=false;am.innerHTML=`<div class="okm">✓ تم الحفظ بنجاح</div><div class="codebox"><div>الرمز السري للاختبار<br><span dir="ltr">${esc(code)}</span></div><button class="btn o s" type="button" onclick="copyTxt('${esc(code)}')">نسخ الرمز</button></div>${note}`;toast('تم حفظ الاختبار — الرمز: '+code,'ok',{title:'تم الحفظ بنجاح'});exams()};
 
@@ -1649,16 +1649,24 @@ async function subsPage(){const box=$('sblist');box.innerHTML=skels(3);
  $('sbq').oninput=draw;draw()}
 
 /* ---- المجموعات ---- */
-async function grpPage(){const box=$('glist');box.innerHTML=skels(2);const[,e2]=await Promise.all([loadSubs(),loadGroups()]);if(e2){box.innerHTML=SQLH;return}drawGroups()}
-function pickGroupIcon(b){const old=document.querySelector('.g-pick');if(old)old.remove();
- const d=document.createElement('div');d.className='g-pick';d.innerHTML='🎓 📚 🔬 🧮 🌍 🕌 💻 🎨 ⚽ 👑 ⭐ 🚀'.split(' ').map(x=>'<button type="button">'+x+'</button>').join('');
- d.onclick=e=>{const t=e.target.closest('button');if(!t)return;localStorage.setItem('edu_gi_'+b.dataset.gi,t.textContent);d.remove();drawGroups()};b.closest('.g-card').appendChild(d)}
+async function grpPage(){const box=$('glist');box.innerHTML=skels(2);const[,e2]=await Promise.all([loadSubs(),loadGroups(),loadGroupExams()]);if(e2){box.innerHTML=SQLH;return}drawGroups()}
+const GI={'🎓':'grad','📚':'book','🔬':'science','🧮':'abacus','🌍':'globe','🕌':'mosque','💻':'laptop','🎨':'art','⚽':'ball','👑':'crown','⭐':'star','🚀':'bolt'};
+let GEX={},gexOk=false;
+async function loadGroupExams(){const r=await sbClient.from('edu_group_exams').select('group_id');gexOk=!r.error;GEX={};(r.data||[]).forEach(x=>GEX[x.group_id]=(GEX[x.group_id]||0)+1)}
+async function logGroupExam(gid,exam){if(gid&&gid!=='all')await sbClient.from('edu_group_exams').upsert({group_id:gid,exam_id:String(exam)},{onConflict:'group_id,exam_id'})}
+const gimg=id=>{const k=GI[localStorage.getItem('edu_gi_'+id)];return`assets/groups/${k||'cover'}.webp`};
+function pickGroupIcon(b){const card=b.closest('.g-card'),old=document.querySelector('.g-pick');if(old){const same=old.parentNode===card;old.remove();if(same)return}
+  const d=document.createElement('div');d.className='g-pick';d.innerHTML=Object.entries(GI).map(([e,n])=>`<button type="button" data-k="${e}" aria-label="أيقونة"><img src="assets/groups/${n}.webp" alt=""></button>`).join('');
+  d.onclick=e=>{const t=e.target.closest('button');if(!t)return;localStorage.setItem('edu_gi_'+b.dataset.gi,t.dataset.k);d.remove();drawGroups()};card.appendChild(d)}
 function drawGroups(){const box=$('glist');
- box.innerHTML=GROUPS.length?GROUPS.map((g,i)=>{const mem=gmem(g);
-  return`<div class="g-card" style="animation-delay:${Math.min(i,8)*45}ms"><div class="g-top"><button type="button" class="g-pic" data-gi="${g.id}" aria-label="تغيير أيقونة المجموعة">${localStorage.getItem('edu_gi_'+g.id)||'🎓'}<i>📷</i></button><div class="g-t"><h4>${esc(g.name)}</h4><small>👥 ${mem.length} طالب</small></div></div>
-  <div class="stack">${mem.slice(0,6).map(s=>`<i style="background:${avgr(s.student_id)}" title="${esc(sname(s))}">${esc(initial(sname(s)))}</i>`).join('')}${mem.length>6?`<em>+${mem.length-6}</em>`:''}${mem.length?'':'<span class="muted">لا يوجد أعضاء بعد</span>'}</div>
-  <div class="g-act"><button class="btn g s" data-gs="${g.id}">${IC.send} إرسال اختبار</button><button class="btn o s" data-gm="${g.id}">${IC.edit} الأعضاء</button><button class="btn r s" data-gd="${g.id}" aria-label="حذف">${IC.trash}</button></div></div>`}).join(''):
-  `<div class="empty" style="grid-column:1/-1">لا توجد مجموعات بعد — أنشئ أول مجموعة من الأعلى.</div>`;
+  box.innerHTML=GROUPS.length?GROUPS.map((g,i)=>{const mem=gmem(g);
+   return`<div class="g-card gx" style="animation-delay:${Math.min(i,8)*45}ms">
+   <div class="gx-top"><button type="button" class="gx-pic" data-gi="${g.id}" aria-label="تغيير صورة المجموعة"><img src="${gimg(g.id)}" alt=""><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i></button>
+   <div class="gx-info"><div class="gx-title"><h4>${esc(g.name)}</h4>${IC.users}</div>
+   <div class="gx-stats"><div class="gx-st"><span>${IC.users}عدد الطلاب</span><b>${mem.length}</b></div><div class="gx-st ex"><span>${IC.exam}عدد الاختبارات</span><b>${gexOk?GEX[g.id]||0:'—'}</b></div></div></div></div>
+   <div class="gx-status ${active?'':'off'}"><div class="gx-mem">${mem.length?mem.slice(0,5).map(s=>`<i style="background:${avgr(s.student_id)}" title="${esc(sname(s))}">${esc(initial(sname(s)))}</i>`).join('')+(mem.length>5?`<em>+${mem.length-5}</em>`:''):IC.users+'<span>لا يوجد أعضاء بعد</span>'}</div><strong>${active?'نشطة':'متوقفة'}${IC.check}</strong></div>
+   <div class="gx-act"><button class="gx-send" data-gs="${g.id}">${IC.send}<span>إرسال اختبار</span></button><button class="gx-mb" data-gm="${g.id}">${IC.edit}<span>الأعضاء</span></button><button class="gx-del" data-gd="${g.id}">${IC.trash}<span>حذف</span></button></div></div>`}).join(''):
+   `<div class="empty" style="grid-column:1/-1">لا توجد مجموعات بعد — أنشئ أول مجموعة من الأعلى.</div>`;
  box.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>pickGroupIcon(b));
  box.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>openSend(null,b.dataset.gs));
  box.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>openMembers(b.dataset.gm));
@@ -1712,7 +1720,7 @@ async function openSend(examId,groupId){if(!active)return toast('اشتراكك 
  const pv=()=>{const e=cur();$('spv').innerHTML=`<div class="pt">هكذا سيصل للطالب:</div>المعلم: <b>${esc(me.full_name)}</b><br>اختبار: <b>${esc(e.exam_name)}</b><br>الرمز: <span class="cd">${esc(e.secret_code)}</span><br>يبدأ: <b>${fmtDT(e.starts_at)}</b> — ينتهي: <b>${fmtDT(e.ends_at)}</b><div class="pt" style="margin-top:6px">سيصل إلى ${tgt()} طالب</div>`};
  $('sx').onchange=pv;$('sg').onchange=pv;pv();$('scn').onclick=closeSheet;
  $('ssd').onclick=async()=>{const m=$('sm');m.textContent='';if(!tgt())return m.textContent='لا يوجد طلاب في هذا الاختيار — أضف أعضاء أولًا';
-  $('ssd').disabled=true;const v=$('sg').value,r=await sbClient.rpc('send_exam_notification',{p_exam_id:String(cur().id),p_group_id:v==='all'?null:v});$('ssd').disabled=false;
+  $('ssd').disabled=true;const v=$('sg').value,r=await sbClient.rpc('send_exam_notification',{p_exam_id:String(cur().id),p_group_id:v==='all'?null:v});if(!r.error){await logGroupExam(v,cur().id);await loadGroupExams();if(!$('grp').classList.contains('hide'))drawGroups()}$('ssd').disabled=false;
   if(r.error)return m.textContent=/function|schema cache/i.test(r.error.message)?'شغّل ملف setup-teacher-features.sql في Supabase أولًا':r.error.message;
   closeSheet();toast(`📣 أُرسل التنبيه إلى ${r.data} طالب`)}}
 

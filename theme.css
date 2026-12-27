@@ -89,3 +89,37 @@ html body #star .sec-head{background:var(--brand);color:#fff;border-radius:26px;
 html body #star .sec-head h2{color:#FFD74A}
 html body #star .sec-head::after{content:"🥇 🏆 🥈";font-size:36px;animation:eduFloat 3s ease-in-out infinite}
 html body #star .st-list>*{border:2px solid #FFD36B;border-radius:20px;background:linear-gradient(135deg,#fff,#FFF4D1);box-shadow:var(--shadow);animation:eduIn .45s both}
+
+/* بطاقة المجموعة */
+html body .gl{grid-template-columns:1fr}
+@media(min-width:900px){html body .gl{grid-template-columns:1fr 1fr}}
+html body .g-card.gx{padding:12px;border:3px solid #fff;background:linear-gradient(160deg,#fff,#E9EEFF);box-shadow:0 10px 26px rgba(11,31,107,.16)}
+.gx-top{display:flex;gap:10px;align-items:stretch}
+.gx-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.gx-title{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;border-radius:16px;background:linear-gradient(180deg,#0B47C9,#00207A);border-bottom:3px solid #FFC01E;color:#fff}
+.gx-title h4{margin:0;font:700 19px/1.5 'Readex Pro',sans-serif;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gx svg{width:20px;height:20px;flex:none}
+html body .gx-pic{position:relative;width:34%;max-width:150px;align-self:center;aspect-ratio:1;flex:none;padding:0;border:3px solid #FFC01E;border-radius:22px;background:#fff;cursor:pointer}
+.gx-pic img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.gx-pic i{position:absolute;left:-2px;bottom:-2px;width:38px;height:38px;border-radius:50%;background:#0B47C9;border:3px solid #fff;color:#fff;display:grid;place-items:center}
+.gx-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gx-st{border:2px solid #9DBBFA;border-radius:14px;overflow:hidden;background:#fff;text-align:center;color:#0B1F6B}
+.gx-st span{display:flex;align-items:center;justify-content:center;gap:3px;background:#CFE0FF;padding:5px 2px;font-size:11px;font-weight:700}
+.gx-st svg{width:15px;height:15px}
+.gx-st b{display:block;font:700 26px/1.5 'Readex Pro',sans-serif}
+.gx-st.ex{border-color:#BFA4F5}.gx-st.ex span{background:#DECFFF}
+.gx-status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;padding:8px 12px;border-radius:999px;background:#DDF5E4;border:1.5px solid #B5E3C2}
+.gx-status strong{display:flex;align-items:center;gap:6px;color:#0B7A2A;font-size:15px}
+.gx-status strong svg{background:#149A37;color:#fff;border-radius:50%;padding:3px;width:24px;height:24px}
+.gx-status.off{background:#F1F2F6;border-color:#DDE0EA}.gx-status.off strong{color:#5B6378}
+.gx-mem{display:flex;align-items:center;gap:6px;color:#4A5C8A;font-size:13px;font-weight:700}
+.gx-mem i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;border:2px solid #fff;margin-inline-end:-12px}
+.gx-mem em{font-style:normal;margin-inline-start:14px}
+.gx-act{display:grid;grid-template-columns:1.35fr 1fr .85fr;gap:7px}
+html body .gx-act button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:6px 4px;border-radius:999px;font:700 13.5px 'IBM Plex Sans Arabic',sans-serif;white-space:nowrap;cursor:pointer}
+html body .gx-act .gx-send{background:linear-gradient(180deg,#0B55E8,#00207A);color:#fff;border:2.5px solid #FFC01E}
+html body .gx-act .gx-mb{background:#fff;color:#0B1F6B;border:2px solid #9DBBFA}
+html body .gx-act .gx-del{background:#FFF0F2;color:#D32027;border:2px solid #F5A9AE}
+html body .g-pick{grid-template-columns:repeat(6,1fr)}
+html body .g-pick button{padding:0;border:0;background:none;cursor:pointer}
+.g-pick img{width:100%;display:block;border-radius:12px}
