@@ -33,12 +33,19 @@
     if (!r.error && r.data && r.data.ok) { await t.finish(); if (document.getElementById("eduSub")) location.reload(); }
   }
   async function buy(m, b) {
+    var why = "";
     try {
-      if (!(await billing())) throw 0;
-      var p = store.get("edu_premium"), id = m === 12 ? "@yearly" : "@monthly";
+      if (!(await billing())) throw "مكتبة الدفع غير موجودة في هذه النسخة";
+      var p = store.get("edu_premium", window.CdvPurchase.Platform.GOOGLE_PLAY);
+      if (!p) { await store.update(); p = store.get("edu_premium", window.CdvPurchase.Platform.GOOGLE_PLAY); }
+      if (!p) throw "المنتج edu_premium لم يصل من Google Play";
+      var id = m === 12 ? "@yearly" : "@monthly";
       var o = p.offers.find(function (x) { return x.id.endsWith(id); });
-      var err = await o.order(); if (err) throw err;
-    } catch (e) { alert("تعذر فتح الدفع من Google Play"); }
+      if (!o) throw "الخطة " + id.slice(1) + " غير موجودة. المتاح: " + p.offers.map(function (x) { return x.id; }).join(" ، ");
+      var err = await o.order();
+      if (err && err.code !== window.CdvPurchase.ErrorCode.PAYMENT_CANCELLED) throw err.code + " " + err.message;
+    } catch (e) { why = String((e && e.message) || e); }
+    if (why) alert("تعذر فتح الدفع من Google Play\nالسبب: " + why);
     b.disabled = false;
   }
   async function restore() {
