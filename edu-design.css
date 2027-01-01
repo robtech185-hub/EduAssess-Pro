@@ -1,39 +1,2329 @@
-/* Edu — طبقة تصميم موحدة: هادئة، خط واحد، ألوان قليلة. تُحمَّل آخرًا. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
-:root{--deep:#14213d;--deep2:#2346a0;--deep-2:#2346a0;--deep-3:#2346a0;--navy:#14213d;--navy2:#14213d;--blue:#2346a0;--purple:#2346a0;
---gold:#b8892b;--gl:#d2a84f;--gold-light:#d2a84f;--gold-soft:#f7f0df;--bg:#f6f7f9;--paper:#f6f7f9;--parchment:#f6f7f9;--ink:#14213d;--mut:#5b6476;--ink-soft:#5b6476;--line:#e3e6ec;
---brand:#14213d;--goldg:#d2a84f;--radius:14px;--shadow:0 1px 2px rgba(20,33,61,.06);--eu-deep:#14213d;--eu-ink:#14213d;--eu-line:#e3e6ec}
-html body,body button,body input,body select,body textarea,body h1,body h2,body h3,body h4{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important;letter-spacing:0}
-body{background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{line-height:1.4;font-weight:700}h2{font-size:1.3rem}h3{font-size:1.1rem}
-body .card,body .chart-card,body .pk-card{border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
-body .btn,body .card button{min-height:46px;border-radius:10px;font-weight:600;box-shadow:none;transition:background-color .15s,transform .1s}
-body .btn:active,body button:active{transform:scale(.98)}
-body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),body select,body textarea{min-height:48px;border:1px solid #cfd4de;border-radius:10px;background:#fff;font-size:16px}
-:focus-visible{outline:3px solid #2346a0;outline-offset:2px}
-body .mi{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:none}
-body .mi .mi-ic,body .sec-ic{background:#eaeef8!important;color:#2346a0!important;box-shadow:none!important;border-radius:12px}
-body .mi b{font-size:1rem;font-weight:700}body .mi small{color:var(--mut);line-height:1.6}
-.muted,.hint{color:var(--mut)}.empty{padding:28px 16px;text-align:center;color:var(--mut)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* =====================================================================
+   Edu — Material Design 3 Complete Design System
+   Faithful to the 4 reference themes:
+     1. blue   (default light — Ocean Blue)
+     2. purple (light — Soft Violet / Lavender)
+     3. green  (light — Fresh Mint / Emerald)
+     4. dark   (dark — Slate Navy)
+   Loaded LAST on every page to unify the entire platform cleanly.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap');
 
-/* ===== Material Design 3 ===== */
-:root{--deep:#001a41;--deep2:#0b57d0;--deep-2:#0b57d0;--deep-3:#0b57d0;--blue:#0b57d0;--purple:#0b57d0;--ink:#1a1c1e;--mut:#44474f;--ink-soft:#44474f;--bg:#f3f6fd;--paper:#f3f6fd;--parchment:#f3f6fd;--line:#e1e5ee;--brand:#0b57d0;--radius:16px;--shadow:none;--eu-deep:#001a41;--eu-ink:#1a1c1e;
---md-primary:#0b57d0;--md-container:#d6e3ff;--md-on-container:#001a41;--md-surface:#fff}
-body .card,body .chart-card,body .pk-card,body .mi{border:0;border-radius:16px;box-shadow:none;background:var(--md-surface)}
-body .btn{border-radius:24px;padding-inline:24px}
-body .btn:not(.o):not(.soft):not(.s):not(.r){background:var(--md-primary);color:#fff;border-color:var(--md-primary)}
-body .btn.o,body .btn.soft,body .btn.s,body button.s{background:var(--md-container);color:var(--md-on-container);border:0}
-body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),body select{border-radius:12px}
-body input[type=search],body #q{border-radius:28px;border:0;background:#e8eefb;padding-inline:20px}
-body .mi .mi-ic,body .sec-ic{background:var(--md-container)!important;color:var(--md-on-container)!important}
-/* شريط سفلي بمؤشر بيضاوي */
-@media (max-width:700px){
- body #tabs,body #bnav{background:#ecf1fb;border:0;box-shadow:none}
- body #tabs button,body #bnav button{background:transparent!important;color:var(--mut);box-shadow:none;font-size:12px;font-weight:500}
- body #tabs button.on,body #tabs .tab.active,body #bnav button.on{color:var(--md-on-container);font-weight:700}
- body #tabs button::before,body #tabs button::after,body #bnav button::before,body #bnav button::after{display:none!important}
- body #tabs button svg,body #bnav button img,body #bnav button .ic{width:60px;height:32px;padding:5px 18px;box-sizing:border-box;border-radius:16px;object-fit:contain;transition:background-color .2s}
- body #bnav button .ic{padding:0;display:grid;place-items:center;margin-inline:auto}
- body #tabs button.on svg,body #tabs .tab.active svg,body #bnav button.on img,body #bnav button.on .ic{background:var(--md-container)}
+/* ===================== 1. M3 DESIGN TOKENS ===================== */
+:root,
+html[data-m3-theme="blue"] {
+  color-scheme: light;
+  --md-bg: #F4F7FC;
+  --md-surface: #FFFFFF;
+  --md-card: #FFFFFF;
+  --md-surface-low: #F8FAFE;
+  --md-surface-container: #EDF2FA;
+  --md-surface-high: #E4ECF8;
+  --md-surface-highest: #D9E5F7;
+  --md-nav-bg: #F0F5FC;
+  --md-nav-pill: #D6E6FF;
+  --md-nav-on-pill: #0A3264;
+  --md-topbar-bg: rgba(255, 255, 255, .94);
+
+  --md-primary: #1A73E8;
+  --md-primary-hover: #1558B0;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #D7E7FF;
+  --md-on-primary-container: #08346B;
+  --md-primary-soft: rgba(26, 115, 232, .10);
+
+  --md-on-surface: #111827;
+  --md-on-surface-variant: #5B667A;
+  --md-outline: #D6DFED;
+  --md-outline-variant: #E7EDF6;
+
+  --md-input-bg: #EDF2FA;
+  --md-menu-bg: #F3F7FD;
+  --md-menu-hover: #E5EEFA;
+
+  --md-up: #16A34A;
+  --md-up-bg: #DCFCE7;
+  --md-down: #DC2626;
+  --md-down-bg: #FEE2E2;
+  --md-warn: #B45309;
+  --md-warn-bg: #FEF3C7;
+  --md-info: #1A73E8;
+  --md-info-bg: #E0ECFF;
+
+  --md-shadow-1: 0 1px 2px rgba(16, 36, 72, .04), 0 6px 20px rgba(16, 36, 72, .045);
+  --md-shadow-2: 0 4px 14px rgba(16, 36, 72, .08), 0 14px 36px rgba(16, 36, 72, .10);
+  --md-shadow-menu: 0 10px 30px rgba(16, 36, 72, .12), 0 2px 8px rgba(16, 36, 72, .06);
+  --md-scrim: rgba(15, 23, 36, .42);
+
+  /* Bridge legacy CSS variables to M3 tokens */
+  --deep: var(--md-on-primary-container);
+  --deep2: var(--md-primary);
+  --deep-2: var(--md-primary);
+  --deep-3: var(--md-primary);
+  --navy: var(--md-on-surface);
+  --navy2: var(--md-on-primary-container);
+  --blue: var(--md-primary);
+  --sky: var(--md-primary);
+  --purple: var(--md-primary);
+  --gold: var(--md-primary);
+  --gl: var(--md-primary-container);
+  --gold-light: var(--md-primary-container);
+  --gold-soft: var(--md-primary-container);
+  --amber: var(--md-primary);
+  --amber2: var(--md-primary-container);
+  --teal: var(--md-up);
+  --bg: var(--md-bg);
+  --paper: var(--md-bg);
+  --parchment: var(--md-bg);
+  --grid: var(--md-outline-variant);
+  --ink: var(--md-on-surface);
+  --mut: var(--md-on-surface-variant);
+  --ink-soft: var(--md-on-surface-variant);
+  --line: var(--md-outline-variant);
+  --brand: var(--md-primary);
+  --goldg: var(--md-primary);
+  --ok: var(--md-up);
+  --okbg: var(--md-up-bg);
+  --bad: var(--md-down);
+  --badbg: var(--md-down-bg);
+  --danger: var(--md-down);
+  --radius: 20px;
+  --r: 20px;
+  --shadow: var(--md-shadow-1);
+  --sh: var(--md-shadow-1);
+  --shl: var(--md-shadow-2);
+  --eu-ok: var(--md-up);
+  --eu-bad: var(--md-down);
+  --eu-warn: #D97706;
+  --eu-info: var(--md-primary);
+  --eu-ink: var(--md-on-surface);
+  --eu-mut: var(--md-on-surface-variant);
+  --eu-line: var(--md-outline-variant);
+  --eu-deep: var(--md-primary);
+  --eu-gold: var(--md-primary);
 }
+
+/* Soft Violet / Lavender (reference phone #3) */
+html[data-m3-theme="purple"] {
+  color-scheme: light;
+  --md-bg: #F6F4FB;
+  --md-surface: #FFFFFF;
+  --md-card: #FFFFFF;
+  --md-surface-low: #FAF8FE;
+  --md-surface-container: #EFEBF8;
+  --md-surface-high: #E7E0F6;
+  --md-surface-highest: #DDD4F3;
+  --md-nav-bg: #F2EEF9;
+  --md-nav-pill: #E5DDF9;
+  --md-nav-on-pill: #2A1263;
+  --md-topbar-bg: rgba(255, 255, 255, .94);
+
+  --md-primary: #6750A4;
+  --md-primary-hover: #533E8C;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #E8DEF8;
+  --md-on-primary-container: #21005D;
+  --md-primary-soft: rgba(103, 80, 164, .10);
+
+  --md-on-surface: #1C1B1F;
+  --md-on-surface-variant: #5E5A6E;
+  --md-outline: #D9D2E8;
+  --md-outline-variant: #E8E2F2;
+
+  --md-input-bg: #F0ECF8;
+  --md-menu-bg: #F5F1FC;
+  --md-menu-hover: #EAE3F7;
+  --md-info: #6750A4;
+  --md-info-bg: #EFE9FB;
+  --md-shadow-1: 0 1px 2px rgba(45, 28, 92, .04), 0 6px 20px rgba(45, 28, 92, .05);
+  --md-shadow-2: 0 4px 14px rgba(45, 28, 92, .09), 0 14px 36px rgba(45, 28, 92, .11);
+  --md-shadow-menu: 0 10px 30px rgba(45, 28, 92, .13), 0 2px 8px rgba(45, 28, 92, .06);
+}
+
+/* Fresh Mint / Emerald (reference phone #4) */
+html[data-m3-theme="green"] {
+  color-scheme: light;
+  --md-bg: #F1F8F5;
+  --md-surface: #FFFFFF;
+  --md-card: #FFFFFF;
+  --md-surface-low: #F6FBF9;
+  --md-surface-container: #E6F3EC;
+  --md-surface-high: #D8ECE2;
+  --md-surface-highest: #CBE5D8;
+  --md-nav-bg: #ECF6F1;
+  --md-nav-pill: #CFF1E0;
+  --md-nav-on-pill: #053821;
+  --md-topbar-bg: rgba(255, 255, 255, .94);
+
+  --md-primary: #148F55;
+  --md-primary-hover: #0E7042;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #D1F2E1;
+  --md-on-primary-container: #05331E;
+  --md-primary-soft: rgba(20, 143, 85, .10);
+
+  --md-on-surface: #141D19;
+  --md-on-surface-variant: #4E6258;
+  --md-outline: #CADFD4;
+  --md-outline-variant: #DCEAE3;
+
+  --md-input-bg: #E8F4EE;
+  --md-menu-bg: #EFF9F4;
+  --md-menu-hover: #DDF0E7;
+  --md-info: #148F55;
+  --md-info-bg: #DFF5EA;
+  --md-shadow-1: 0 1px 2px rgba(8, 56, 34, .04), 0 6px 20px rgba(8, 56, 34, .045);
+  --md-shadow-2: 0 4px 14px rgba(8, 56, 34, .08), 0 14px 36px rgba(8, 56, 34, .10);
+  --md-shadow-menu: 0 10px 30px rgba(8, 56, 34, .12), 0 2px 8px rgba(8, 56, 34, .06);
+}
+
+/* Dark Slate Navy (reference phone #1) */
+html[data-m3-theme="dark"] {
+  color-scheme: dark;
+  --md-bg: #0F1724;
+  --md-surface: #141E2D;
+  --md-card: #172131;
+  --md-surface-low: #131C2B;
+  --md-surface-container: #1D283A;
+  --md-surface-high: #243146;
+  --md-surface-highest: #2C3B54;
+  --md-nav-bg: #111A29;
+  --md-nav-pill: #1E3A5F;
+  --md-nav-on-pill: #DBEAFE;
+  --md-topbar-bg: rgba(17, 26, 41, .94);
+
+  --md-primary: #60A5FA;
+  --md-primary-hover: #93C5FD;
+  --md-on-primary: #071930;
+  --md-primary-container: #1E3A5F;
+  --md-on-primary-container: #DBEAFE;
+  --md-primary-soft: rgba(96, 165, 250, .14);
+
+  --md-on-surface: #F1F5F9;
+  --md-on-surface-variant: #94A3B8;
+  --md-outline: #32425B;
+  --md-outline-variant: #233046;
+
+  --md-input-bg: #1D283A;
+  --md-menu-bg: #1E293B;
+  --md-menu-hover: #28364D;
+
+  --md-up: #4ADE80;
+  --md-up-bg: rgba(34, 197, 94, .16);
+  --md-down: #FB7185;
+  --md-down-bg: rgba(244, 63, 94, .16);
+  --md-warn: #FBBF24;
+  --md-warn-bg: rgba(245, 158, 11, .16);
+  --md-info: #60A5FA;
+  --md-info-bg: rgba(59, 130, 246, .16);
+
+  --md-shadow-1: 0 1px 2px rgba(0, 0, 0, .26), 0 6px 20px rgba(0, 0, 0, .22);
+  --md-shadow-2: 0 8px 24px rgba(0, 0, 0, .38), 0 16px 40px rgba(0, 0, 0, .32);
+  --md-shadow-menu: 0 12px 34px rgba(0, 0, 0, .48), 0 2px 10px rgba(0, 0, 0, .32);
+  --md-scrim: rgba(0, 0, 0, .62);
+}
+
+/* ===================== 2. BASE & TYPOGRAPHY ===================== */
+html {
+  background: var(--md-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html body {
+  background: var(--md-bg) !important;
+  background-image: none !important;
+  color: var(--md-on-surface) !important;
+  font-family: 'IBM Plex Sans Arabic', 'Readex Pro', system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  line-height: 1.65;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+html body :is(h1, h2, h3, h4, .brand b, .brand h1) {
+  font-family: 'Readex Pro', 'IBM Plex Sans Arabic', system-ui, sans-serif !important;
+  color: var(--md-on-surface);
+  letter-spacing: 0 !important;
+}
+
+html body :is(button, input, select, textarea) {
+  font-family: 'IBM Plex Sans Arabic', 'Readex Pro', system-ui, sans-serif !important;
+}
+
+html body :is(.stat b, .tile b, .kpi .vl, .pill b, .pr b, .res-stats b, .wc-bal b, .mini b, #stats b, .ex-code b) {
+  font-variant-numeric: tabular-nums;
+}
+
+html body :is(.muted, .hint, .sec-tx p, .eyebrow) {
+  color: var(--md-on-surface-variant);
+}
+
+html body .eyebrow {
+  color: var(--md-primary) !important;
+  letter-spacing: .8px;
+  font-weight: 700;
+}
+
+html body a:not(.btn):not(.portal):not(.mi):not(.edu-home):not(.brand):not(.pill-link):not(.fw):not(.fam-btn) {
+  color: var(--md-primary);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--md-primary) !important;
+  outline-offset: 2px;
+}
+
+/* Smooth page rhythm */
+.graph {
+  background-color: var(--md-bg) !important;
+  background-image: none !important;
+}
+
+/* ===================== 3. TOP APP BAR ===================== */
+/* Unified flat tonal app bar matching the reference phones */
+html body .top,
+html body .topbar,
+html body header.topbar,
+html body > header:not(.hero) {
+  background: var(--md-topbar-bg) !important;
+  background-image: none !important;
+  color: var(--md-on-surface) !important;
+  border-bottom: 1px solid var(--md-outline-variant) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html body .top::after,
+html body .topbar::after,
+html body .top::before,
+html body .topbar::before {
+  display: none !important;
+}
+
+html body .brand,
+html body .brand h1,
+html body .brand b {
+  color: var(--md-on-surface) !important;
+}
+
+html body .brand small {
+  color: var(--md-on-surface-variant) !important;
+}
+
+html body .brand-mark,
+html body .bm .lg {
+  background: var(--md-primary-container) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+html body .top .bm i {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  box-shadow: none !important;
+}
+
+/* Top bar icon buttons & user chip */
+html body .top .lo,
+html body .topbar .bell,
+html body .topbar .icon-btn,
+html body .edu-m3-theme-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 999px !important;
+  border: 0 !important;
+  background: var(--md-surface-container) !important;
+  color: var(--md-on-surface) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background-color .16s ease, transform .12s ease;
+  flex: none;
+}
+
+html body .top .lo:hover,
+html body .topbar .bell:hover,
+html body .topbar .icon-btn:hover,
+html body .edu-m3-theme-btn:hover {
+  background: var(--md-surface-high) !important;
+}
+
+html body .top .lo:active,
+html body .topbar .bell:active,
+html body .topbar .icon-btn:active,
+html body .edu-m3-theme-btn:active {
+  transform: scale(.94);
+}
+
+html body .top .lo svg,
+html body .topbar .bell svg,
+html body .topbar .icon-btn svg,
+html body .edu-m3-theme-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+}
+
+html body .edu-m3-dot {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid var(--md-surface);
+  pointer-events: none;
+}
+
+html body .who,
+html body .user-chip {
+  background: var(--md-surface-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  color: var(--md-on-surface) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+html body .who b,
+html body .user-chip .uname {
+  color: var(--md-on-surface) !important;
+}
+
+html body .who .av,
+html body .user-chip .avatar {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  box-shadow: none !important;
+}
+
+html body .pill-link,
+html body .fam-btn {
+  background: var(--md-surface-container) !important;
+  color: var(--md-on-surface) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+html body .pill-link:hover,
+html body .fam-btn:hover {
+  background: var(--md-surface-high) !important;
+}
+
+html body .edu-m3-fab-theme {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  inset-inline-end: 14px;
+  z-index: 950;
+  box-shadow: var(--md-shadow-menu) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+}
+
+/* Committees minimal header links */
+html body > header:not(.hero):not(.topbar) a {
+  color: var(--md-primary) !important;
+}
+
+/* ===================== 4. FLOATING M3 THEME MENU ===================== */
+/* Styled like the clean "Filter / Download report" popover in the reference image */
+.edu-m3-menu {
+  position: fixed;
+  z-index: 100050;
+  width: 224px;
+  background: var(--md-menu-bg);
+  color: var(--md-on-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: var(--md-shadow-menu);
+  opacity: 0;
+  transform: translateY(-6px) scale(.96);
+  transform-origin: top center;
+  pointer-events: none;
+  transition: opacity .16s ease, transform .18s cubic-bezier(.2, .8, .2, 1);
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  direction: rtl;
+}
+
+.edu-m3-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.edu-m3-menu-head {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid var(--md-outline-variant);
+  margin-bottom: 4px;
+}
+
+.edu-m3-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  min-height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--md-on-surface);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color .14s ease;
+}
+
+.edu-m3-menu-item:hover {
+  background: var(--md-menu-hover);
+}
+
+.edu-m3-menu-item.is-active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.edu-m3-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.edu-m3-item-tx {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.edu-m3-item-tx b {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.edu-m3-item-tx small {
+  font-size: 11px;
+  color: var(--md-on-surface-variant);
+  direction: ltr;
+  text-align: start;
+}
+
+.edu-m3-menu-item.is-active .edu-m3-item-tx small {
+  color: var(--md-on-primary-container);
+  opacity: .78;
+}
+
+.edu-m3-check {
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  color: var(--md-primary);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.edu-m3-menu-item.is-active .edu-m3-check {
+  opacity: 1;
+  color: var(--md-on-primary-container);
+}
+
+.edu-m3-check svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===================== 5. INDEX.HTML TOP NAV RESTORATION ===================== */
+html body nav:not(#tabs):not(.tabs):not(#bnav) {
+  background: var(--md-topbar-bg) !important;
+  border-bottom: 1px solid var(--md-outline-variant) !important;
+  box-shadow: none !important;
+}
+
+html body nav:not(#tabs):not(.tabs):not(#bnav) .w > :not(.nbtn) {
+  display: flex !important;
+}
+
+@media (max-width: 1080px) {
+  html body nav:not(#tabs):not(.tabs):not(#bnav) .w > .links,
+  html body nav:not(#tabs):not(.tabs):not(#bnav) .links {
+    display: none !important;
+  }
+}
+
+html body nav:not(#tabs):not(.tabs):not(#bnav) .links a {
+  color: var(--md-on-surface-variant) !important;
+  font-weight: 600;
+}
+
+html body nav:not(#tabs):not(.tabs):not(#bnav) .links a:hover {
+  color: var(--md-on-surface) !important;
+}
+
+html body nav:not(#tabs):not(.tabs):not(#bnav) .links a::after {
+  background: var(--md-primary) !important;
+  height: 2.5px;
+}
+
+html body nav:not(#tabs):not(.tabs):not(#bnav) .nbtn {
+  width: auto !important;
+  display: flex !important;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  html body nav:not(#tabs):not(.tabs):not(#bnav) .w {
+    flex-wrap: wrap;
+    height: auto !important;
+    padding-block: 10px !important;
+    gap: 8px;
+  }
+  html body nav:not(#tabs):not(.tabs):not(#bnav) .edu-m3-in-nav {
+    margin-inline-start: auto;
+  }
+  html body nav:not(#tabs):not(.tabs):not(#bnav) .nbtn {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  html body nav:not(#tabs):not(.tabs):not(#bnav) .nbtn .btn {
+    padding-inline: 6px !important;
+    font-size: 13px !important;
+    min-height: 40px !important;
+  }
+}
+
+/* ===================== 6. TABS & BOTTOM NAVIGATION ===================== */
+/* Desktop horizontal tabs — crisp underline indicator like the reference screenshot */
+@media (min-width: 861px) {
+  html body #tabs,
+  html body .tabs {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--md-outline-variant) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 4px 0 0 !important;
+    gap: 4px !important;
+  }
+
+  html body #tabs button,
+  html body .tabs button {
+    position: relative;
+    background: transparent !important;
+    color: var(--md-on-surface-variant) !important;
+    border: 0 !important;
+    border-radius: 10px 10px 0 0 !important;
+    box-shadow: none !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    min-height: 46px;
+    transition: color .15s ease, background-color .15s ease;
+  }
+
+  html body #tabs button:hover,
+  html body .tabs button:hover {
+    background: var(--md-surface-container) !important;
+    color: var(--md-on-surface) !important;
+  }
+
+  html body #tabs button.on,
+  html body #tabs .tab.active,
+  html body .tabs button[aria-selected="true"] {
+    background: transparent !important;
+    color: var(--md-primary) !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  html body #tabs button.on::after,
+  html body #tabs .tab.active::after,
+  html body .tabs button[aria-selected="true"]::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    inset-inline: 10px;
+    bottom: -1px;
+    top: auto;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--md-primary) !important;
+  }
+
+  html body #tabs button.on svg,
+  html body #tabs .tab.active svg {
+    color: var(--md-primary) !important;
+    stroke: var(--md-primary) !important;
+  }
+}
+
+/* Segmented tab control on index.html #how */
+html body #how .tabs:not(#_):not(#__) {
+  position: static !important;
+  display: inline-flex !important;
+  background: var(--md-surface-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 999px !important;
+  padding: 4px !important;
+  gap: 4px !important;
+  box-shadow: none !important;
+}
+
+html body #how .tabs:not(#_):not(#__) button {
+  border-radius: 999px !important;
+  padding: 9px 22px !important;
+  min-height: 40px !important;
+  color: var(--md-on-surface-variant) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html body #how .tabs:not(#_):not(#__) button::after {
+  display: none !important;
+}
+
+html body #how .tabs:not(#_):not(#__) button[aria-selected="true"] {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Mobile Docked M3 Bottom Navigation Bar — oval pill active indicator! */
+@media (max-width: 860px) {
+  html body #tabs:not(#_):not(#__),
+  html body #bnav:not(#_):not(#__) {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--md-outline-variant) !important;
+    background: var(--md-nav-bg) !important;
+    box-shadow: none !important;
+    padding: 8px 8px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 2px !important;
+    z-index: 60 !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  html body #tabs:not(#_):not(#__) button,
+  html body #bnav:not(#_):not(#__) button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    min-height: 58px !important;
+    padding: 4px 2px 2px !important;
+    gap: 4px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--md-on-surface-variant) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  html body #tabs:not(#_):not(#__) button::before,
+  html body #tabs:not(#_):not(#__) button::after,
+  html body #bnav:not(#_):not(#__) button::before,
+  html body #bnav:not(#_):not(#__) button::after {
+    display: none !important;
+  }
+
+  html body #tabs:not(#_):not(#__) button.sec {
+    display: none !important;
+  }
+
+  html body #tabs:not(#_):not(#__) button svg,
+  html body #bnav:not(#_):not(#__) button img,
+  html body #bnav:not(#_):not(#__) button .ic {
+    width: 58px !important;
+    height: 32px !important;
+    padding: 5px 17px !important;
+    box-sizing: border-box !important;
+    border-radius: 16px !important;
+    stroke: var(--md-on-surface-variant) !important;
+    color: var(--md-on-surface-variant) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: background-color .2s ease, color .2s ease, stroke .2s ease !important;
+    object-fit: contain;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html body #bnav:not(#_):not(#__) button .ic {
+    padding: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    margin-inline: auto !important;
+  }
+
+  html body #tabs:not(#_):not(#__) button.on,
+  html body #tabs:not(#_):not(#__) .tab.active,
+  html body #bnav:not(#_):not(#__) button.on {
+    color: var(--md-nav-on-pill) !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    transform: none !important;
+  }
+
+  html body #tabs:not(#_):not(#__) button.on svg,
+  html body #tabs:not(#_):not(#__) .tab.active svg,
+  html body #bnav:not(#_):not(#__) button.on img,
+  html body #bnav:not(#_):not(#__) button.on .ic {
+    background: var(--md-nav-pill) !important;
+    stroke: var(--md-nav-on-pill) !important;
+    color: var(--md-nav-on-pill) !important;
+  }
+
+  html body #app,
+  html body .stage {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html body .nbadge {
+    border-color: var(--md-nav-bg) !important;
+    background: var(--md-down) !important;
+  }
+}
+
+/* ===================== 7. CARDS, SURFACES & KPI TILES ===================== */
+html body :is(.card, .chart-card, .pk-card, .ex, .g-card, .g-card.gx, .child, .subj, .nitem, .clist, .ew-card, .fc, .step, .plan, .sheet, .modal, .c, .q, .wz) {
+  background: var(--md-card) !important;
+  background-image: none !important;
+  color: var(--md-on-surface) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--md-shadow-1) !important;
+}
+
+html body .ex.off {
+  background: var(--md-surface-low) !important;
+  opacity: .88;
+}
+
+/* Neutralize loud side stripes / cartoon outlines */
+html body .ex,
+html body .q,
+html body .kpi::before,
+html body #how .steps .step {
+  border-inline-start-color: var(--md-outline-variant) !important;
+}
+
+html body .kpi::before {
+  display: none !important;
+}
+
+/* Stat / KPI Tiles — ultra clean M3 analytics cards (matching the reference photo) */
+html body :is(.tiles, .stats, .kpis, .res-stats, .mini, #stats) > * {
+  background: var(--md-card) !important;
+  background-image: none !important;
+  color: var(--md-on-surface) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--md-shadow-1) !important;
+}
+
+html body :is(.tiles, .stats) > :is(.tile, .stat) {
+  background: var(--md-card) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+}
+
+html body .tile:hover {
+  border-color: var(--md-primary) !important;
+  box-shadow: var(--md-shadow-2) !important;
+}
+
+html body .tile i,
+html body .sec-ic,
+html body .mi .mi-ic,
+html body .np-ti,
+html body .nico,
+html body .fc i,
+html body .nudge .ni {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  box-shadow: none !important;
+  border-radius: 14px !important;
+}
+
+html body .tile i svg,
+html body .sec-ic svg,
+html body .mi .mi-ic svg,
+html body .nudge .ni svg {
+  stroke: var(--md-on-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+}
+
+html body :is(.tile b, .stat b, .kpi .vl, .pill b, .mini b, .res-stats b, #stats b) {
+  color: var(--md-on-surface) !important;
+  font-family: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+html body :is(.tile span, .stat span, .kpi .lb, .pill small, .mini span, .res-stats span) {
+  color: var(--md-on-surface-variant) !important;
+}
+
+html body .pill {
+  background: var(--md-primary-container) !important;
+  border: 0 !important;
+  color: var(--md-on-primary-container) !important;
+  box-shadow: none !important;
+  border-radius: 16px !important;
+}
+
+html body .pill b,
+html body .pill small {
+  color: var(--md-on-primary-container) !important;
+}
+
+/* Clean semantic nico / stat accents */
+html body .nico.ok { background: var(--md-up-bg) !important; color: var(--md-up) !important; }
+html body .nico.warn { background: var(--md-warn-bg) !important; color: var(--md-warn) !important; }
+html body .nico.bad { background: var(--md-down-bg) !important; color: var(--md-down) !important; }
+
+/* ===================== 8. HERO / BANNERS (CALM M3 TONAL) ===================== */
+html body div.hero,
+html body .hello,
+html body .card.hero,
+html body .sec-head.adv-head,
+html body .code-card.gt,
+html body .wallet-hero,
+html body .end,
+html body .msec {
+  background: var(--md-primary-container) !important;
+  background-image: none !important;
+  color: var(--md-on-primary-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--md-shadow-1) !important;
+  animation: none !important;
+}
+
+/* Remove floating emoji / playful pseudo-text from teacher hero */
+html body div.hero::before,
+html body div.hero::after,
+html body .hello::after,
+html body .card.hero::after,
+html body .sec-head.adv-head::before,
+html body .sec-head.adv-head::after,
+html body .code-card.gt::before,
+html body .code-card.gt::after,
+html body .end::before,
+html body .msec::before,
+html body #star .sec-head::after {
+  display: none !important;
+  content: none !important;
+}
+
+html body div.hero .hero-tx {
+  padding-inline-end: 0 !important;
+  padding-left: 0 !important;
+}
+
+html body :is(div.hero, .hello, .card.hero, .sec-head.adv-head, .code-card.gt, .wallet-hero, .end, .msec) :is(h1, h2, h3, h4, b, strong) {
+  color: var(--md-on-primary-container) !important;
+}
+
+html body :is(div.hero, .hello, .card.hero, .sec-head.adv-head, .code-card.gt, .wallet-hero, .end, .msec) :is(p, small, span, .eyebrow) {
+  color: var(--md-on-primary-container) !important;
+  opacity: .84;
+}
+
+html body #star .sec-head {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 22px !important;
+  flex-direction: row !important;
+  text-align: start !important;
+}
+
+html body #star .sec-head h2 {
+  color: var(--md-on-primary-container) !important;
+}
+
+html body #star .st-list > * {
+  background: var(--md-card) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  box-shadow: var(--md-shadow-1) !important;
+  animation: none !important;
+}
+
+/* Landing page hero keeps crisp open layout */
+html body header.hero {
+  background: var(--md-bg) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--md-on-surface) !important;
+}
+
+html body header.hero::before {
+  display: none !important;
+}
+
+html body header.hero h1 {
+  color: var(--md-on-surface) !important;
+}
+
+html body header.hero .lead,
+html body header.hero .proof {
+  color: var(--md-on-surface-variant) !important;
+}
+
+html body .demo::before {
+  display: none !important;
+}
+
+/* Landing portal cards — refined M3 tonal cards with primary icons */
+html body .portal,
+html body .portal.s,
+html body .portal.t,
+html body .portal.p {
+  background: var(--md-card) !important;
+  color: var(--md-on-surface) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--md-shadow-1) !important;
+}
+
+html body .portal:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--md-primary) !important;
+  box-shadow: var(--md-shadow-2) !important;
+}
+
+html body .portal::before,
+html body .portal::after {
+  display: none !important;
+}
+
+html body .portal .ic {
+  background: var(--md-primary-container) !important;
+  border: 0 !important;
+  border-radius: 24px !important;
+  backdrop-filter: none !important;
+}
+
+html body .portal h3 {
+  color: var(--md-on-surface) !important;
+}
+
+html body .portal p {
+  color: var(--md-on-surface-variant) !important;
+}
+
+html body .portal .go {
+  background: var(--md-primary) !important;
+  color: var(--md-on-primary) !important;
+  border-radius: 999px !important;
+}
+
+html body .vsec {
+  background: var(--md-surface-container) !important;
+  color: var(--md-on-surface) !important;
+  border-block: 1px solid var(--md-outline-variant);
+}
+
+html body .vsec::before {
+  display: none !important;
+}
+
+html body .vsec h2,
+html body .vsec li {
+  color: var(--md-on-surface) !important;
+}
+
+html body .vsec p {
+  color: var(--md-on-surface-variant) !important;
+}
+
+html body .vlist li i {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+}
+
+html body .csec {
+  background: var(--md-surface-low) !important;
+  border-block: 1px solid var(--md-outline-variant) !important;
+}
+
+html body .plan.hot {
+  background: var(--md-card) !important;
+  color: var(--md-on-surface) !important;
+  border: 2px solid var(--md-primary) !important;
+  box-shadow: var(--md-shadow-2) !important;
+}
+
+html body .plan.hot .pr b,
+html body .plan.hot h3 {
+  color: var(--md-on-surface) !important;
+}
+
+html body .plan.hot .pr small,
+html body .plan.hot .pm {
+  color: var(--md-on-surface-variant) !important;
+}
+
+html body .ribbon {
+  background: var(--md-primary) !important;
+  color: var(--md-on-primary) !important;
+  box-shadow: none !important;
+}
+
+html body .step::before {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html body .mc {
+  background: var(--md-card) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  color: var(--md-on-surface) !important;
+}
+
+html body .mc span {
+  color: var(--md-on-surface-variant) !important;
+}
+
+/* ===================== 9. BUTTONS (M3 PILL SYSTEM) ===================== */
+html body :is(.btn, button.eu-b, a.b) {
+  min-height: 44px;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transition: background-color .16s ease, transform .12s ease, opacity .15s ease !important;
+}
+
+html body :is(.btn, button.eu-b, a.b):active {
+  transform: scale(.97) !important;
+}
+
+/* Primary Filled */
+html body :is(.btn:not(.o):not(.soft):not(.s):not(.r):not(.b-line):not(.b-wa):not(.b-ghost), .btn.g, .btn.gold, .b-amber, .b-blue, .b-navy, .hero-cta, .btn-primary, a.b, button.eu-b.go, #dist, #save, .gx-send, #eduSub button:not(.q)) {
+  background: var(--md-primary) !important;
+  color: var(--md-on-primary) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body :is(.btn:not(.o):not(.soft):not(.s):not(.r):not(.b-line):not(.b-wa):not(.b-ghost), .btn.g, .btn.gold, .b-amber, .b-blue, .b-navy, .btn-primary):hover {
+  background: var(--md-primary-hover) !important;
+}
+
+/* Secondary Tonal */
+html body :is(.btn.o, .btn.soft, .btn.s, .b-line, button.s, .gx-mb, #eduSub button.q, button.eu-b.ghost) {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Danger / Error Tonal */
+html body :is(.btn.r, .gx-del, button.eu-b.bad, .np-btn.off) {
+  background: var(--md-down-bg) !important;
+  color: var(--md-down) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* WhatsApp Action */
+html body .btn.wa,
+html body .b-wa {
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+}
+
+html body .fw {
+  background: #16A34A !important;
+  border: 2px solid var(--md-card) !important;
+  box-shadow: var(--md-shadow-2) !important;
+  animation: none !important;
+}
+
+/* Home link pill in auth pages */
+html body a.edu-home {
+  background: var(--md-surface-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  color: var(--md-on-surface) !important;
+  box-shadow: none !important;
+}
+
+html body a.edu-home svg {
+  color: var(--md-primary) !important;
+}
+
+/* Segmented controls */
+html body .seg,
+html body .seg2 {
+  background: var(--md-surface-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+html body .seg button,
+html body .seg2 button {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: var(--md-on-surface-variant) !important;
+  box-shadow: none !important;
+}
+
+html body .seg button.on,
+html body .seg button.active,
+html body .seg button[aria-pressed="true"],
+html body .seg2 button.on {
+  background: var(--md-primary) !important;
+  color: var(--md-on-primary) !important;
+}
+
+html body .seg .thumb {
+  background: var(--md-primary) !important;
+  border-radius: 999px !important;
+}
+
+/* Filter chips */
+html body .chip {
+  background: var(--md-surface-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  color: var(--md-on-surface-variant) !important;
+  border-radius: 999px !important;
+}
+
+html body .chip.on {
+  background: var(--md-primary-container) !important;
+  border-color: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+}
+
+/* ===================== 10. INPUTS & SEARCH PILL ===================== */
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),
+html body select,
+html body textarea {
+  min-height: 48px;
+  border-radius: 14px !important;
+  border: 1px solid var(--md-outline) !important;
+  background: var(--md-input-bg) !important;
+  color: var(--md-on-surface) !important;
+  font-size: 15.5px;
+  box-shadow: none !important;
+  transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):focus,
+html body select:focus,
+html body textarea:focus {
+  border-color: var(--md-primary) !important;
+  background: var(--md-card) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px var(--md-primary-soft) !important;
+}
+
+/* Rounded Pill Search Bar — matching reference phone top search */
+html body input[type=search],
+html body #q,
+html body .search,
+html body .m-search {
+  border-radius: 999px !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  background: var(--md-surface-container) !important;
+}
+
+html body .search input,
+html body .m-search input {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body .search svg,
+html body .m-search svg {
+  color: var(--md-on-surface-variant) !important;
+}
+
+/* ===================== 11. TABLES, CHARTS & DATA ===================== */
+html body .sc {
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 16px !important;
+  background: var(--md-card) !important;
+}
+
+html body th {
+  background: var(--md-surface-container) !important;
+  color: var(--md-on-surface) !important;
+  border-bottom: 1px solid var(--md-outline-variant) !important;
+  font-weight: 700 !important;
+}
+
+html body td {
+  color: var(--md-on-surface) !important;
+  border-bottom: 1px solid var(--md-outline-variant) !important;
+}
+
+html body tbody tr:nth-child(even) {
+  background: var(--md-surface-low) !important;
+}
+
+html body tbody tr:hover {
+  background: var(--md-primary-soft) !important;
+}
+
+/* Bars & Progress */
+html body .bars {
+  border-bottom-color: var(--md-outline-variant) !important;
+}
+
+html body .bars i {
+  background: var(--md-primary) !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+
+html body .donut span {
+  background: var(--md-card) !important;
+  color: var(--md-on-surface) !important;
+}
+
+html body .bar,
+html body .progress-wrap,
+html body .prog,
+html body .wz-prog {
+  background: var(--md-surface-container) !important;
+}
+
+html body .bar i,
+html body .progress-bar,
+html body .prog i,
+html body .wz-prog i {
+  background: var(--md-primary) !important;
+}
+
+/* Status badges */
+html body .badge.ok { background: var(--md-up-bg) !important; color: var(--md-up) !important; }
+html body .badge.bad { background: var(--md-down-bg) !important; color: var(--md-down) !important; }
+html body .badge.tr { background: var(--md-warn-bg) !important; color: var(--md-warn) !important; }
+
+/* Code boxes & Group cards */
+html body .ex-code,
+html body .gx-title {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 16px !important;
+}
+
+html body .ex-code small { color: var(--md-on-primary-container) !important; opacity: .78; }
+html body .ex-code b,
+html body .gx-title h4 { color: var(--md-on-primary-container) !important; }
+html body .ex-code button { background: var(--md-surface) !important; color: var(--md-on-primary-container) !important; }
+
+html body .gx-st,
+html body .gx-st2 {
+  background: var(--md-surface-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  color: var(--md-on-surface) !important;
+}
+
+html body .gx-st > i,
+html body .gx-st2 > i {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+}
+
+html body .gx-pic {
+  border: 2px solid var(--md-primary-container) !important;
+}
+
+html body .gx-pic i {
+  background: var(--md-primary) !important;
+  color: var(--md-on-primary) !important;
+}
+
+html body .gx-status {
+  background: var(--md-up-bg) !important;
+  border: 0 !important;
+}
+
+html body .gx-status strong { color: var(--md-up) !important; }
+html body .gx-status.off { background: var(--md-surface-container) !important; }
+html body .gx-status.off strong { color: var(--md-on-surface-variant) !important; }
+
+html body .codebox {
+  background: var(--md-up-bg) !important;
+  border: 1px dashed var(--md-up) !important;
+  color: var(--md-up) !important;
+}
+
+html body .codebox span {
+  color: var(--md-on-surface) !important;
+}
+
+html body .digits i {
+  background: var(--md-primary-container) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  color: var(--md-on-primary-container) !important;
+}
+
+html body .timer {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  border: 0 !important;
+}
+
+/* ===================== 12. SHEETS, DIALOGS, MODALS & TOASTS ===================== */
+html body .ms-ov,
+html body .eu-ov,
+html body .modal-bg {
+  background: var(--md-scrim) !important;
+}
+
+html body .ms,
+html body .eu-sheet,
+html body .eu-dlg,
+html body .modal,
+html body #eduSub > div {
+  background: var(--md-card) !important;
+  color: var(--md-on-surface) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  box-shadow: var(--md-shadow-menu) !important;
+}
+
+html body .ms-grab span,
+html body .eu-grab {
+  background: var(--md-outline) !important;
+}
+
+html body .ms-x,
+html body .modal-h .x {
+  background: var(--md-surface-container) !important;
+  color: var(--md-on-surface) !important;
+  border-radius: 999px !important;
+}
+
+html body .mi {
+  background: var(--md-surface-low) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 16px !important;
+  color: var(--md-on-surface) !important;
+  box-shadow: none !important;
+}
+
+html body .mi:hover {
+  background: var(--md-surface-container) !important;
+}
+
+html body .mi b {
+  color: var(--md-on-surface) !important;
+}
+
+html body .mi small {
+  color: var(--md-on-surface-variant) !important;
+}
+
+html body .eu-sb {
+  color: var(--md-on-surface) !important;
+}
+
+html body .eu-sb:hover,
+html body .eu-sb:active {
+  background: var(--md-surface-container) !important;
+}
+
+html body .eu-sbi {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+}
+
+html body .eu-sb.cancel {
+  background: var(--md-surface-container) !important;
+  color: var(--md-on-surface-variant) !important;
+}
+
+/* Clean M3 Snackbar / Toast notifications (calm, crisp, theme-aligned) */
+html body .eu-t,
+html body .eu-t:not(.lock),
+html body .eu-t.ok:not(.lock),
+html body .eu-t.err:not(.lock),
+html body .eu-t.warn:not(.lock),
+html body .eu-t.info:not(.lock) {
+  background: var(--md-menu-bg) !important;
+  color: var(--md-on-surface) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--md-shadow-menu) !important;
+  animation: euIn .28s cubic-bezier(.2, .8, .2, 1) both !important;
+}
+
+html body .eu-t::before,
+html body .eu-t::after {
+  display: none !important;
+}
+
+html body .eu-t .eu-ti {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: var(--md-primary-container) !important;
+  color: var(--md-primary) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+html body .eu-t.ok .eu-ti { background: var(--md-up-bg) !important; color: var(--md-up) !important; }
+html body .eu-t.err .eu-ti { background: var(--md-down-bg) !important; color: var(--md-down) !important; }
+html body .eu-t.warn .eu-ti { background: var(--md-warn-bg) !important; color: var(--md-warn) !important; }
+
+html body .eu-t .eu-tx b,
+html body .eu-t .eu-tx > span {
+  color: var(--md-on-surface) !important;
+  text-shadow: none !important;
+}
+
+html body .eu-t .eu-tx > span {
+  color: var(--md-on-surface-variant) !important;
+}
+
+html body .eu-t .eu-tc {
+  background: transparent !important;
+  color: var(--md-on-surface-variant) !important;
+}
+
+html body .eu-t .eu-tp {
+  background: var(--md-primary) !important;
+  box-shadow: none !important;
+}
+
+html body .eu-t.ok .eu-tp { background: var(--md-up) !important; }
+html body .eu-t.err .eu-tp { background: var(--md-down) !important; }
+html body .eu-t.warn .eu-tp { background: var(--md-warn) !important; }
+
+/* ===================== 13. SCOPED MODULES (PLANNER, PARENT-CHILD, CHAT) ===================== */
+html body .pl {
+  --pl-deep: var(--md-on-surface);
+  --pl-royal: var(--md-primary);
+  --pl-gold: var(--md-primary);
+  --pl-ink: var(--md-on-surface);
+  --pl-mut: var(--md-on-surface-variant);
+  --pl-line: var(--md-outline-variant);
+  --pl-bg: var(--md-bg);
+  --pl-card: var(--md-card);
+  --pl-ok: var(--md-up);
+  --pl-bad: var(--md-down);
+}
+
+html body .pk {
+  --deep: var(--md-on-surface);
+  --blue: var(--md-primary);
+  --bluebg: var(--md-primary-container);
+  --ink: var(--md-on-surface);
+  --mut: var(--md-on-surface-variant);
+  --line: var(--md-outline-variant);
+  --ok: var(--md-up);
+  --okbg: var(--md-up-bg);
+  --gold: var(--md-primary);
+  --goldbg: var(--md-primary-container);
+}
+
+/* Chat & Notifications */
+html body .citem,
+html body .nitem,
+html body .np-it,
+html body .np-st,
+html body .np-test {
+  background: var(--md-card) !important;
+  border-color: var(--md-outline-variant) !important;
+  color: var(--md-on-surface) !important;
+}
+
+html body .nitem.un {
+  background: var(--md-primary-soft) !important;
+  border-color: var(--md-primary-container) !important;
+}
+
+html body .citem:hover {
+  background: var(--md-surface-container) !important;
+}
+
+html body .chat-h {
+  background: var(--md-surface-container) !important;
+  color: var(--md-on-surface) !important;
+  border-bottom: 1px solid var(--md-outline-variant) !important;
+}
+
+html body .chat-h .cmid b,
+html body .chat-h .back {
+  color: var(--md-on-surface) !important;
+}
+
+html body .chat-h .back {
+  background: var(--md-card) !important;
+}
+
+html body .thread {
+  background: var(--md-bg) !important;
+  background-image: none !important;
+}
+
+html body .mb {
+  background: var(--md-card) !important;
+  color: var(--md-on-surface) !important;
+  border: 1px solid var(--md-outline-variant);
+}
+
+html body .mb::before {
+  display: none !important;
+}
+
+html body .mb.me {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+  border: 0;
+}
+
+html body .sendrow {
+  background: var(--md-surface-container) !important;
+}
+
+html body .sendrow .send {
+  background: var(--md-primary) !important;
+  color: var(--md-on-primary) !important;
+  box-shadow: none !important;
+}
+
+/* Exam options & wizard */
+html body .opt {
+  background: var(--md-card) !important;
+  border: 1.5px solid var(--md-outline-variant) !important;
+  color: var(--md-on-surface) !important;
+  border-radius: 16px !important;
+}
+
+html body .opt em {
+  background: var(--md-surface-container) !important;
+  color: var(--md-on-surface) !important;
+}
+
+html body .opt.ok {
+  border-color: var(--md-up) !important;
+  background: var(--md-up-bg) !important;
+}
+
+html body .opt.ok em {
+  background: var(--md-up) !important;
+  color: #fff !important;
+}
+
+html body .opt.no {
+  border-color: var(--md-down) !important;
+  background: var(--md-down-bg) !important;
+}
+
+html body .opt.no em {
+  background: var(--md-down) !important;
+  color: #fff !important;
+}
+
+html body .wz-opt {
+  background: var(--md-surface-low) !important;
+  border-color: var(--md-outline-variant) !important;
+  color: var(--md-on-surface) !important;
+}
+
+html body .wz-opt.on {
+  background: var(--md-primary-soft) !important;
+  border-color: var(--md-primary) !important;
+}
+
+html body #wzbar li.cur i {
+  background: var(--md-primary) !important;
+  color: var(--md-on-primary) !important;
+  transform: scale(1.06);
+}
+
+html body .ac-opt {
+  background: var(--md-surface-low) !important;
+  border-color: var(--md-outline-variant) !important;
+}
+
+html body .note,
+html body .hint,
+html body .w-note {
+  background: var(--md-surface-container) !important;
+  border-color: var(--md-outline-variant) !important;
+  color: var(--md-on-surface-variant) !important;
+}
+
+/* Committees chips */
+html body #groups label {
+  background: var(--md-surface-container) !important;
+  color: var(--md-on-surface) !important;
+}
+
+/* Clean teacher auth card & headings (no stray vertical stripe or top border) */
+html body #auth .card {
+  border-top: 1px solid var(--md-outline-variant) !important;
+  box-shadow: var(--md-shadow-2) !important;
+}
+
+html body .card > h3::before,
+html body #auth h3::before {
+  display: none !important;
+  content: none !important;
+}
+
+html body .card > h3 {
+  padding-inline-start: 0 !important;
+}
+
+/* Prevent horizontal overflow on mobile auth / parent pages */
+html body .stage,
+html body .narrow,
+html body .auth-hero,
+html body .auth-hero .chars {
+  max-width: 100%;
+  min-width: 0;
+}
+
+html body .auth-hero .chars {
+  overflow: hidden;
+}
+
+html body .auth-hero .chars img {
+  max-width: 52%;
+  height: auto;
+  max-height: 150px;
+  object-fit: contain;
+}
+
+/* Extra dark-mode contrast fixes for inline light surfaces */
+html[data-m3-theme="dark"] .nudge,
+html[data-m3-theme="dark"] .pc-sum,
+html[data-m3-theme="dark"] .fb,
+html[data-m3-theme="dark"] .wl-card,
+html[data-m3-theme="dark"] .wl-perks li,
+html[data-m3-theme="dark"] .extra b,
+html[data-m3-theme="dark"] .mday,
+html[data-m3-theme="dark"] .days div,
+html[data-m3-theme="dark"] .w-code,
+html[data-m3-theme="dark"] .w-code b,
+html[data-m3-theme="dark"] .w-act {
+  background: var(--md-surface-container) !important;
+  border-color: var(--md-outline-variant) !important;
+  color: var(--md-on-surface) !important;
+}
+
+html[data-m3-theme="dark"] .fb.ok {
+  background: var(--md-up-bg) !important;
+  color: var(--md-up) !important;
+}
+
+html[data-m3-theme="dark"] .fb.no {
+  background: var(--md-warn-bg) !important;
+  color: var(--md-warn) !important;
+}
+
+html[data-m3-theme="dark"] .cert span,
+html[data-m3-theme="dark"] .cert {
+  background: var(--md-card) !important;
+  color: var(--md-on-surface) !important;
+}
+
+html[data-m3-theme="dark"] .msg.err,
+html[data-m3-theme="dark"] .err:not(:empty):not(.okm) {
+  background: var(--md-down-bg) !important;
+  border-color: rgba(244, 63, 94, .35) !important;
+  color: var(--md-down) !important;
+}
+
+html[data-m3-theme="dark"] .okm {
+  background: var(--md-up-bg) !important;
+  color: var(--md-up) !important;
+}
+
+html[data-m3-theme="dark"] .sv {
+  background: var(--md-up-bg) !important;
+  color: var(--md-up) !important;
+}
+
+html[data-m3-theme="dark"] .cnote b {
+  background: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+}
+
+html[data-m3-theme="dark"] footer {
+  color: var(--md-on-surface-variant) !important;
+}
+
+html[data-m3-theme="dark"] .g-card small {
+  background: var(--md-surface-container) !important;
+  color: var(--md-on-surface) !important;
+}
+
+html[data-m3-theme="dark"] .g-pick button {
+  background: var(--md-surface-container) !important;
+  border-color: var(--md-outline-variant) !important;
+}
+
+html[data-m3-theme="dark"] .ic.ok { background: var(--md-up-bg) !important; color: var(--md-up) !important; }
+html[data-m3-theme="dark"] .ic.bad { background: var(--md-down-bg) !important; color: var(--md-down) !important; }
+html[data-m3-theme="dark"] .ic.wait { background: var(--md-primary-container) !important; color: var(--md-primary) !important; }
+
+/* ===================== 14. SUBSCRIPTION & PAYWALL (STUDENT & PARENT) ===================== */
+body.sub-locked #tabs,
+body.sub-locked #bnav,
+body.sub-locked #moreOv,
+body.sub-locked #btn-bell,
+body.sub-locked #btn-msg,
+body.sub-locked #family-link,
+body.sub-locked #tm,
+body.sub-locked #tl,
+body.sub-locked #pc-btn,
+body.sub-locked .pc-ov {
+  display: none !important;
+}
+
+.spw-wrap {
+  display: grid;
+  gap: 14px;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+
+.spw-ban {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 24px;
+  padding: 22px 20px;
+  box-shadow: var(--md-shadow-1);
+}
+
+.spw-ban.is-locked {
+  background: var(--md-down-bg);
+  color: var(--md-down);
+  border-color: rgba(220, 38, 38, .28);
+}
+
+.spw-ban-top {
+  margin-bottom: 10px;
+}
+
+.spw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--md-card);
+  color: var(--md-on-surface);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.spw-ban h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  color: inherit !important;
+}
+
+.spw-msg {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: inherit !important;
+  opacity: .9;
+}
+
+.spw-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.spw-act .btn {
+  flex: 1;
+  min-width: 150px;
+}
+
+.spw-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  opacity: .85;
+}
+
+.spw-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .spw-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spw-plans {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+@media (max-width: 580px) {
+  .spw-plans {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spw-plan {
+  position: relative;
+  text-align: center;
+  padding: 24px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.spw-plan .pr {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 4px 0 0;
+}
+
+.spw-plan .pr b {
+  font-size: 40px;
+  line-height: 1.1;
+  color: var(--md-on-surface);
+}
+
+.spw-plan .pm {
+  margin: 0;
+  font-size: 13px;
+  color: var(--md-on-surface-variant);
+}
+
+.spw-plan .sv {
+  margin: 4px 0 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--md-up-bg);
+  color: var(--md-up);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.spw-plan .sv.off {
+  visibility: hidden;
+}
+
+.spw-plan .btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+.spw-pay-note {
+  text-align: center;
+  font-size: 12.5px;
+  margin: 14px 0 0;
+}
+
+.spw-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.spw-days div {
+  background: var(--md-up-bg);
+  color: var(--md-up);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 12px;
+  padding: 6px 4px;
+  font-weight: 700;
+}
+
+.spw-days div.t {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.spw-expired-txt {
+  margin: 8px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--md-down-bg);
+  color: var(--md-down);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.spw-foot-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.spw-foot-acts > * {
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+}
+
+.spw-ov {
+  position: fixed;
+  inset: 0;
+  z-index: 100020;
+  background: var(--md-scrim);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.spw-md {
+  width: min(440px, 100%);
+  background: var(--md-card);
+  color: var(--md-on-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 28px;
+  padding: 28px 22px 22px;
+  text-align: center;
+  box-shadow: var(--md-shadow-menu);
+}
+
+.spw-em {
+  font-size: 46px;
+  line-height: 1;
+}
+
+.spw-md h3 {
+  margin: 12px 0 8px;
+  font-size: 20px;
+}
+
+.spw-md p {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--md-on-surface-variant);
+}
+
+.spw-md .btn {
+  width: 100%;
+}
+
+.spw-later {
+  display: block;
+  margin: 12px auto 0;
+  background: transparent;
+  border: 0;
+  color: var(--md-on-surface-variant);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Override teacher-paywall.js legacy banner & dialog to match M3 */
+html body .pw-ban {
+  background: var(--md-down-bg) !important;
+  color: var(--md-down) !important;
+  border: 1px solid rgba(220, 38, 38, .28) !important;
+  box-shadow: var(--md-shadow-1) !important;
+}
+
+html body .pw-ban::before { display: none !important; }
+html body .pw-ban h2,
+html body .pw-ban .pw-msg,
+html body .pw-ban .pw-note { color: var(--md-down) !important; }
+html body .pw-chips span {
+  background: var(--md-card) !important;
+  border-color: var(--md-outline-variant) !important;
+  color: var(--md-on-surface) !important;
+}
+html body .pw-ov { background: var(--md-scrim) !important; }
+html body .pw-md {
+  background: var(--md-card) !important;
+  color: var(--md-on-surface) !important;
+  border: 1px solid var(--md-outline-variant) !important;
+  box-shadow: var(--md-shadow-menu) !important;
+}
+html body .pw-md h3 { color: var(--md-on-surface) !important; }
+html body .pw-md p { color: var(--md-on-surface-variant) !important; }
+
+/* ===================== 15. ACCESSIBILITY & REDUCED MOTION ===================== */
+.empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--md-on-surface-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== التنبيهات: مستطيل موحد بلون حسب الوظيفة (أخضر نجاح، أحمر خطأ، برتقالي انتباه، أزرق معلومة، بنفسجي رسائل) ===== */
+.nitem,.n-card,html body .eu-t,html body .edtoast{--nc:#1A73E8;border-radius:16px!important;border:1.5px solid var(--nc)!important;border-inline-start-width:7px!important;background:color-mix(in srgb,var(--nc) 10%,var(--md-card,#fff))!important;color:var(--md-on-surface,#111827)!important}
+.nitem,.n-card{margin-bottom:12px!important}
+.nitem p,.nitem .nmeta{color:var(--md-on-surface-variant,#4B5568)}
+html body .eu-t.ok,html body .edtoast.ok,.nitem:has(.nico.ok),.n-card:has(.n-st.live){--nc:#15803D}
+html body .eu-t.err,html body .edtoast.err,.nitem:has(.nico.bad){--nc:#C62828}
+html body .eu-t.warn,.nitem:has(.nico.warn),.n-card:has(.n-st.soon){--nc:#B45309}
+.nitem:has(.nico.gold){--nc:#7C3AED}
+.n-card:has(.n-st.past){--nc:#64748B}
+
+/* ===== توحيد الخطوط والأزرار والحركة ===== */
+html body,html body :is(input,select,textarea,button){font-family:'IBM Plex Sans Arabic','Readex Pro',system-ui,sans-serif}
+html body :is(h1,h2,h3){font-family:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;line-height:1.5}
+html body :is(a,button),html body a:hover{text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* منتقي الأيقونة واللون ورفع الصورة */
+.pick{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+html body .pick button{aspect-ratio:1;min-height:0;width:100%;padding:0;border-radius:14px;border:2px solid transparent;background:var(--md-surface-container,#edf2fa);font-size:22px;cursor:pointer}
+html body .pick button[aria-pressed=true]{border-color:var(--md-primary,#1a73e8);box-shadow:0 0 0 3px var(--md-primary-soft,#1a73e822)}
+html body .pick.sw button{border-radius:50%;border:3px solid var(--md-card,#fff)}
+html body .pick.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--md-on-surface,#111827)}
+.drop{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;margin-bottom:12px;border:2px dashed var(--md-primary,#1a73e8);border-radius:18px;background:var(--md-primary-soft,#1a73e81a);cursor:pointer;text-align:center;overflow-wrap:anywhere}
+#dropico{display:block;width:72px;height:72px;border-radius:18px;background:url(assets/upload.png) center/cover no-repeat}
+html body #edu-gate :is(h1,h2,h3){color:#fff!important}
+div.f{font-weight:700;font-size:14px;margin-bottom:12px}
+
+/* ===== وضوح النصوص: التنبيهات والأزرار ===== */
+html body :is(.eu-t,.edtoast) :is(.eu-tx,.eu-tx *,.eu-tc,.eu-tc *,span:not(.eu-ti)){color:var(--md-on-surface,#111827)!important;opacity:1!important;-webkit-text-fill-color:currentColor}
+html body div.hero :is(.hero-cta,.hero-cta *){color:#fff!important;opacity:1!important}
+html body .btn.b-ghost,html body .btn.b-ghost:hover{background:#0f7a37!important;border-color:#0f7a37!important;color:#fff!important}
+html body .btn.b-ghost *{color:#fff!important}
+/* مدخل الملف الأصلي مخفي؛ المربع كله هو زر الرفع */
+html body .drop input#img{display:none!important}
+.drop #dropico{box-shadow:0 6px 18px rgba(26,115,232,.18)}
+.drop:active{transform:scale(.99)}
+html body #edu-toasts .eu-t .eu-tx > span{color:var(--md-on-surface,#111827)!important;-webkit-text-fill-color:var(--md-on-surface,#111827)!important;transition:none!important}
+
+/* ===== صفحة الاشتراك والدفع (الطالب + ولي الأمر) — تخطيط منسق لا يتجاوز عرض الشاشة ===== */
+html body .spw-wrap{display:flex;flex-direction:column;gap:14px;width:100%;max-width:720px;margin:0 auto;min-width:0;text-align:start}
+html body .spw-wrap *{box-sizing:border-box;min-width:0}
+html body .spw-wrap .sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0}
+html body .spw-wrap .sec-ic{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:16px;background:var(--md-primary-container);color:var(--md-on-primary-container)}
+html body .spw-wrap .sec-ic svg{width:26px;height:26px}
+html body .spw-wrap .sec-tx{flex:1 1 170px}
+html body .spw-wrap .sec-tx h2{margin:0;font-size:20px}
+html body .spw-wrap .badge{display:inline-flex;padding:6px 14px;border-radius:999px;font-weight:700;font-size:13px;background:#FFF1C2;color:#7A4B00}
+html body .spw-wrap .badge.ok{background:#DCFCE7;color:#0B6B2B}
+html body .spw-wrap .badge.bad{background:#FEE2E2;color:#B91C1C}
+html body .spw-wrap .card{margin:0;padding:18px 14px;width:100%;overflow:hidden;background:var(--md-card);border:1px solid var(--md-outline-variant);border-radius:22px;box-shadow:var(--md-shadow-1)}
+html body .spw-wrap .card h3{margin:0 0 6px;font-size:17px}
+html body .spw-wrap :is(p,.hint){background:none!important;overflow-wrap:anywhere}
+html body .spw-wrap .spw-ban{margin:0;width:100%;text-align:center}
+html body .spw-wrap .spw-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+html body .spw-wrap .spw-act .btn{flex:1 1 140px}
+html body .spw-wrap .btn{display:flex;align-items:center;justify-content:center;min-height:48px;width:auto;margin:0;padding:10px 16px;border-radius:999px;font-weight:700;text-align:center;white-space:normal}
+html body .spw-wrap .btn.block{width:100%}
+html body .spw-wrap .spw-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+html body .spw-wrap .spw-kpis .stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0;padding:14px 6px;text-align:center;background:var(--md-card);border:1px solid var(--md-outline-variant);border-radius:18px}
+html body .spw-wrap .spw-kpis b{font-size:19px;line-height:1.4;color:var(--md-primary)}
+html body .spw-wrap .spw-kpis span{font-size:12px;color:var(--md-on-surface-variant)}
+html body .spw-wrap .spw-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+html body .spw-wrap .spw-plan{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:18px 14px;text-align:center;border:1.5px solid var(--md-outline);border-radius:20px;position:relative;transform:none}
+html body .spw-wrap .spw-plan.hot{border:2.5px solid #E6A800;background:linear-gradient(180deg,#FFF8E1,var(--md-card) 60%)}
+html body .spw-wrap .spw-plan .ribbon{position:static;order:-1;transform:none;width:auto;inset:auto;display:inline-block;padding:4px 14px;border-radius:999px;background:#FFD54A;color:#0B1F4D;font-size:12.5px;font-weight:700}
+html body .spw-wrap .spw-plan .pr b{font-size:34px;color:var(--md-primary)}
+html body .spw-wrap .spw-plan .pr small{margin-inline-start:4px;font-weight:700}
+html body .spw-wrap .spw-plan p{margin:0}
+html body .spw-wrap .spw-plan .btn{margin-top:auto}
+html body .spw-wrap .spw-pay-note{text-align:center;font-size:13px;margin:12px 0 0}
+html body .spw-wrap .spw-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px;margin-top:10px}
+html body .spw-wrap .spw-days div{margin:0;padding:8px 4px;text-align:center;border-radius:14px;border:1.5px solid #BFD3F7;background:#EEF4FF;color:#0B3D91;font-weight:700;font-size:13px}
+html body .spw-wrap .spw-days div.t{background:#FFD54A;border-color:#E6A800;color:#0B1F4D;box-shadow:0 6px 14px rgba(230,168,0,.3)}
+html body .spw-wrap .sc{overflow:visible}
+html body .spw-wrap table.info{width:100%;table-layout:fixed;border-collapse:collapse;min-width:0}
+html body .spw-wrap table.info td{padding:10px 6px;border-bottom:1px solid var(--md-outline-variant);white-space:normal;overflow-wrap:anywhere;vertical-align:middle;font-size:14px}
+html body .spw-wrap table.info td:first-child{width:38%;color:var(--md-on-surface-variant)}
+html body .spw-wrap .spw-foot-acts{display:flex;margin-top:14px}
+html body .spw-wrap .spw-foot-acts>*{flex:1}
+/* رابطا الخصوصية وحذف الحساب: في مكان الدفع فقط */
+.edu-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--md-outline-variant,#E7EDF6)}
+html body .edu-legal a{padding:8px 14px;border-radius:999px;background:var(--md-surface-container,#EDF2FA);color:var(--md-primary,#0B3D91);font-size:13px;font-weight:700;text-decoration:none}
+
+/* ===== ألوان أوضح: أزرق داكن، والنص فوقه ذهبي ===== */
+html:root:not([data-m3-theme]),html[data-m3-theme="blue"]{--md-primary:#0B47A1;--md-primary-hover:#08377D;--md-on-primary:#FFD54A}
+/* تاريخ اليوم */
+html body #hello-date{display:inline-block;padding:7px 14px;border-radius:999px;background:#0B1F4D;color:#FFD54A!important;opacity:1!important;font-weight:700;font-size:13px}
+html body .hint{background:none!important}
+/* أيقونة رفع الملفات الموحدة */
+html body .drop .drop-ic{width:64px;height:64px;border-radius:16px;background:url(assets/upload.png) center/cover no-repeat}
+html body .drop .drop-ic>*{display:none}
+/* ترتيب بطاقة الباقة ثابت في كل البوابات */
+html body .spw-wrap .spw-plans .spw-plan{display:flex!important;flex-direction:column!important;align-items:center!important;grid-template-columns:none!important}
+html body .spw-wrap .spw-plans .spw-plan .ribbon{position:static!important;order:-1!important;inset:auto!important;transform:none!important;width:auto!important;margin:0!important;background:#FFD54A!important;color:#0B1F4D!important;-webkit-text-fill-color:#0B1F4D}
+html body .spw-wrap .spw-ban h3{font-size:18px;text-wrap:balance}
+/* زر «اختبار جديد» في لوحة المعلم */
+html body div.hero .hero-cta,html body div.hero .hero-cta *{color:#FFD54A!important;-webkit-text-fill-color:#FFD54A}
+/* شريط ولي الأمر: سبعة أقسام متساوية داخل عرض الشاشة */
+html body nav#bnav{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:0!important;padding-inline:2px!important}
+html body nav#bnav button{min-width:0!important;width:100%;padding-inline:0!important}
+html body nav#bnav button>span:not(.ic){font-size:10px!important;white-space:nowrap;letter-spacing:-.2px}
+/* الصفحة الرئيسية: مسافة بين العنوان والأزرار */
+html body .hero h1{margin-bottom:22px;line-height:1.5}
+html body nav#bnav#bnav button .ic{width:100%!important;max-width:44px!important;min-width:0!important;padding-inline:0!important;margin-inline:auto!important}
+html body .lv-hero h2{color:#FFD54A!important}
+
+/* ===== فقاعات المحادثة: نص أبيض مثل واتساب ===== */
+html body :is(.m-b,.pc-b,.mb).me:not(.del){background:#0B4A8F!important;color:#fff!important}
+html body :is(.m-b,.pc-b,.mb).me:not(.del) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body :is(.m-b,.pc-b,.mb).me:not(.del) small{opacity:.85}
+html body :is(.m-b,.pc-b,.mb).me:not(.del) .tk.r{color:#53BDEB!important}
+html body .pc-b.me::before,html body .mb.me::before{border-left-color:#0B4A8F!important}
+
+/* ===== اسم الطالب: سطر أفقي واحد بخط مميز ===== */
+html body .pk-hero{flex-wrap:wrap;row-gap:12px}
+html body .pk-hero .t{flex:1 1 0;min-width:0}
+html body .pk-hero h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Cairo','Readex Pro',sans-serif!important;font-weight:800!important;font-size:23px;line-height:1.7;color:#FFD54A!important}
+html body .pk-hero .bd{flex-direction:row;flex-wrap:wrap;width:100%;justify-content:flex-start;gap:8px}
+html body #hn,html body #user-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* شارة العدد لا تظهر عندما تكون صفرًا */
+html body .nb:not(.on){display:none!important}
+/* أيقونات الشريط السفلي لولي الأمر */
+html body nav#bnav button .ic svg.ei{width:24px;height:24px}
+html body nav#bnav#bnav button .ic{filter:none!important;opacity:1!important;font-size:24px!important}
+
+/* ===== لوحة طلبات وإجراءات الاختبار ===== */
+html body .xc{margin-top:18px;display:flex;flex-direction:column;gap:12px;text-align:start}
+html body .xc *{box-sizing:border-box}
+html body .xc-h{display:flex;align-items:center;gap:10px;margin:0;font-size:18px}
+html body .xc-h i{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:14px;background:#0B47A1;color:#FFD54A;font-style:normal}
+html body .xc-box{border:1px solid var(--md-outline-variant,#E7EDF6);border-radius:20px;padding:14px;background:var(--md-card,#fff);box-shadow:var(--md-shadow-1)}
+html body .xc-box h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px}
+html body .xc-box label.xc-l{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:var(--md-on-surface-variant,#5B667A)}
+html body .xc input:not([type=checkbox]),html body .xc select{width:100%;margin:0;min-height:50px}
+html body .xc-min{display:flex;align-items:center;gap:10px}
+html body .xc-min input{max-width:110px;text-align:center;font-weight:700}
+html body .xc label.xc-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--md-surface-container,#EDF2FA);font-weight:700;font-size:14px;cursor:pointer}
+html body .xc .xc-sw input{-webkit-appearance:none!important;appearance:none!important;position:relative;flex:none;width:54px!important;height:32px!important;min-height:0!important;margin:0;padding:0;border:0!important;border-radius:999px!important;background:#C3CCDD!important;box-shadow:none!important;cursor:pointer;transition:background .2s}
+html body .xc .xc-sw input::after{content:"";position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}
+html body .xc .xc-sw input:checked{background:#0B47A1!important}
+html body .xc .xc-sw input:checked::after{transform:translateX(-22px);background:#FFD54A}
+html body .xc button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:999px;background:var(--md-primary-container,#D7E7FF);color:var(--md-on-primary-container,#08346B);font:700 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
+html body .xc button.xc-main{width:100%;min-height:52px;margin-top:14px;background:#0B47A1;color:#FFD54A}
+html body .xc button:disabled{opacity:.55}
+html body .xc .xc-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--md-outline-variant,#E7EDF6)}
+html body .xc .xc-r>b{flex:1 1 100%}
+html body .xc .xc-log{padding:8px 0;border-bottom:1px dashed var(--md-outline-variant,#E7EDF6);font-size:12.5px}
+html body .xc .xc-empty{margin:0;text-align:center;font-size:13px;color:var(--md-on-surface-variant,#5B667A)}
+
+/* ===== زر الإرسال في الدردشة بشكل واتساب: دائرة خضراء مسطّحة بلا توهّج ===== */
+html body :is(.m-go, .sendrow .send, .pc-sd button) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #00A884 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+html body :is(.m-go, .sendrow .send, .pc-sd button):hover { transform: none; }
+html body :is(.m-go, .sendrow .send, .pc-sd button):active { background: #008F70 !important; transform: scale(.94); }
+html body :is(.m-go, .sendrow .send, .pc-sd button) svg { display: none; }
+html body :is(.m-go, .sendrow .send, .pc-sd button)::after {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 20.5v-6.2L11 12l10-2.3V3.5L2 12z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 20.5v-6.2L11 12l10-2.3V3.5L2 12z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html[dir="ltr"] body :is(.m-go, .sendrow .send, .pc-sd button)::after { transform: scaleX(-1); }
+
+/* ===== رسائل النجاح والخطأ: بطاقة أفقية مرتبة (أيقونة ثم النص ثم زر الإغلاق) ===== */
+html body #edu-toasts .eu-t:not(.lock) {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: min(100%, 420px);
+  min-height: 68px;
+  margin: 0 !important;
+  padding: 12px 14px 15px !important;
+  text-align: start !important;
+  background: #fff !important;
+  border: 1px solid #E5EAF3 !important;
+  border-inline-start: 5px solid var(--nc) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(16, 36, 72, .16) !important;
+}
+html body #edu-toasts .eu-t:not(.lock) .eu-ti { flex: none; margin: 0; }
+html body #edu-toasts .eu-t:not(.lock) .eu-tx { flex: 1; min-width: 0; margin: 0; line-height: 1.7; font-weight: 700; }
+html body #edu-toasts .eu-t:not(.lock) .eu-tc { flex: none; width: 32px; height: 32px; margin: 0; padding: 0; }
+html body #edu-toasts .eu-t:not(.lock) .eu-tp { height: 3px; bottom: 0; inset-inline: 0; }
+
+/* ===== أبيض ثابت بدل الأصفر: التقويم، علامة الاختبار، هيكل التحميل، الدوري ===== */
+html body .skel { background: linear-gradient(100deg, #EEF2F8 30%, #FAFBFD 50%, #EEF2F8 70%) !important; background-size: 200% 100% !important; }
+html body .cal-day,
+html body .cal-day.has-event { background: #fff !important; }
+html body .cal-day.has-event { border: 2px solid #0B47A1 !important; }
+html body .cal-mark { background: #0B47A1 !important; color: #fff !important; box-shadow: none !important; }
+html body :is(.lgh-tx small, .lgh-st b, .lgh-tr) { color: #fff !important; -webkit-text-fill-color: #fff; }
+html body .lgh-tr { filter: none !important; opacity: .35; }
+html body .lgh-cta { background: #fff !important; color: #0B1F4D !important; box-shadow: none !important; }
+html body :is(.lgh, .lgd-h) { background: linear-gradient(145deg, #0A2260, #123C9C) !important; }
+html body :is(.lgh, .lgd-h) :is(h2, h3) { color: #fff !important; -webkit-text-fill-color: #fff; }
+html body .lgc-ic { background: #0B47A1 !important; color: #fff !important; box-shadow: none !important; }
+html body .nudge { background: #fff !important; border-color: #E2E8F3 !important; }

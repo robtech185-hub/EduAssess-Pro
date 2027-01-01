@@ -7,14 +7,14 @@
     var d = document.createElement("div"); d.id = "eduSub"; d.dir = "rtl";
     d.innerHTML = "<div><h2>🔒 انتهت فترتك المجانية أو اشتراكك</h2><p>بياناتك ونتائجك محفوظة.</p>" +
       '<button data-m="12">سنة كاملة — 300 ج.م</button><button data-m="1">شهر — 30 ج.م</button>' + (native ? "<p>الدفع عبر Google Play. يتجدد الاشتراك تلقائيًا ويمكنك إلغاؤه من اشتراكات Google Play.</p>" : "") +
-      '<button class="q" data-out>تسجيل الخروج</button><p><a href="delete-account.html">حذف الحساب</a></p></div>';
+      '<button class="q" data-out>تسجيل الخروج</button><p><a href="privacy.html">سياسة الخصوصية</a> · <a href="delete-account.html">حذف الحساب</a></p></div>';
     d.onclick = async function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (!b.dataset.m) { await client().auth.signOut({ scope: "local" }); return location.reload(); }
       b.disabled = true;
       if (native) { buy(+b.dataset.m, b); return; }
       var r = await client().functions.invoke("kashier-checkout", { body: { action: "create", months: +b.dataset.m } });
-      if (r.data && r.data.url) location.href = r.data.url; else { b.disabled = false; alert("تعذر فتح صفحة الدفع"); }
+      if (r.data && r.data.url) location.href = r.data.url; else { b.disabled = false; alert("تعذر فتح صفحة الدفع الآن. لم يُخصم أي مبلغ، حاول مرة أخرى بعد قليل."); }
     };
     document.body.appendChild(d);
   }
@@ -45,7 +45,7 @@
       var err = await o.order();
       if (err && err.code !== window.CdvPurchase.ErrorCode.PAYMENT_CANCELLED) throw err.code + " " + err.message;
     } catch (e) { why = String((e && e.message) || e); }
-    if (why) alert("تعذر فتح الدفع من Google Play\nالسبب: " + why);
+    if (why) { console.error("play:", why); alert("تعذر فتح الدفع من Google Play الآن.\nتأكد من تسجيل الدخول بحساب Google ثم حاول مرة أخرى."); }
     b.disabled = false;
   }
   async function restore() {
@@ -58,7 +58,7 @@
       s.n = s.d === new Date(Date.now() - 864e5).toDateString() ? s.n + 1 : 1; s.d = today;
       localStorage.setItem("edu_streak", JSON.stringify(s));
       var t = document.createElement("div"); t.id = "eduStreak"; t.dir = "rtl";
-      t.textContent = "🔥 " + s.n + " يوم متتالٍ — واصل التعلّم!";
+      t.textContent = "🔥 سلسلة التعلّم: " + (s.n === 1 ? "يوم واحد" : s.n === 2 ? "يومان متتاليان" : s.n + (s.n <= 10 ? " أيام متتالية" : " يومًا متتاليًا")) + " — واصل!";
       document.body.appendChild(t); setTimeout(function () { t.remove(); }, 4000);
     } catch (e) {}
   }

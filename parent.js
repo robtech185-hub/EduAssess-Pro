@@ -28,9 +28,9 @@ function friendly(e){const m=(e&&e.message)||'';
  if(/already registered|already been registered/i.test(m))return'هذا البريد مسجّل بالفعل (ربما كحساب طالب أو معلم). إن كان حساب ولي أمر فسجّل الدخول، وإلا فاستخدم بريداً آخر — حساب ولي الأمر منفصل عن حساب الطالب والمعلم.';
  if(/invalid login/i.test(m))return'البريد أو كلمة المرور غير صحيحة.';
  if(/email not confirmed/i.test(m))return'فعّل بريدك الإلكتروني أولاً من الرسالة التي وصلتك.';
- if(/database error/i.test(m))return'تعذر إنشاء الحساب بسبب خطأ في قاعدة البيانات (Trigger). نفّذ ملف fix-parent-signup.sql في Supabase ثم أعد المحاولة.';
+ if(/database error/i.test(m))return'تعذر إنشاء الحساب الآن. حاول مرة أخرى بعد قليل.';
  if(/rate limit|too many/i.test(m))return'محاولات كثيرة، انتظر قليلاً ثم حاول مرة أخرى.';
- return m||'تعذر إتمام العملية.'}
+ return /[\u0600-\u06FF]/.test(m)?m:'تعذر إتمام العملية. حاول مرة أخرى بعد قليل.'}
 
 $('auth-form').onsubmit=async e=>{e.preventDefault();
  const email=$('email').value.trim().toLowerCase(),password=$('password').value;const b=$('auth-submit');
@@ -49,10 +49,11 @@ $('auth-form').onsubmit=async e=>{e.preventDefault();
   await init(r.data.session.user);
  }catch(x){msg('auth-msg',friendly(x))}finally{b.disabled=false}};
 
-const VIEWS=['kids','notifs','certs','chat','love','link','wallet'];
-function setView(v){VIEWS.forEach(function(k){$('v-'+k).classList.toggle('hidden',k!==v)});document.querySelectorAll('#bnav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});window.scrollTo({top:0});curView=v;
+const VIEWS=['kids','notifs','certs','chat','love','link','wallet','sub'];
+function setView(v){if(window.EduSubPortal&&user&&!EduSubPortal.canAccess(v))v='sub';VIEWS.forEach(function(k){$('v-'+k).classList.toggle('hidden',k!==v)});document.querySelectorAll('#bnav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});window.scrollTo({top:0});curView=v;
  if(v==='notifs')loadNotifs();
  if(v==='certs')loadCerts();
+ if(v==='sub'&&window.EduSubPortal)EduSubPortal.render();
  if(v==='love'&&window.LoveLetters)LoveLetters.parent({sb,root:$('love-root'),kids:()=>KIDS,balance:()=>WAL.bal,onSpent:()=>load(),goWallet:()=>setView('wallet')});
  if(v==='chat'){CH.cur?renderThread():loadChat()}
  if(v!=='chat')stopThreadPoll()}
@@ -66,8 +67,9 @@ async function init(u){user=u;
  $('auth').classList.add('hidden');$('app').classList.remove('hidden');$('user-chip').style.display='flex';
  $('user-avatar').textContent=nm.trim().charAt(0)||'و';$('user-name').textContent=nm;
  $('hello-title').textContent='أهلاً، '+(nm.split(' ')[0]||nm);
+ if(window.EduSubPortal)EduSubPortal.init({role:'parent',sb,user:u,profile:{name:nm,email:u.email},root:$('parent-sub-root'),goSub:function(){setView('sub')}});
  await load();startCenter();}
-$('logout').onclick=async()=>{stopCenter();await sb.auth.signOut();location.reload()};
+$('logout').onclick=async()=>{stopCenter();window.EduSubPortal&&EduSubPortal.reset();await sb.auth.signOut();location.reload()};
 
 /* ---------- ربط الطالب ---------- */
 function setLinkMode(m){linkMode=m;$('m-cred').classList.toggle('on',m==='cred');$('m-code').classList.toggle('on',m==='code');$('cred-box').classList.toggle('hidden',m!=='cred');$('code-box').classList.toggle('hidden',m!=='code');msg('link-msg','')}
@@ -92,7 +94,7 @@ $('link-form').onsubmit=async e=>{e.preventDefault();const b=$('link-child');
    msg('link-msg','جارٍ التحقق من بيانات الطالب...');code=await codeFromCredentials(em,pw);
   }else{code=$('link-code').value.trim();if(code.length<6)throw Error('أدخل رمز الربط الصحيح.');}
   const r=await sb.rpc('edu_parent_link_student',{p_code:code});
-  if(r.error)throw Error(/invalid_or_expired_code/i.test(r.error.message)?'الرمز غير صحيح أو انتهت صلاحيته.':'تعذر ربط الطالب: '+r.error.message);
+  if(r.error)throw Error(/invalid_or_expired_code/i.test(r.error.message)?'الرمز غير صحيح أو انتهت صلاحيته.':'تعذر ربط الطالب: '+EduErr(r.error));
   $('st-email').value='';$('st-pass').value='';$('link-code').value='';
   msg('link-msg','');EduDialog.toast('تم ربط '+((r.data&&r.data.student_name)||'الطالب')+' بنجاح','ok');await load();setView('kids');
  }catch(x){msg('link-msg',x.message||'تعذر ربط الطالب.')}finally{b.disabled=false}};

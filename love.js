@@ -21,7 +21,7 @@
 
   function ui() { return window.EduDialog || window.EduUI || null; }
   function toast(t, k) { var u = ui(); if (u && u.toast) u.toast(t, k); else if (window.toast) window.toast(t, k); }
-  function ask(o) { var u = ui(); if (u && u.confirm) return Promise.resolve(u.confirm(o)); return Promise.resolve(window.confirm(o.title)); }
+  function ask(o) { var u = ui(); if (u && u.confirm) return Promise.resolve(u.confirm(o)); return window.EduMsg.confirm(o.text || o.title, { title: o.title }); }
   function dt(d, opt) { try { return new Date(d).toLocaleString('ar-EG', opt || { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); } catch (_) { return ''; } }
   function dday(d) { try { return new Date(d).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (_) { return ''; } }
 

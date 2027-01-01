@@ -220,7 +220,7 @@
       setStep(3, linked ? "ربط الجهاز بحسابك" : "لم يُربط الجهاز بالخادم (ستعمل التجربة المحلية فقط)", linked ? "ok" : "bad");
       setStep(4, "عرض إشعار تجريبي", "run");
       await reg.showNotification("Edu", {
-        body: "✅ الإشعارات تعمل بنجاح على هذا الجهاز", icon: "assets/favicon.png", badge: "assets/badge.png",
+        body: "الإشعارات تعمل بنجاح على هذا الجهاز", icon: "assets/favicon.png", badge: "assets/badge.png",
         lang: "ar", dir: "rtl", tag: "edu-test", renotify: true, vibrate: [120, 60, 120], data: { url: "./" }
       });
       setStep(4, "عرض إشعار تجريبي — تحقّق من شريط الإشعارات", "ok");

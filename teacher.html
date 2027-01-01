@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><script>(function(){try{var t=localStorage.getItem("edu_m3_theme")||"blue";document.documentElement.setAttribute("data-m3-theme",t)}catch(e){document.documentElement.setAttribute("data-m3-theme","blue")}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A2260">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Edu"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><script src="focus.js?v=1"></script><script src="push.js"></script>
 <link rel="stylesheet" href="assets/edu.css"><script src="assets/edu.js" data-min="1100"></script>
@@ -709,7 +709,7 @@ html.ms-lock,html.ms-lock body{overflow:hidden}
 </style><link rel="stylesheet" href="ui.css?v=20261201b">
 <script src="i18n-dict.js"></script><script src="i18n.js"></script><script src="ui.js?v=20261201b"></script><script src="parent-chat.js?v=20261129"></script>
 <script src="edu-dialog.js?v=20261201"></script>
-<script src="certificates.js" onerror="window.__cgLoad='fail'"></script><script>window.addEventListener("error",function(e){if(e&&e.filename&&/certificates\.js/.test(e.filename))window.__cgJsErr=(e.message||"")+" (سطر "+(e.lineno||"?")+")"});try{if(!window.EduCert&&typeof EduCert!=="undefined")window.EduCert=EduCert}catch(e){}</script><link rel="stylesheet" href="theme.css?v=20261227">
+<script src="certificates.js" onerror="window.__cgLoad='fail'"></script><script>window.addEventListener("error",function(e){if(e&&e.filename&&/certificates\.js/.test(e.filename))window.__cgJsErr=(e.message||"")+" (سطر "+(e.lineno||"?")+")"});try{if(!window.EduCert&&typeof EduCert!=="undefined")window.EduCert=EduCert}catch(e){}</script><link rel="stylesheet" href="theme.css?v=20270103">
 </head><body>
 <div id="auth" class="w"><div class="card" style="text-align:center;border-top:5px solid var(--gold)"><a class="edu-home" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg><span>الصفحة الرئيسية</span></a><img class="lg-auth" src="assets/icon-512.png" alt="Edu" width="96" height="96"><div class="brand" style="color:var(--deep)"><b>Edu</b><small style="color:var(--mut)">نظام الاختبارات الإلكترونية</small></div>
 <h3 id="atitle" style="margin-top:12px">تسجيل دخول المعلم</h3><div style="text-align:right">
@@ -791,7 +791,8 @@ html.ms-lock,html.ms-lock body{overflow:hidden}
 <button class="btn g" id="vsv" type="button">حفظ الفيديو</button> <button class="btn o hide" id="vcx" type="button">إلغاء التعديل</button><p id="vm" class="err"></p></div>
 <div class="card"><h3>فيديوهاتي</h3><div id="vl"></div></div></div>
 <div id="stu" class="pg hide"><div class="card"><h3>إحصائيات حسب المادة</h3><label>اختر المادة</label><select id="subjsel"></select><div id="subjstats"></div></div><div class="card"><h3>نتائج الطلاب</h3><label>اختر الاختبار</label><select id="xs"></select><div id="sr"></div><div id="px"></div></div></div>
-<div id="live" class="pg hide"><div class="card"><h3>👁 المراقبة المباشرة</h3><label>اختر الاختبار</label><select id="lvx"></select><p class="hint" id="lvh">الصور تتجدد كل ثانية تقريبًا. اضغط على صورة أي طالب لبثّ مركّز أوضح وأسرع.</p><div id="lvs"></div><div id="lvf" style="display:none;margin:10px 0;padding:10px;border:2px solid #1F63E0;border-radius:18px;background:#0b1633;text-align:center"><div style="display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:8px"><b id="lvfn"></b><button id="lvfx" class="btn o" style="width:auto;padding:4px 12px">إغلاق ✕</button></div><img id="lvfi" style="width:100%;max-width:480px;border-radius:12px;background:#000;min-height:120px"><div style="color:#8aa0d6;font-size:12px;margin-top:6px">بثّ مركّز (≈4 صور/ثانية)</div></div><div id="lvs"></div><div id="lvg" class="lvg"></div><h4 style="margin:18px 0 6px">آخر الأحداث</h4><div id="lve" style="font-size:13px;line-height:2"></div></div></div>
+<style>.lvc .im{position:relative;overflow:hidden;min-height:150px}.lvc .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lvc .im .tg{z-index:2}</style>
+<div id="live" class="pg hide"><div class="card"><h3>👁 المراقبة المباشرة</h3><label>اختر الاختبار</label><select id="lvx"></select><div id="lvs"></div><div id="lvf" style="display:none;margin:10px 0;padding:10px;border:2px solid #1F63E0;border-radius:18px;background:#0b1633;text-align:center"><div style="display:flex;justify-content:space-between;align-items:center;color:#fff;margin-bottom:8px"><b id="lvfn"></b><button id="lvfx" class="btn o" style="width:auto;padding:4px 12px">إغلاق ✕</button></div><video id="lvfv" autoplay playsinline muted controls style="display:none;width:100%;max-height:70vh;border-radius:12px;background:#000"></video><img id="lvfi" style="width:100%;max-width:480px;border-radius:12px;background:#000;min-height:120px"></div><div id="lvs"></div><div id="lvg" class="lvg"></div><h4 style="margin:18px 0 6px">آخر الأحداث</h4><div id="lve" style="font-size:13px;line-height:2"></div></div></div>
 <div id="sbs" class="pg hide"><div class="sec-head"><div class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="sec-tx"><h2>المشتركون</h2><p>الطلاب الذين اشتركوا معك ويصلهم تنبيه اختباراتك.</p></div><div class="pill"><b id="sbn">0</b><small>مشترك</small></div></div>
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="sbq" type="search" placeholder="ابحث باسم الطالب أو رقمه..." autocomplete="off"></div><div id="sblist" class="rows"></div></div>
 <div id="grp" class="pg hide"><div class="sec-head"><div class="sec-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 17l9 5 9-5"/></svg></div><div class="sec-tx"><h2>المجموعات</h2><p>نظّم مشتركيك في مجموعات ووجّه الاختبار لكل مجموعة مباشرة.</p></div></div>
@@ -818,7 +819,7 @@ html.ms-lock,html.ms-lock body{overflow:hidden}
 </div><div class="ms-ov" id="moreOv" hidden><div class="ms" id="moreSheet" role="dialog" aria-modal="true" aria-labelledby="msT"><div class="ms-grab" aria-hidden="true"><span></span></div><div class="ms-h"><div><h3 id="msT">المزيد</h3><p>باقي أقسام لوحة المعلم</p></div><button type="button" class="ms-x" id="moreX" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div><div class="ms-g"><a class="mi c2" href="committees.html" style="text-decoration:none"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></i><span class="mi-tx"><b>اللجان</b><small>توزيع الطلاب على لجان الامتحان</small></span></a><button type="button" class="mi c1" data-p="vid"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></i><span class="mi-tx"><b>الفيديوهات</b><small>فيديوهات حلّ الاختبارات</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c3" data-p="live"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></i><span class="mi-tx"><b>مباشر</b><small>مراقبة الطلاب أثناء الاختبار</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c2" data-p="star"><i class="mi-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></i><span class="mi-tx"><b>المتميزون</b><small>طلاب الدرجة النهائية بانتظار التقدير</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c1" data-p="cert"><i class="mi-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg></i><span class="mi-tx"><b>الشهادات</b><small>أصدر شهادات تقدير لطلابك</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button><button type="button" class="mi c4" data-p="me"><i class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></i><span class="mi-tx"><b>حسابي</b><small>النبذة والاشتراك والإشعارات</small></span><em class="mi-ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></em></button></div></div></div></div>
 
 <script>
-window.addEventListener('error',e=>{const m=document.getElementById('amsg');if(m)m.textContent='خطأ في الصفحة: '+e.message});
+window.addEventListener('error',e=>{const m=document.getElementById('amsg');if(m)m.textContent='حدث خلل مؤقت. أعد تحميل الصفحة من فضلك.'});
 window.addEventListener('unhandledrejection',e=>{const m=document.getElementById('amsg');if(m)m.textContent='خطأ: '+((e.reason&&e.reason.message)||e.reason)});
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ===== صورة المعلم الشخصية (اختيارية) ===== */
@@ -843,12 +844,12 @@ $('go').onclick=async()=>{$('amsg').textContent='';if(reg&&false)return lockRole
   if(!r.error){try{localStorage.setItem('edu_role','teacher')}catch(e){}}
   if(!r.error&&!r.data.session)return $('amsg').textContent='تم التسجيل. أكّد بريدك من الرسالة المرسلة ثم سجّل دخولك.'}
  else r=await sbClient.auth.signInWithPassword({email,password});
- if(r.error)return $('amsg').textContent='تعذر: '+r.error.message;try{sessionStorage.setItem('edu_hi','1')}catch(e){}boot()};
+ if(r.error)return $('amsg').textContent='تعذر: '+EduErr(r.error);try{sessionStorage.setItem('edu_hi','1')}catch(e){}boot()};
 async function boot(){const{data:{session}}=await sbClient.auth.getSession();if(!session)return;
  if(session.user&&session.user.user_metadata&&session.user.user_metadata.role==='parent'){await sbClient.auth.signOut();$('amsg').textContent='هذا حساب ولي أمر — ادخل من بوابة ولي الأمر.';lockRole();return}
  if(session.user&&session.user.user_metadata&&session.user.user_metadata.role==='student'){try{localStorage.setItem('edu_role','student')}catch(e){}await sbClient.auth.signOut();$('amsg').textContent='هذا حساب طالب — للمعلم أنشئ حسابًا ببريد إلكتروني آخر.';lockRole();return}
  const{data,error:te}=await sbClient.from('teachers').select('*').eq('id',session.user.id).single();
- if(!data){$('amsg').textContent=te?('تعذر تحميل حساب المعلم: '+te.message):'لا يوجد حساب معلم لهذا البريد (ربما هو حساب طالب). سجّل كمعلم جديد ببريد آخر.';return}me=data;try{localStorage.setItem('edu_role','teacher')}catch(e){}
+ if(!data){$('amsg').textContent=te?('تعذر تحميل حساب المعلم: '+EduErr(te)):'لا يوجد حساب معلم لهذا البريد (ربما هو حساب طالب). سجّل كمعلم جديد ببريد آخر.';return}me=data;try{localStorage.setItem('edu_role','teacher')}catch(e){}
  end=new Date(Math.max(+new Date(me.trial_ends_at),+new Date(me.subscription_ends_at||0)));active=end>new Date();
  $('auth').classList.add('hide');$('app').classList.remove('hide');$('hn').textContent=me.full_name;if(active)try{EduParentChat.mount({sb:sbClient,role:'teacher',anchor:$('tm')})}catch(e){}$('av').innerHTML=esc((me.full_name||'؟').trim()[0])+avImg(me.id);
  const paid=me.subscription_ends_at&&new Date(me.subscription_ends_at)>new Date();
@@ -860,7 +861,7 @@ async function acc(){const left=Math.max(0,Math.ceil((end-new Date())/864e5));le
  for(let i=0;i<left&&i<120;i++){const x=new Date(t.getTime()+i*864e5);d+=`<div class="${i?'':'t'}">${x.getDate()}/${x.getMonth()+1}<br>${x.toLocaleDateString('ar',{weekday:'short'})}</div>`}
  const[{count:ne},sr,{count:ng}]=await Promise.all([sbClient.from('exams').select('id',{count:'exact',head:true}),sbClient.rpc('my_subscribers'),sbClient.from('teacher_groups').select('id',{count:'exact',head:true})]);
  const ns=sr.error?'—':(sr.data||[]).length,TL=(c,ico,n,l,go)=>`<button class="tile" data-go="${go}"><i style="background:${c}">${ico}</i><b>${n}</b><span>${l}</span></button>`;
- $('acc').innerHTML=`<div class="hero"><div class="hero-tx"><small>مرحبًا بعودتك</small><h2>${esc((me.full_name||'').trim().split(/\s+/).slice(0,3).join(' ')||'أيها المعلم')}</h2><p>${left?`متبقٍّ <b>${left}</b> يومًا على انتهاء اشتراكك`:'انتهى اشتراكك — جدّد من «حسابي»'}</p></div><button class="btn g hero-cta" data-go="add">${IC.exam}<span>اختبار جديد</span></button></div>
+ $('acc').innerHTML=`<div class="hero"><div class="hero-tx"><small>مرحبًا بعودتك</small><h2>${esc((me.full_name||'').trim().split(/\s+/).slice(0,3).join(' ')||'أيها المعلم')}</h2>${left?'':'<p>انتهى اشتراكك — جدّد من «حسابي»</p>'}</div><button class="btn g hero-cta" data-go="add">${IC.exam}<span>اختبار جديد</span></button></div>
  <div class="tiles">${TL('linear-gradient(145deg,#0A2260,#1F63E0)',IC.users,ns,'مشترك','sbs')}${TL('linear-gradient(145deg,#7A5C14,#FFB400)',IC.layers,ng??0,'مجموعة','grp')}${TL('linear-gradient(145deg,#1F4E6B,#3E6C8F)',IC.exam,ne??0,'اختبار','add')}${TL('linear-gradient(145deg,#0E9F7E,#4FA37B)',IC.clock,left,'يوم متبقٍ','me')}</div>
  ${me.bio?'':`<div class="nudge" data-go="me"><div class="ni">${IC.user}</div><div><b>أكمل نبذتك الشخصية</b><small>اكتب تخصصك ونبذة قصيرة لتظهر للطلاب في صفحة «المعلمون» ويجدوك بسهولة.</small></div></div>`}
  <div class="card"><h3>الأيام المسموح بها <small style="font:600 13px IBM Plex Sans Arabic;color:var(--ok)">(الأخضر = متاح)</small></h3><p class="hint">ينتهي اشتراكك في ${end.toLocaleDateString('ar-EG')}</p>${left?`<div class="days">${d}</div>`:'<p class="err">لا توجد أيام متاحة — جدّد اشتراكك من «حسابي».</p>'}</div>`;
@@ -876,7 +877,7 @@ function plans(){
 async function buyPlan(m,btn){
  if(btn&&btn.disabled)return;if(btn)btn.disabled=true;
  const r=await sbClient.functions.invoke('kashier-checkout',{body:{action:'create',months:m}});
- if(r.error||!r.data||!r.data.url){if(btn)btn.disabled=false;let c='';try{const j=await r.error.context.json();c=j.detail||j.error||j.message||''}catch(e){c=(r.error&&r.error.message)||(r.data&&r.data.error)||''}return toast('تعذر فتح صفحة الدفع: '+String(c).slice(0,160),'err')}
+ if(r.error||!r.data||!r.data.url){if(btn)btn.disabled=false;let c='';try{const j=await r.error.context.json();c=j.detail||j.error||j.message||''}catch(e){c=(r.error&&r.error.message)||(r.data&&r.data.error)||''}console.error('checkout:',c);return toast('تعذر فتح صفحة الدفع الآن. لم يُخصم أي مبلغ، حاول مرة أخرى بعد قليل.','err')}
  EDU.store.set('eduassess_plan_choice',String(m));location.href=r.data.url}
 // ---- رسالة الترحيب بعد الاشتراك (حسب الباقة)
 function welcomeCheck(){
@@ -917,7 +918,7 @@ async function upImg(d,file){
   const up=await sbClient.storage.from('question-images').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
   const url=sbClient.storage.from('question-images').getPublicUrl(path).data.publicUrl;
   d.dataset.img=url;d.querySelector('.imgurl').value=url;showPv(d,url);st.className='imgst ok';st.textContent='تم رفع الصورة بنجاح'}
- catch(e){delete d.dataset.img;d.querySelector('.imgurl').value='';showPv(d,'');st.className='imgst bad';st.textContent='تعذر رفع الصورة: '+(e.message||e)}
+ catch(e){delete d.dataset.img;d.querySelector('.imgurl').value='';showPv(d,'');st.className='imgst bad';st.textContent='تعذر رفع الصورة: '+EduErr(e)}
  d.querySelector('.drop').classList.remove('busy');delete d.dataset.busy}
 const _I=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 const QIC={plus:_I('<path d="M12 5v14M5 12h14"/>'),bank:_I('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'),
@@ -993,7 +994,7 @@ const gen=()=>String(Math.floor(1e5+Math.random()*9e5));
 .bk-a{display:flex;gap:6px;flex:none}.bk-ft{position:sticky;bottom:-20px;background:#fff;padding:12px 0 4px;margin-top:8px;display:flex;gap:8px;justify-content:space-between;align-items:center}`;document.head.appendChild(st)})();
 let BANK=[],BSEL=new Set();const QTL={mcq:'اختيار من متعدد',tf:'صح وخطأ',image:'بصورة',fill:'كتابي'};
 async function bankLoad(){const r=await sbClient.from('edu_question_bank').select('*').order('created_at',{ascending:false}).limit(1000);if(r.error)return r.error;BANK=r.data||[];return null}
-const bankErr=e=>toast('تعذر الوصول لبنك الأسئلة — نفّذ ملف step7_question_bank.sql ('+(e.message||e)+')','err');
+const bankErr=e=>toast('تعذر الوصول إلى بنك الأسئلة. '+EduErr(e),'err');
 const bkKey=q=>(q.q_type||'mcq')+'|'+qNorm(q.question_text);
 async function saveCardsToBank(cards){
  if(cards.some(d=>d.dataset.busy))return toast('انتظر حتى يكتمل رفع الصور','err');
@@ -1035,7 +1036,7 @@ function bankEdit(item){
  $('bks').onclick=async()=>{if(d.dataset.busy){$('bkm').textContent='انتظر حتى يكتمل رفع الصورة';return}
   const{order_index,...q}=cardToQ(d,0);if(qBad(q)){$('bkm').textContent='أكمل النص والخيارات والإجابة الصحيحة (والصورة لسؤال الصورة)';return}
   $('bks').disabled=true;const r=item?await sbClient.from('edu_question_bank').update(q).eq('id',item.id):await sbClient.from('edu_question_bank').insert({...q,teacher_id:me.id});
-  $('bks').disabled=false;if(r.error){$('bkm').textContent='تعذر الحفظ: '+r.error.message;return}toast('✓ تم حفظ السؤال في البنك');openBank()}}
+  $('bks').disabled=false;if(r.error){$('bkm').textContent='تعذر الحفظ: '+EduErr(r.error);return}toast('✓ تم حفظ السؤال في البنك');openBank()}}
 /* ===== دوري الأبطال ===== */
 (function(){const st=document.createElement('style');st.textContent=`
 .lg-c{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:10px;background:#fff;cursor:pointer;width:100%;text-align:right;font:inherit}
@@ -1083,7 +1084,7 @@ function lgNew(){const t=lgDay();
  $('lgok').onclick=async()=>{const name=$('lgnm').value.trim(),a=$('lgs').value,b=$('lge').value;
   if(!name||!a||!b)return $('lgm').textContent='أكمل الاسم وتاريخ البداية والنهاية';if(b<a)return $('lgm').textContent='تاريخ النهاية قبل البداية';
   $('lgok').disabled=true;const r=await sbClient.from('edu_leagues').insert({teacher_id:me.id,name,description:$('lgds').value.trim()||null,starts_on:a,ends_on:b}).select().single();$('lgok').disabled=false;
-  if(r.error)return $('lgm').textContent='تعذر الإنشاء: '+r.error.message;closeSheet();toast('✓ تم إنشاء الدوري — أضف اختباراته');lgOpen(r.data.id)}}
+  if(r.error)return $('lgm').textContent='تعذر الإنشاء: '+EduErr(r.error);closeSheet();toast('✓ تم إنشاء الدوري — أضف اختباراته');lgOpen(r.data.id)}}
 async function lgOpen(id){const box=$('lg');box.innerHTML=lgLoad;
  const[lr,le,ex,bd]=await Promise.all([sbClient.from('edu_leagues').select('*').eq('id',id).single(),sbClient.from('edu_league_exams').select('exam_id').eq('league_id',id),sbClient.from('exams').select('id,exam_name,starts_at,ends_at').order('starts_at',{ascending:false}),sbClient.rpc('edu_league_board',{p_league:id})]);
  const l=lr.data;if(!l)return lgList();
@@ -1107,7 +1108,7 @@ async function lgOpen(id){const box=$('lg');box.innerHTML=lgLoad;
  <div class="lgd-del"><button type="button" class="btn r s" id="lgdel">${LIC.trash}<span>حذف الدوري</span></button><span class="muted">لا يحذف الاختبارات ولا نتائجها.</span></div>`;
  $('lgb').onclick=lgList;
  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{const r=await sbClient.from('edu_league_exams').delete().eq('league_id',id).eq('exam_id',b.dataset.rm);if(r.error)return toast('تعذرت الإزالة','err');lgOpen(id)});
- $('lgad').onclick=async()=>{const v=$('lgex').value;if(!v)return;const r=await sbClient.from('edu_league_exams').insert({league_id:id,exam_id:v});if(r.error)return toast('تعذر الإضافة: '+r.error.message,'err');lgOpen(id)};
+ $('lgad').onclick=async()=>{const v=$('lgex').value;if(!v)return;const r=await sbClient.from('edu_league_exams').insert({league_id:id,exam_id:v});if(r.error)return toast('تعذر الإضافة: '+EduErr(r.error),'err');lgOpen(id)};
  $('lgdel').onclick=async()=>{if(!await EduUI.confirm('سيُحذف الدوري وترتيبه نهائيًا.',{title:'حذف هذا الدوري؟',ok:'حذف الدوري',danger:true}))return;const r=await sbClient.from('edu_leagues').delete().eq('id',id);if(r.error)return toast('تعذر الحذف','err');toast('تم حذف الدوري');lgList()}}
 function resetExamForm(){['en','ec','es','ee','esub-custom'].forEach(id=>$(id).value='');$('esub').value='';$('esub-custom').classList.add('hide');$('ed').value=30;$('etg').value='';$('elg').value='';
  $('qs').innerHTML='';addQ();$('en').focus({preventScroll:true})}
@@ -1122,11 +1123,11 @@ $('sv').onclick=async()=>{const am=$('am');am.style.color='';am.textContent='';i
  $('sv').disabled=true;let ex,code,error;
  for(let i=0;i<6;i++){code=typed||gen();({data:ex,error}=await sbClient.from('exams').insert({exam_name:name,subject:subject,secret_code:code,duration_minutes:+$('ed').value||30,starts_at:new Date(startsAt).toISOString(),ends_at:new Date(endsAt).toISOString(),is_active:true,teacher_id:me.id,...($('eac').checked?{auto_cert:true,auto_cert_template:$('eact').value||'royal'}:{})}).select().single());
   if(!error||error.code!=='23505'||typed)break}
- if(error){$('sv').disabled=false;return am.textContent=error.code==='23505'?'⚠ هذا الرمز مستخدم في اختبار آخر. غيّر الرمز السري — يجب أن يكون لكل اختبار رمز مختلف.':'تعذر الحفظ: '+error.message+(/auto_cert/.test(error.message)?' — شغّل ملف setup-auto-certificates.sql في Supabase أو عطّل «الشهادة الآلية».':'')}
+ if(error){$('sv').disabled=false;return am.textContent=error.code==='23505'?'⚠ هذا الرمز مستخدم في اختبار آخر. غيّر الرمز السري — يجب أن يكون لكل اختبار رمز مختلف.':'تعذر الحفظ: '+EduErr(error)+(0?' — شغّل ملف setup-auto-certificates.sql في Supabase أو عطّل «الشهادة الآلية».':'')}
  const r=await sbClient.from('questions').insert(qs.map(q=>({...q,exam_id:ex.id})));
- if(r.error){await sbClient.from('exams').delete().eq('id',ex.id);$('sv').disabled=false;return am.textContent='فشل حفظ الأسئلة: '+r.error.message}
+ if(r.error){await sbClient.from('exams').delete().eq('id',ex.id);$('sv').disabled=false;return am.textContent='فشل حفظ الأسئلة: '+EduErr(r.error)}
   {const lgv=$('elg').value;if(lgv){const lr=await sbClient.from('edu_league_exams').insert({league_id:lgv,exam_id:ex.id});if(lr.error)toast('حُفظ الاختبار لكن تعذر ربطه بالدوري','err')}}
- let note='';const tg=$('etg').value;if(tg){const r2=await sbClient.rpc('send_exam_notification',{p_exam_id:String(ex.id),p_group_id:tg==='all'?null:tg});if(!r2.error)await logGroupExam(tg,ex.id);note=r2.error?`<div class="err">تم الحفظ لكن تعذر إرسال التنبيه: ${esc(r2.error.message)}</div>`:`<div class="okm" style="margin-top:8px;font-weight:700">📣 أُرسل التنبيه إلى ${r2.data} طالب.</div>`}
+ let note='';const tg=$('etg').value;if(tg){const r2=await sbClient.rpc('send_exam_notification',{p_exam_id:String(ex.id),p_group_id:tg==='all'?null:tg});if(!r2.error)await logGroupExam(tg,ex.id);note=r2.error?`<div class="err">تم الحفظ لكن تعذر إرسال التنبيه: ${EduErr(r2.error)}</div>`:`<div class="okm" style="margin-top:8px;font-weight:700">📣 أُرسل التنبيه إلى ${r2.data} طالب.</div>`}
  resetExamForm();try{$('eac').checked=false;$('eact-w').classList.add('hide')}catch(e){}
  $('sv').disabled=false;am.innerHTML=`<div class="okm">✓ تم الحفظ بنجاح</div><div class="codebox"><div>الرمز السري للاختبار<br><span dir="ltr">${esc(code)}</span></div><button class="btn o s" type="button" onclick="copyTxt('${esc(code)}')">نسخ الرمز</button></div>${note}`;toast('تم حفظ الاختبار — الرمز: '+code,'ok',{title:'تم الحفظ بنجاح'});exams()};
 
@@ -1269,7 +1270,7 @@ async function openAddQuestions(examId,examName){
    Object.assign(row,{option_a:'',option_b:'',option_c:'',option_d:'',correct_answer:'a',accepted_answers:acc});}
   const n=await refreshList();row.order_index=n+1;
   $('aqadd').disabled=true;const ir=await sbClient.from('questions').insert(row);$('aqadd').disabled=false;
-  if(ir.error){$('aqerr').textContent='تعذرت الإضافة: '+ir.error.message;return}
+  if(ir.error){$('aqerr').textContent='تعذرت الإضافة: '+EduErr(ir.error);return}
   $('aqerr').textContent='';$('aqtext').value='';$('aqoa').value='';$('aqob').value='';$('aqoc').value='';$('aqod').value='';$('aqacc').value='';
   await refreshList();exams();
  };
@@ -1311,7 +1312,7 @@ async function qStats(examId,fin){
   ${x.top?`<div class="qs-top">أكثر إجابة خاطئة: «${esc(tp)}» (${x.top[1]} طالب)</div>`:''}</div>`}).join('')}
 $('xs').onchange=async()=>{const id=$('xs').value;if(!id)return $('sr').innerHTML='';
  const{data=[],error}=await sbClient.from('exam_students').select('full_name,whatsapp,email,score,total_score,started_at,finished_at,answers').eq('exam_id',id);
- if(error)return $('sr').innerHTML=`<p class="err">تعذر تحميل النتائج: ${esc(error.message)} — تأكد من تشغيل ملف SQL.</p>`;
+ if(error)return $('sr').innerHTML=`<p class="err">تعذر تحميل النتائج: ${EduErr(error)}</p>`;
  const pc=s=>s.score/s.total_score*100,dur=s=>s.started_at&&s.finished_at?(new Date(s.finished_at)-new Date(s.started_at))/1e3:null;
  data.sort((a,b)=>{const fa=a.finished_at&&a.total_score,fb=b.finished_at&&b.total_score;if(fa!=fb)return fb?1:-1;if(!fa)return 0;return pc(b)-pc(a)||(dur(a)??9e9)-(dur(b)??9e9)});
  const f=data.filter(s=>s.finished_at&&s.total_score),bk=[0,0,0,0,0];f.forEach(s=>bk[Math.min(4,Math.floor(pc(s)/20))]++);
@@ -1442,7 +1443,7 @@ function tOpen(sid,nm){TM.sid=sid;TM.nm=nm;const box=$('msg');
  const th0=$('mt'),fab=$('mfab');th0.addEventListener('scroll',()=>{const far=th0.scrollHeight-th0.scrollTop-th0.clientHeight>160;fab.classList.toggle('on',far);if(!far){TM.away=0;$('mfn').style.display='none'}});fab.onclick=()=>{th0.scrollTo({top:th0.scrollHeight,behavior:'smooth'})};
  const send=async()=>{const v=mi.value.trim();if(!v)return;$('mg').disabled=true;
   const r=await sbClient.from('edu_messages').insert({teacher_id:me.id,student_id:sid,sender_role:'teacher',body:v});$('mg').disabled=false;
-  if(r.error)return toast('تعذر الإرسال: '+r.error.message,'err');mi.value='';fit();tThread(true)};
+  if(r.error)return toast('تعذر الإرسال: '+EduErr(r.error),'err');mi.value='';fit();tThread(true)};
  $('mc').onclick=async()=>{if(!await EduUI.confirm('ستُمسح كل رسائل هذه المحادثة من حسابك فقط، ولن تتأثر نسخة الطالب.',{title:'مسح المحادثة؟',ok:'مسح',cancel:'إلغاء',danger:true,icon:'trash'}))return;
   const r=await sbClient.rpc('clear_edu_chat',{p_other:sid});if(r.error)return toast('تعذر المسح — نفّذ setup-message-delete.sql في Supabase','err');toast('تم مسح المحادثة');tThread(true)};
  EduUI.msgMenu($('mt'),{find:id=>(TM.cur||[]).find(m=>String(m.id)===String(id)),mine:m=>m.sender_role==='teacher',
@@ -1528,7 +1529,7 @@ async function cgIssue(){
  btn.disabled=true;
  const r=await sbClient.from('certificates').insert({teacher_id:me.id,student_id:sid,student_name:d.student_name,teacher_name:d.teacher_name,cert_type:d.cert_type,reason:d.reason,template:d.template,issue_date:d.issue_date,logo_data:d.logo_data});
  btn.disabled=false;
- if(r.error)return toast('تعذر إصدار الشهادة: '+r.error.message+' — تأكد من تشغيل ملف setup-certificates.sql في Supabase','err');
+ if(r.error)return toast('تعذر إصدار الشهادة: '+EduErr(r.error),'err');
  toast('🏆 تم إصدار الشهادة وإرسالها للطالب');$('cg-rs').value='';cgPreview();cgLoad()}
 async function cgLoad(){
  const E=window.EduCert,box=$('cg-list');if(!box)return;box.innerHTML=skels(2);
@@ -1607,7 +1608,7 @@ async function starPage(){
  $('st-l').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const s=ST.rows[+b.dataset.i];if(!s)return;b.dataset.a==='c'?starAward([s]):starMsg(s,b)});
  $('st-all').onclick=()=>starAward(ST.rows.slice())}
 async function starMsg(s,b){b.disabled=true;const r=await sbClient.from('edu_messages').insert({teacher_id:me.id,student_id:s.user_id,sender_role:'teacher',body:STAR_MSG(s).replace('أصدرتُ لك شهادة تقدير، تجدها في صفحة «شهاداتي». ','')});b.disabled=false;
- if(r.error)return toast('تعذر الإرسال: '+r.error.message,'err');toast('تم إرسال رسالة التشجيع ✓')}
+ if(r.error)return toast('تعذر الإرسال: '+EduErr(r.error),'err');toast('تم إرسال رسالة التشجيع ✓')}
 function starAward(list){
  const E=window.EduCert;if(!E)return toast('محرّك الشهادات غير محمّل','err');
  if(typeof active!=='undefined'&&!active)return toast('اشتراكك منتهٍ — جدّد اشتراكك لإصدار الشهادات','err');
@@ -1627,7 +1628,7 @@ function starAward(list){
   let r=await sbClient.from('certificates').insert(rows);
   if(r.error&&r.error.code==='23505'&&!one){let ok=0;for(const x of rows){const q=await sbClient.from('certificates').insert(x);if(!q.error)ok++}r={error:null}}
   else if(r.error&&r.error.code==='23505'){r={error:null}}
-  if(r.error){btn.disabled=false;return toast('تعذر منح الشهادة: '+r.error.message+(/exam_id/.test(r.error.message)?' — شغّل ملف setup-auto-certificates.sql':''),'err')}
+  if(r.error){btn.disabled=false;return toast('تعذر منح الشهادة: '+EduErr(r.error),'err')}
   if($('sa-ms').checked)await sbClient.from('edu_messages').insert(list.map(s=>({teacher_id:me.id,student_id:s.user_id,sender_role:'teacher',body:STAR_MSG(s)})));
   closeSheet();toast('🏆 تم منح '+(one?'الشهادة':list.length+' شهادات')+' وإرسالها للطالب'+(one?'':'ين'));
   if(!$('star').classList.contains('hide'))starPage();else starCheck();
@@ -1678,7 +1679,7 @@ $('gnew').onclick=async()=>{const m=$('gmsg');m.textContent='';const name=$('gna
  if(!active)return m.textContent='اشتراكك منتهٍ';if(!name){m.textContent='';return toast('اكتب اسم المجموعة أولًا','err')}
  if(GROUPS.some(g=>g.name.trim().toLowerCase()===name.toLowerCase()))return m.textContent='لديك مجموعة بهذا الاسم';
  $('gnew').disabled=true;const{data,error}=await sbClient.from('teacher_groups').insert({name,teacher_id:me.id}).select().single();$('gnew').disabled=false;
- if(error)return m.textContent=/relation|schema cache|does not exist/i.test(error.message)?'شغّل ملف setup-teacher-features.sql في Supabase أولًا':'تعذر الإنشاء: '+error.message;
+ if(error)return m.textContent=/relation|schema cache|does not exist/i.test(error.message)?'هذه الخدمة غير متاحة حاليًا، تواصل مع الدعم':'تعذر الإنشاء: '+EduErr(error);
  $('gname').value='';await Promise.all([loadGroups(),loadSubs()]);drawGroups();toast('تم إنشاء المجموعة — اختر أعضاءها');openMembers(data.id)};
 $('gname').onkeydown=e=>{if(e.key==='Enter')$('gnew').click()};
 
@@ -1703,7 +1704,7 @@ async function openMembers(gid){if(!SUBS.length)await loadSubs();const g=GROUPS.
   if(nm!==g.name){const r=await sbClient.from('teacher_groups').update({name:nm}).eq('id',gid);err=r.error}
   if(!err&&del.length){const r=await sbClient.from('teacher_group_members').delete().eq('group_id',gid).in('student_id',del);err=r.error}
   if(!err&&add.length){const r=await sbClient.from('teacher_group_members').insert(add.map(student_id=>({group_id:gid,student_id})));err=r.error}
-  if(err){$('shs').disabled=false;return m.textContent='تعذر الحفظ: '+err.message}
+  if(err){$('shs').disabled=false;return m.textContent='تعذر الحفظ: '+EduErr(err)}
   closeSheet();await loadGroups();drawGroups();toast('تم حفظ المجموعة ✓')}}
 
 /* ---- إرسال التنبيه ---- */
@@ -1723,7 +1724,7 @@ async function openSend(examId,groupId){if(!active)return toast('اشتراكك 
  $('sx').onchange=pv;$('sg').onchange=pv;pv();$('scn').onclick=closeSheet;
  $('ssd').onclick=async()=>{const m=$('sm');m.textContent='';if(!tgt())return m.textContent='لا يوجد طلاب في هذا الاختيار — أضف أعضاء أولًا';
   $('ssd').disabled=true;const v=$('sg').value,r=await sbClient.rpc('send_exam_notification',{p_exam_id:String(cur().id),p_group_id:v==='all'?null:v});if(!r.error){await logGroupExam(v,cur().id);await loadGroupExams();if(!$('grp').classList.contains('hide'))drawGroups()}$('ssd').disabled=false;
-  if(r.error)return m.textContent=/function|schema cache/i.test(r.error.message)?'شغّل ملف setup-teacher-features.sql في Supabase أولًا':r.error.message;
+  if(r.error)return m.textContent=/function|schema cache/i.test(r.error.message)?'هذه الخدمة غير متاحة حاليًا، تواصل مع الدعم':r.error.message;
   closeSheet();toast(`📣 أُرسل التنبيه إلى ${r.data} طالب`)}}
 
 /* ---- النبذة وبيانات الحساب ---- */
@@ -1749,13 +1750,13 @@ function avInit(){
    if(r.error)throw r.error;
    AVV=String(Date.now());try{localStorage.setItem('edu_av_v',AVV)}catch(e){}
    avPaint();say('تم حفظ صورتك بنجاح','ok');toast('تم حفظ صورتك الشخصية')}
-  catch(e){say('تعذر رفع الصورة: '+(e.message||e),'bad')}
+  catch(e){say('تعذر رفع الصورة: '+EduErr(e),'bad')}
   ring.classList.remove('busy')};
  ring.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)up(f)});
  fi.onchange=e=>{const f=e.target.files[0];fi.value='';if(f)up(f)};
  $('avdel').onclick=async()=>{if(!await EduUI.confirm('ستعود الدائرة إلى الحرف الأول من اسمك عند طلابك.',{title:'إزالة الصورة الشخصية؟',ok:'إزالة',danger:true}))return;
   ring.classList.add('busy');const r=await sbClient.storage.from(AVB).remove([me.id+'/avatar.jpg']);ring.classList.remove('busy');
-  if(r.error)return say('تعذرت الإزالة: '+r.error.message,'bad');
+  if(r.error)return say('تعذرت الإزالة: '+EduErr(r.error),'bad');
   AVV=String(Date.now());try{localStorage.setItem('edu_av_v',AVV)}catch(e){}avPaint();say('تمت إزالة الصورة','ok')};
  avPaint()}
 function profileInit(){avInit();const sp=$('sp');sp.innerHTML='<option value="">— اختر التخصص —</option>'+SPECS.map(x=>`<option>${x}</option>`).join('')+'<option value="__o">أخرى...</option>';
@@ -1768,7 +1769,7 @@ function profileInit(){avInit();const sp=$('sp');sp.innerHTML='<option value="">
  $('bsv').onclick=async()=>{const m=$('bm');m.textContent='';m.className='err';const s2=spec(),b=$('bio').value.trim();
   if(!s2)return m.textContent='اختر تخصصك أولًا';if(b.length<10)return m.textContent='اكتب نبذة قصيرة (10 أحرف على الأقل)';
   $('bsv').disabled=true;const r=await sbClient.rpc('update_teacher_profile',{p_specialty:s2,p_bio:b});$('bsv').disabled=false;
-  if(r.error)return m.textContent=/function|schema cache/i.test(r.error.message)?'شغّل ملف setup-teacher-features.sql في Supabase أولًا ثم أعد المحاولة':'تعذر الحفظ: '+r.error.message;
+  if(r.error)return m.textContent=/function|schema cache/i.test(r.error.message)?'هذه الخدمة غير متاحة حاليًا، تواصل مع الدعم':'تعذر الحفظ: '+EduErr(r.error);
   me.specialty=s2;me.bio=b;toast('تم حفظ نبذتك ✓');prev()};
  $('minfo').innerHTML=`<table class="info"><tr><td>الاسم</td><td>${esc(me.full_name)}</td></tr><tr><td>الواتساب</td><td dir="ltr" style="text-align:right">${esc(me.whatsapp)}</td></tr><tr><td>البريد</td><td>${esc(me.email)}</td></tr><tr><td>الدولة</td><td>${esc(me.country)}</td></tr><tr><td>ينتهي الاشتراك</td><td>${end.toLocaleDateString('ar-EG')}</td></tr></table>`}
 
@@ -1817,7 +1818,7 @@ async function vidPage(){
   await vidLoad()}
 async function vidLoad(){
   const{data,error}=await sbClient.from('exam_videos').select('*').order('created_at',{ascending:false});
-  if(error){VIDS=[];$('vn').textContent='0';$('vl').innerHTML=`<div class="vd-note">⚠️ تعذّر تحميل الفيديوهات: ${esc(error.message)}<br>تأكد من تشغيل ملف <b>videos-setup.sql</b> مرة واحدة في Supabase ← SQL Editor.</div>`;return}
+  if(error){VIDS=[];$('vn').textContent='0';$('vl').innerHTML=`<div class="vd-note">⚠️ تعذّر تحميل الفيديوهات: ${EduErr(error)}</div>`;return}
   VIDS=data||[];$('vn').textContent=VIDS.length;
   const nm=id=>(EXAMS.find(e=>String(e.id)===String(id))||{}).exam_name||'—';
   $('vl').innerHTML=VIDS.length?`<div class="vd-grid">${VIDS.map(v=>`<div class="vd"><button type="button" class="vd-th" data-vp="${esc(v.id)}" aria-label="تشغيل">${vdThumbHtml(v,false)}</button><div class="vd-b"><h4>${esc(v.title)}</h4><div class="vd-m"><span class="vd-tag">📝 ${esc(nm(v.exam_id))}</span></div>${v.description?`<p class="vd-d">${esc(v.description)}</p>`:''}<div class="vd-a"><button class="btn o s" data-ve="${esc(v.id)}">✏️ تعديل</button><button class="btn r s" data-vx="${esc(v.id)}">🗑 حذف</button></div></div></div>`).join('')}</div>`:'<div class="empty">لا توجد فيديوهات بعد — أضف أول فيديو حل من النموذج أعلاه.</div>';
@@ -1827,7 +1828,7 @@ async function vidLoad(){
     $('vx').value=String(v.exam_id);$('vt').value=v.title;$('vd').value=v.description||'';$('vu').value=v.video_url;$('vh').value=v.thumbnail_url||'';
     $('vft').textContent='تعديل الفيديو';$('vsv').textContent='حفظ التعديلات';$('vcx').classList.remove('hide');vidMsg('');vidPreview();$('vform').scrollIntoView({behavior:'smooth',block:'start'})});
   L.querySelectorAll('[data-vx]').forEach(b=>b.onclick=async()=>{if(!await EduUI.confirm('سيُحذف الفيديو نهائيًا.',{title:'حذف الفيديو؟',ok:'حذف',danger:true}))return;
-    const{error}=await sbClient.from('exam_videos').delete().eq('id',b.dataset.vx);if(error)return toast('تعذر الحذف: '+error.message,'err');
+    const{error}=await sbClient.from('exam_videos').delete().eq('id',b.dataset.vx);if(error)return toast('تعذر الحذف: '+EduErr(error),'err');
     if(String(vidEditId)===b.dataset.vx)vidReset();toast('تم حذف الفيديو');vidLoad()})}
 $('vsv').onclick=async()=>{
   vidMsg('');if(typeof active!=='undefined'&&!active)return vidMsg('اشتراكك منتهٍ');
@@ -1840,7 +1841,7 @@ $('vsv').onclick=async()=>{
   $('vsv').disabled=true;
   const r=vidEditId?await sbClient.from('exam_videos').update(row).eq('id',vidEditId):await sbClient.from('exam_videos').insert({...row,teacher_id:me.id});
   $('vsv').disabled=false;
-  if(r.error)return vidMsg('تعذر الحفظ: '+esc(r.error.message));
+  if(r.error)return vidMsg('تعذر الحفظ: '+EduErr(r.error));
   const edited=!!vidEditId;vidReset();vidMsg(edited?'تم حفظ التعديلات.':'تمت إضافة الفيديو بنجاح.',true);vidLoad()};
 </script>
 <script>
@@ -1872,6 +1873,7 @@ $('vsv').onclick=async()=>{
  xs.onchange=async function(){try{await old.apply(this,arguments)}catch(e){}load(xs.value)};
 })();
 </script>
+<script src="live-webrtc.js"></script>
 <script>
 /* ===== المراقبة المباشرة ===== */
 (function(){
@@ -1904,10 +1906,20 @@ $('vsv').onclick=async()=>{
      return `<div class="lvc ${r.stt==='away'||r.leaves>=2?'bad':''} ${r.stt==='off'||r.stt==='done'?'off':''}"><div class="im" data-lf="${r.user_id}" data-u="${r.user_id}" data-n="${esc(r.full_name||'طالب')}" style="cursor:pointer">${F[r.user_id]?'':'جارِ الاتصال…'}<span class="tg" style="background:${T[r.stt][0]}">${T[r.stt][1]}</span></div>
       <div class="bd"><b>${esc(r.full_name||'طالب')}</b><div>سؤال ${r.q_index} من ${r.q_total} · أجاب ${r.answered}</div><div class="pb"><i style="width:${pc}%"></i></div>
       <div>${r.stt==='done'?'انتهى':'⏱ '+mmss(left)}${r.leaves?` · <span style="color:#D6453D;font-weight:800">خروج ${r.leaves}</span>`:''}</div></div></div>`}).join(''):'<p class="muted">لا يوجد طلاب يختبرون الآن.</p>';
-   applyFrames();
+   syncV(rows);applyFrames();applyVideos();
    $('lve').innerHTML=(b.data||[]).map(e=>`<div>• ${clock(e.created_at)} — <b>${esc(e.full_name||'طالب')}</b> ${KN[e.kind]}${e.detail?` <small class="muted">(${esc(e.detail)})</small>`:''}</div>`).join('')||'<span class="muted">لا أحداث بعد.</span>';
   }finally{busy=false}
  }
+ /* فيديو حي (WebRTC) لأول 6 طلاب، والباقي لقطات */
+ let V={};
+ function dropV(u){if(V[u]){V[u].rtc.destroy();V[u].el.remove();delete V[u]}}
+ function showFocus(){const v=$('lvfv'),s=FOCUS&&V[FOCUS]&&V[FOCUS].s;v.style.display=s?'block':'none';$('lvfi').style.display=s?'none':'block';if(v.srcObject!==(s||null)){v.srcObject=s||null;if(s)v.play().catch(()=>{})}}
+ function syncV(rows){if(!window.EduLiveRTC||!ch)return;const ids=rows.filter(r=>r.stt==='on'||r.stt==='away').map(r=>String(r.user_id));
+  Object.keys(V).forEach(u=>{if(!ids.includes(u))dropV(u)});
+  ids.forEach(u=>{if(V[u]||Object.keys(V).length>=6)return;const el=document.createElement('video');el.muted=el.autoplay=el.playsInline=true;
+   const o=V[u]={el,s:null};o.rtc=EduLiveRTC.createViewer({ch,onTrack:s=>{o.s=el.srcObject=s;applyVideos()},onState:st=>{if(st==='fallback')setTimeout(()=>{if(V[u]===o){dropV(u);showFocus()}},3000)}});
+   o.rtc.watch(u)})}
+ function applyVideos(){document.querySelectorAll('#lvg [data-lf]').forEach(d=>{const o=V[d.dataset.lf];if(!o||!o.s)return;d.prepend(o.el);if(d.childNodes[1]&&d.childNodes[1].nodeType===3)d.childNodes[1].nodeValue='';o.el.play().catch(()=>{})});showFocus()}
  function paint(el,u){const f=F[u];if(!f)return;el.style.backgroundImage='url('+f+')';if(el.firstChild&&el.firstChild.nodeType===3)el.firstChild.nodeValue=''}
  function applyFrames(){document.querySelectorAll('#lvg [data-lf]').forEach(el=>paint(el,el.dataset.lf))}
  function ping(){if(ch)try{ch.send({type:'broadcast',event:'watch',payload:{focus:FOCUS}})}catch(e){}}
@@ -1917,9 +1929,9 @@ $('vsv').onclick=async()=>{
    const el=document.querySelector('#lvg [data-lf="'+p.u+'"]');if(el)paint(el,p.u);
    if(FOCUS===p.u)$('lvfi').src=p.t}).subscribe(s=>{if(s==='SUBSCRIBED')ping()});
   wp=setInterval(ping,4000)}
- function leave(){clearInterval(wp);wp=null;if(ch){try{sbClient.removeChannel(ch)}catch(e){}ch=null}}
+ function leave(){Object.keys(V).forEach(dropV);clearInterval(wp);wp=null;if(ch){try{sbClient.removeChannel(ch)}catch(e){}ch=null}}
  function setFocus(u,n){FOCUS=u;const b=$('lvf');if(!u){b.style.display='none';ping();return}
-  $('lvfn').textContent=n||'';$('lvfi').src=F[u]||'';b.style.display='block';ping();b.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  $('lvfn').textContent=n||'';$('lvfi').src=F[u]||'';b.style.display='block';showFocus();ping();b.scrollIntoView({behavior:'smooth',block:'nearest'})}
  $('lvfx').onclick=()=>setFocus(null);
  $('lvg').addEventListener('click',e=>{const el=e.target.closest('[data-lf]');if(el)setFocus(el.dataset.u,el.dataset.n)});
  function stop(){clearInterval(tm);tm=null;leave()}
@@ -1991,6 +2003,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="delete-account.js"></script>
 <script src="email-note.js"></script>
 <script src="sub.js"></script><script>if(window.EduSub&&EduSub.native){var n=document.querySelector('.pay-note');if(n)n.parentNode.textContent='الدفع عبر Google Play'}</script><script src="exam-call.js"></script>
-<script src="exam-control.js"></script>
-<link rel="stylesheet" href="edu-design.css">
+<script src="exam-control.js?v=2"></script>
+<link rel="stylesheet" href="edu-design.css?v=20270105">
+<script src="edu-theme.js?v=20270101"></script>
+<script src="edu-fixes.js?v=3"></script>
 </body></html>

@@ -71,3 +71,16 @@
 @keyframes gtBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .gt-alert.ok{background:linear-gradient(150deg,rgba(6,40,36,.96),rgba(10,100,80,.96))}
 @media(prefers-reduced-motion:reduce){.gt-alert,.gt-alert .ga-ic,.gt-alert .ga-bar{animation:none!important}}
+
+/* ===== رسالة البوابة وبطاقة التحدّي: خلفية بيضاء ونص واضح ===== */
+html body #code-card.code-card.gt{background:#fff!important}
+html body #code-card .gt-alert,
+html body #code-card .gt-alert.ok{background:#fff;border:1.5px solid #F3C7C9;box-shadow:0 14px 34px rgba(16,36,72,.18)}
+html body #code-card .gt-alert.ok{border-color:#BDE5D3}
+html body #code-card .gt-alert .ga-tx b{color:#B4232A!important;text-shadow:none;opacity:1}
+html body #code-card .gt-alert.ok .ga-tx b{color:#0A6B4E!important}
+html body #code-card .gt-alert .ga-tx span{color:#1F2937!important;opacity:1;font-weight:600;font-size:13.5px}
+html body #code-card .gt-alert .ga-tx em{color:#5B667A!important;opacity:1}
+html body #code-card .gt-alert .ga-ic{box-shadow:0 5px 0 #C98600,0 8px 14px rgba(16,36,72,.15)}
+html body #code-card .gt-alert .ga-bar{background:#E5484D}
+html body #code-card .gt-alert.ok .ga-bar{background:#12A474}

@@ -87,5 +87,6 @@ $('generate').onclick=async()=>{const b=$('generate');b.disabled=true;setMsg('ج
  b.lastChild.textContent='إنشاء رمز جديد';setMsg('شارك هذا الرمز مع ولي أمرك فقط.');startTimer()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(code);setMsg('تم نسخ الرمز ✅')}catch(e){setMsg('انسخ الرمز يدويًا: '+code)}};
 $('share').onclick=()=>{const t='رمز ربط حسابي بحسابك في Edu: '+code+'\nادخل بوابة ولي الأمر وأضفه خلال 20 دقيقة.';window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
-</script><script src="sub.js"></script><link rel="stylesheet" href="edu-design.css">
+</script><script src="sub.js"></script><link rel="stylesheet" href="edu-design.css?v=20270105">
+<script src="edu-fixes.js?v=3"></script>
 </body></html>

@@ -64,9 +64,8 @@ html body #how .step:nth-child(2){animation-delay:.12s}html body #how .step:nth-
 @keyframes eduIn{from{opacity:0;transform:translateX(-40px) scale(.94)}}
 /* بطاقة المعلم */
 html body div.hero{position:relative;overflow:hidden;border:2px solid #FFD74A;animation:eduIn .6s both}
-html body div.hero::before{content:"🎓";position:absolute;left:18px;top:16px;font-size:64px;filter:drop-shadow(0 8px 12px #0006);animation:eduFloat 3s ease-in-out infinite}
-html body div.hero::after{content:"✨ صانع الأجيال ✨";display:block;margin-top:12px;text-align:center;color:#FFD74A;font-weight:800;animation:eduFloat 4s ease-in-out infinite}
-html body div.hero .hero-tx{padding-left:84px}
+html body div.hero::after{content:"صانع الأجيال";display:block;margin-top:12px;text-align:center;color:#FFD74A;font-weight:800;animation:eduFloat 4s ease-in-out infinite}
+html body div.hero .hero-tx{padding-left:0}
 @keyframes eduFloat{50%{transform:translateY(-8px) rotate(-4deg)}}
 html body .sec-tx p{display:none}
 /* المجموعات */
@@ -87,7 +86,6 @@ html body .wz-pane :is(input,select){border-radius:16px;min-height:52px}
 /* المتميزون */
 html body #star .sec-head{background:var(--brand);color:#fff;border-radius:26px;padding:22px;text-align:center;flex-direction:column}
 html body #star .sec-head h2{color:#FFD74A}
-html body #star .sec-head::after{content:"🥇 🏆 🥈";font-size:36px;animation:eduFloat 3s ease-in-out infinite}
 html body #star .st-list>*{border:2px solid #FFD36B;border-radius:20px;background:linear-gradient(135deg,#fff,#FFF4D1);box-shadow:var(--shadow);animation:eduIn .45s both}
 
 /* بطاقة المجموعة */

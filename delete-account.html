@@ -1,12 +1,14 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:sans-serif;max-width:640px;margin:auto;padding:20px;line-height:1.8;background:#fff;color:#123}input,button{display:block;width:100%;padding:12px;margin:8px 0;box-sizing:border-box}</style><title>حذف الحساب — Edu</title><h1>حذف حساب Edu</h1><p>الحذف نهائي ويشمل بياناتك ونتائجك واشتراكك.</p>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;max-width:640px;margin:20px auto;padding:22px 18px;line-height:1.9;background:#F4F7FC;color:#0B1F4D}h1{font-size:22px;margin:0 0 12px;color:#0B3D91}h2{font-size:17px;margin:20px 0 4px;color:#0B3D91}input,button{display:block;width:100%;min-height:50px;padding:12px 14px;margin:10px 0;border-radius:14px;border:1.5px solid #BFD3F7;font:inherit;background:#fff}button{border:0;border-radius:999px;background:#0B47A1;color:#FFD54A;font-weight:700;cursor:pointer}button:disabled{opacity:.6}a{color:#0B47A1;font-weight:700}#m:not(:empty){background:#E3EDFF;border-radius:14px;padding:10px 14px;text-align:center}</style><title>حذف الحساب — Edu</title><h1>حذف حساب Edu</h1><p>الحذف نهائي ويشمل بياناتك ونتائجك واشتراكك.</p>
 <input id="e" type="email" placeholder="البريد الإلكتروني"><input id="p" type="password" placeholder="كلمة المرور"><button id="b">حذف حسابي نهائيًا</button><p id="m"></p><a href="privacy.html">سياسة الخصوصية</a>
 <script src="supabase.js"></script><script>
-var sb=supabase.createClient("https://mwyipgbvtiyefazcmofh.supabase.co","sb_publishable_UfPdJwKpbKYyF92Z2YT50Q_A8P8Wsiz"),sure=false;
+var sb=supabase.createClient("https://mwyipgbvtiyefazcmofh.supabase.co","sb_publishable_UfPdJwKpbKYyF92Z2YT50Q_A8P8Wsiz");
 b.onclick=async function(){
- if(!sure){sure=true;b.textContent="اضغط مرة أخرى للتأكيد";return}
+ if(!e.value.trim()||!p.value){m.textContent="اكتب البريد الإلكتروني وكلمة المرور أولًا.";return}
+ if(!await EduMsg.confirm("سيُحذف حسابك وكل بياناتك نهائيًا ولا يمكن التراجع.",{title:"حذف الحساب نهائيًا؟",ok:"حذف الحساب"}))return;
  var l=await sb.auth.signInWithPassword({email:e.value.trim(),password:p.value});
  if(l.error){m.textContent="البريد أو كلمة المرور غير صحيحة";return}
  var r=await sb.rpc("edu_delete_my_account");
  if(r.error){m.textContent="تعذر الحذف، راسل الدعم";return}
- await sb.auth.signOut({scope:"local"});m.textContent="تم حذف حسابك";b.disabled=true};
+ await sb.auth.signOut({scope:"local"});m.textContent="تم حذف حسابك بنجاح.";b.disabled=true};
 </script><script src="sfx.js"></script>
+<script src="edu-fixes.js?v=3"></script>
