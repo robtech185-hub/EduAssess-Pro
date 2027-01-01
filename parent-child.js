@@ -12,7 +12,7 @@
   var DAY = 864e5;
   var KIND = { lesson: ['حصة', '🎓'], study: ['مذاكرة', '📖'], rest: ['راحة', '☕'], homework: ['واجب', '✏️'], task: ['مهمة', '✅'], exam: ['اختبار', '🎯'] };
   var DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
-  var TABS = [['overview', '🏠', 'نظرة عامة'], ['read', '📚', 'ماذا يقرأ'], ['do', '🗓️', 'ماذا يفعل'], ['exams', '📝', 'اختباراته'], ['likes', '💛', 'ما يحبّه']];
+  var TABS = [['overview', '🏠', 'نظرة عامة'], ['do', '🗓️', 'ماذا يفعل'], ['exams', '📝', 'اختباراته'], ['likes', '💛', 'ما يحبّه']];
 
   var S = { ctx: null, sel: null, tab: 'overview', ov: {}, certs: null, certsTried: false, flt: 'all', more: false };
 
@@ -66,7 +66,7 @@
     });
     /* القراءة والتعلّم */
     var O = ov || {};
-    m.reading = mergeReading(O.reading || [], ov && ov.__rd || []); m.owned = O.owned_books || []; m.courses = O.courses || []; m.planner = O.planner || []; m.teachers = O.teachers || [];
+    m.reading = []; m.owned = []; m.courses = []; m.planner = O.planner || []; m.teachers = O.teachers || [];
     var now = Date.now(), wk = now - 7 * DAY;
     var tasks = m.planner.filter(function (i) { return i.due_at; });
     m.tasksDoneWeek = tasks.filter(function (i) { return i.done_at && +new Date(i.done_at) >= wk; }).length;
@@ -136,7 +136,6 @@
     if (low) o.push('مادة «' + low.subject + '» تحتاج دعماً بسيطاً — جلسة مراجعة ١٥ دقيقة معاً تكفي كبداية.');
     if (m.n && (!m.last || Date.now() - +new Date(m.last) > 7 * DAY)) o.push('لم يسجّل نشاطاً منذ أيام — اسأله بلطف عن يومه الدراسي دون ضغط.');
     if (m.tasksLate.length) o.push('لديه ' + num(m.tasksLate.length) + ' مهمة تنتظر الإنجاز — ساعده على ترتيب أولوياتها.');
-    if (m.ovState === 'ok' && !m.reading.length && !m.owned.length) o.push('لم يبدأ كتاباً بعد — اقترح عليه كتاباً في موضوع يحبه.');
     if (m.ovState === 'ok' && m.planner.length && !m.slots.rest) o.push('جدوله بلا فترات راحة — الاستراحة تحسّن تركيزه.');
     return o.slice(0, 3);
   }
@@ -175,7 +174,7 @@
       '<small>' + (m.last ? '🕒 آخر نشاط: ' + esc(ago(m.last)) : 'لا يوجد نشاط مسجّل بعد') + '</small></div></div>';
     var g = '<div class="pk-grid">' +
       stat('📝', num(m.n), 'اختبار أنهاه') + stat('📊', m.n ? num(m.avg) + '٪' : '—', 'متوسط النتائج', m.n ? tone(m.avg) : '') +
-      stat('📚', m.ovState === 'ok' ? num(m.reading.length) : '—', 'كتاب يقرؤه') + stat('✅', m.ovState === 'ok' ? num(m.tasksDoneWeek) : '—', 'مهمة أنجزها هذا الأسبوع') + '</div>';
+      stat('✅', m.ovState === 'ok' ? num(m.tasksDoneWeek) : '—', 'مهمة أنجزها هذا الأسبوع') + '</div>';
     var good = '<section class="pk-card good">' + head('💪', 'نقاط القوة', 'ابدأ بها عند الحديث معه') + '<ul class="pk-list">' + sg.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>';
     var help = sp.length ? '<section class="pk-card help">' + head('🤝', 'كيف تدعمه', 'اقتراحات هادئة وليست تقصيراً منه') + '<ul class="pk-list">' + sp.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>' : '';
     var tl = '<section class="pk-card">' + head('🕘', 'آخر ما فعله', 'أحدث ٨ أنشطة داخل المنصة') + (m.events.length ? '<ol class="pk-tl">' + m.events.slice(0, 8).map(function (e) { return '<li class="' + e.tone + '"><i>' + e.ic + '</i><div><b>' + esc(e.tx) + '</b><small>' + esc(ago(e.t)) + '</small></div>' + (e.tag ? '<em>' + esc(e.tag) + '</em>' : '') + '</li>'; }).join('') + '</ol>' : empty('🌱', 'لا أنشطة بعد', 'ستظهر هنا أنشطته أولاً بأول.')) + '</section>';

@@ -731,6 +731,11 @@ h1,h2,h3,h4,.brand h1,.sec-tx h2,.btn,.tab,.chip{font-family:'Readex Pro','IBM P
 
 <link rel="stylesheet" href="planner.css?v=20261203"><link rel="stylesheet" href="gate.css?v=20261202"><link rel="stylesheet" href="adventure.css?v=20261201"><script src="subject-icons.js"></script><script src="planner.js?v=20261203"></script><script src="love.js?v=3"></script><script src="places.js?v=2"></script><script src="certificates.js"></script>
 <link rel="stylesheet" href="theme.css?v=20261227">
+<style>
+#timer{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums;letter-spacing:1px}
+#timer::before{content:"";width:1em;height:1em;flex:none;background:currentColor;-webkit-mask:var(--clk) center/contain no-repeat;mask:var(--clk) center/contain no-repeat;--clk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+#timer.done{background:#3a3f4b;border-color:#3a3f4b;color:#fff;animation:none}
+</style>
 </head>
 <body>
 
@@ -1899,7 +1904,7 @@ $("btn-start-exam").addEventListener("click", async ()=>{
   }
   state.attemptId=data.id; state.currentIndex=0; state.answers={}; state.finished=false; state.inExam=true;
   state.startedAt=Date.now();
-  state.deadline=Date.now()+(state.exam.duration_minutes||30)*60000;
+  state.dur=(state.exam.duration_minutes||30)*60000; state.deadline=Date.now()+state.dur; state.t0=Date.now(); state.p0=performance.now(); state.srv=null; state.paused=0;
   $("q-total").textContent=state.questions.length;
   $("leave-warning").style.display="none";
   renderQuestion(); startTimer(); showView("exam");
@@ -1976,11 +1981,21 @@ $("btn-prev").addEventListener("click",()=>{ if(state.currentIndex>0){state.curr
 $("btn-next").addEventListener("click",()=>{ if(state.currentIndex<state.questions.length-1){state.currentIndex++;renderQuestion();} });
 
 /* ===================== المؤقت (يعتمد على وقت النهاية لا العدّ) ===================== */
+async function syncTime(run){
+  state.lastSync=performance.now();
+  try{ const a=performance.now(), r=await sbClient.rpc("edu_now"), b=performance.now();
+    if(r.error||run!==state.p0) return; const now=Date.parse(r.data)-(b-a)/2;
+    if(!state.srvStart||state.srvRun!==run){ state.srvStart=now-(b-run); state.srvRun=run; }
+    state.srv={el:now-state.srvStart, at:b}; }catch(e){}
+}
 function startTimer(){
-  tick(); state.timerHandle=setInterval(tick,500);
+  clearInterval(state.timerHandle); $("timer").classList.remove("done"); syncTime(state.p0); tick(); state.timerHandle=setInterval(tick,500);
 }
 function tick(){
-  const rem=Math.max(0,Math.ceil((state.deadline-Date.now())/1000));
+  const p=performance.now(); if(p-state.lastSync>30000) syncTime(state.p0);
+  const v=state.srv, el=Math.max(Date.now()-state.t0, p-state.p0, v?v.el+p-v.at:0)-(state.paused||0);
+  state.deadline=Date.now()+state.dur-el;
+  const rem=Math.max(0,Math.ceil((state.dur-el)/1000)); $("timer").classList.toggle("done",rem<=0);
   $("timer").textContent=fmtDur(rem); $("timer").classList.toggle("warn",rem<=60);
   if(rem<=0){ clearInterval(state.timerHandle); finishExam(false); }
 }
@@ -2344,5 +2359,8 @@ document.addEventListener("click",function(e){
   try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}
 },true);
 </script>
+<script src="exam-call.js"></script>
+<script src="exam-control.js"></script>
+<link rel="stylesheet" href="edu-design.css">
 </body>
 </html>

@@ -231,7 +231,7 @@ async function loadNotifs(quiet){
  const r=await sb.from('edu_parent_notifications').select('id,student_id,kind,title,body,meta,read,created_at').eq('parent_id',user.id).order('created_at',{ascending:false}).limit(300);
  if(r.error){N.err=true;if(!quiet)renderNotifs();return}
  N.err=false;const old=new Set(N.rows.map(x=>x.id));const fresh=N.loaded?(r.data||[]).filter(x=>!old.has(x.id)&&!x.read):[];
- N.rows=r.data||[];N.loaded=true;
+ N.rows=(r.data||[]).filter(x=>!/book|course|wallet|deposit/.test(x.kind));N.loaded=true;
  if(curView==='notifs'||!quiet)renderNotifs();else nBadge();
  fresh.slice(0,3).forEach(announce);
  if(fresh.some(x=>x.kind==='certificate'))certBadge(true)}

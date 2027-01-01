@@ -1,0 +1,39 @@
+/* Edu — طبقة تصميم موحدة: هادئة، خط واحد، ألوان قليلة. تُحمَّل آخرًا. */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+:root{--deep:#14213d;--deep2:#2346a0;--deep-2:#2346a0;--deep-3:#2346a0;--navy:#14213d;--navy2:#14213d;--blue:#2346a0;--purple:#2346a0;
+--gold:#b8892b;--gl:#d2a84f;--gold-light:#d2a84f;--gold-soft:#f7f0df;--bg:#f6f7f9;--paper:#f6f7f9;--parchment:#f6f7f9;--ink:#14213d;--mut:#5b6476;--ink-soft:#5b6476;--line:#e3e6ec;
+--brand:#14213d;--goldg:#d2a84f;--radius:14px;--shadow:0 1px 2px rgba(20,33,61,.06);--eu-deep:#14213d;--eu-ink:#14213d;--eu-line:#e3e6ec}
+html body,body button,body input,body select,body textarea,body h1,body h2,body h3,body h4{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif!important;letter-spacing:0}
+body{background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{line-height:1.4;font-weight:700}h2{font-size:1.3rem}h3{font-size:1.1rem}
+body .card,body .chart-card,body .pk-card{border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+body .btn,body .card button{min-height:46px;border-radius:10px;font-weight:600;box-shadow:none;transition:background-color .15s,transform .1s}
+body .btn:active,body button:active{transform:scale(.98)}
+body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),body select,body textarea{min-height:48px;border:1px solid #cfd4de;border-radius:10px;background:#fff;font-size:16px}
+:focus-visible{outline:3px solid #2346a0;outline-offset:2px}
+body .mi{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:none}
+body .mi .mi-ic,body .sec-ic{background:#eaeef8!important;color:#2346a0!important;box-shadow:none!important;border-radius:12px}
+body .mi b{font-size:1rem;font-weight:700}body .mi small{color:var(--mut);line-height:1.6}
+.muted,.hint{color:var(--mut)}.empty{padding:28px 16px;text-align:center;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Material Design 3 ===== */
+:root{--deep:#001a41;--deep2:#0b57d0;--deep-2:#0b57d0;--deep-3:#0b57d0;--blue:#0b57d0;--purple:#0b57d0;--ink:#1a1c1e;--mut:#44474f;--ink-soft:#44474f;--bg:#f3f6fd;--paper:#f3f6fd;--parchment:#f3f6fd;--line:#e1e5ee;--brand:#0b57d0;--radius:16px;--shadow:none;--eu-deep:#001a41;--eu-ink:#1a1c1e;
+--md-primary:#0b57d0;--md-container:#d6e3ff;--md-on-container:#001a41;--md-surface:#fff}
+body .card,body .chart-card,body .pk-card,body .mi{border:0;border-radius:16px;box-shadow:none;background:var(--md-surface)}
+body .btn{border-radius:24px;padding-inline:24px}
+body .btn:not(.o):not(.soft):not(.s):not(.r){background:var(--md-primary);color:#fff;border-color:var(--md-primary)}
+body .btn.o,body .btn.soft,body .btn.s,body button.s{background:var(--md-container);color:var(--md-on-container);border:0}
+body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),body select{border-radius:12px}
+body input[type=search],body #q{border-radius:28px;border:0;background:#e8eefb;padding-inline:20px}
+body .mi .mi-ic,body .sec-ic{background:var(--md-container)!important;color:var(--md-on-container)!important}
+/* شريط سفلي بمؤشر بيضاوي */
+@media (max-width:700px){
+ body #tabs,body #bnav{background:#ecf1fb;border:0;box-shadow:none}
+ body #tabs button,body #bnav button{background:transparent!important;color:var(--mut);box-shadow:none;font-size:12px;font-weight:500}
+ body #tabs button.on,body #tabs .tab.active,body #bnav button.on{color:var(--md-on-container);font-weight:700}
+ body #tabs button::before,body #tabs button::after,body #bnav button::before,body #bnav button::after{display:none!important}
+ body #tabs button svg,body #bnav button img,body #bnav button .ic{width:60px;height:32px;padding:5px 18px;box-sizing:border-box;border-radius:16px;object-fit:contain;transition:background-color .2s}
+ body #bnav button .ic{padding:0;display:grid;place-items:center;margin-inline:auto}
+ body #tabs button.on svg,body #tabs .tab.active svg,body #bnav button.on img,body #bnav button.on .ic{background:var(--md-container)}
+}

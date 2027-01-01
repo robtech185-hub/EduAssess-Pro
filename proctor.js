@@ -26,6 +26,7 @@
     var v = document.createElement("video");
     v.muted = true; v.playsInline = true; v.autoplay = true; v.setAttribute("playsinline", ""); v.srcObject = st;
     try { await v.play(); } catch (e) {}
+    window.EduCam = st;
     return { stream: st, video: v };
   }
   /* يُستدعى قبل تسجيل الدخول للاختبار: لا يبدأ الاختبار بدون كاميرا */

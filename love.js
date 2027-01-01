@@ -1,6 +1,6 @@
 /* =====================================================================
    Edu — رسالة محبة
-   - ولي الأمر: يكتب رسالة لابنه (20 ج.م من محفظته) وتصل في الموعد الذي يحدده.
+   - ولي الأمر: يكتب رسالة لابنه (مجانًا ما دام اشتراكه ساريًا) وتصل في الموعد الذي يحدده.
    - الطالب: تظهر له من حساب Edu الرسمي (علامة زرقاء) بتصميم دافئ مختلف عن الإعلانات،
      ويصله إشعار، ويستطيع الرد بـ «شكراً» فيصل ولي الأمر إشعار.
    ===================================================================== */
@@ -225,7 +225,7 @@
       var btn = this; btn.disabled = true;
       var r = await c.sb.rpc('edu_love_create', { p_student: F.kid, p_sender: F.sender, p_title: F.title, p_body: F.body, p_theme: F.theme, p_deliver_at: F.when.toISOString() });
       btn.disabled = false;
-      if (r.error) { var m = r.error.message || ''; return (e.textContent = /insufficient/i.test(m) ? 'الرصيد غير كافٍ' : /not_linked/.test(m) ? 'هذا الطالب غير مرتبط بحسابك' : /function|schema cache|does not exist/i.test(m) ? 'الخدمة غير مفعّلة بعد في قاعدة البيانات (love-letters.sql)' : 'تعذر إرسال الرسالة، حاول مرة أخرى'); }
+      if (r.error) { var m = r.error.message || ''; if (/sub(scription)?_required/i.test(m)) { if (window.EduSub) window.EduSub.show(); return (e.textContent = 'رسائل المحبة مجانية للمشتركين — جدّد اشتراكك للإرسال.'); } return (e.textContent = /insufficient/i.test(m) ? 'الرصيد غير كافٍ' : /not_linked/.test(m) ? 'هذا الطالب غير مرتبط بحسابك' : /function|schema cache|does not exist/i.test(m) ? 'الخدمة غير مفعّلة بعد في قاعدة البيانات (love-letters.sql)' : 'تعذر إرسال الرسالة، حاول مرة أخرى'); }
       close(); toast('تم حفظ رسالتك وستصل في موعدها 💌', 'ok'); if (c.onSpent) c.onSpent(); loadParent();
     };
     pv();
