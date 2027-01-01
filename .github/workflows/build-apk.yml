@@ -18,7 +18,7 @@ jobs:
             [ -f "$f" ] || { echo "ملف ناقص في المستودع: $f"; exit 1; }
           done
           mkdir -p www
-          cp focus.js sfx.js gate.css adventure.css adventure.js planner.js planner.css places.js love.js index.html exam.html teacher.html i18n.js i18n-dict.js push.js native.js proctor.js sw.js ui.js ui.css certificates.js manifest.webmanifest edu-dialog.js parent-chat.js parent-child.css parent-child.js parent.html parent.js student-family.html pay-return.html subject-icons.js teacher-paywall.js sub.js email-note.js theme.css delete-account.js delete-account.html privacy.html www/
+          cp focus.js sfx.js gate.css adventure.css adventure.js planner.js planner.css places.js love.js index.html exam.html teacher.html i18n.js i18n-dict.js push.js native.js proctor.js sw.js ui.js ui.css certificates.js manifest.webmanifest edu-dialog.js parent-chat.js parent-child.css parent-child.js parent.html parent.js student-family.html pay-return.html subject-icons.js teacher-paywall.js sub.js exam-control.js exam-call.js edu-design.css committees.html email-note.js theme.css delete-account.js delete-account.html privacy.html www/
           cp -r assets www/assets
           if [ -f supabase.js ]; then cp supabase.js www/; else echo "supabase.js ناقص"; exit 1; fi
           for f in assets/edu.css assets/edu.js; do
@@ -96,7 +96,7 @@ jobs:
           D=android/app/src/main/java/com/eduassess/app
           mkdir -p "$D"
           cp android-native/ExamLockPlugin.java android-native/MainActivity.java "$D/"
-          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/>\n    <uses-feature android:name="android.hardware.camera" android:required="false"/>\n    <uses-feature android:name="android.hardware.camera.front" android:required="false"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.CAMERA"/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <uses-feature android:name="android.hardware.camera" android:required="false"/>\n    <uses-feature android:name="android.hardware.camera.front" android:required="false"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           grep -q 'android.permission.CAMERA' android/app/src/main/AndroidManifest.xml || { echo "::error::فشل إضافة صلاحية الكاميرا"; exit 1; }
           grep -q 'ExamLockPlugin' "$D/MainActivity.java"
 
